@@ -1,0 +1,135 @@
+[
+ {
+  "label": "hook",
+  "src_start": 21.2667,
+  "src_end": 23.3333,
+  "out_start": 0.0,
+  "frames": 62
+ },
+ {
+  "label": "hook",
+  "src_start": 25.2,
+  "src_end": 26.0333,
+  "out_start": 2.0667,
+  "frames": 25
+ },
+ {
+  "label": "hook",
+  "src_start": 26.3333,
+  "src_end": 28.4,
+  "out_start": 2.9,
+  "frames": 62
+ },
+ {
+  "label": "struggle",
+  "src_start": 0.9,
+  "src_end": 3.7333,
+  "out_start": 4.9667,
+  "frames": 85
+ },
+ {
+  "label": "membantu",
+  "src_start": 9.0667,
+  "src_end": 11.2,
+  "out_start": 7.8,
+  "frames": 64
+ },
+ {
+  "label": "membantu",
+  "src_start": 13.9667,
+  "src_end": 15.9,
+  "out_start": 9.9333,
+  "frames": 58
+ },
+ {
+  "label": "sebab",
+  "src_start": 28.4,
+  "src_end": 34.2333,
+  "out_start": 11.8667,
+  "frames": 175
+ },
+ {
+  "label": "kenyang",
+  "src_start": 37.4667,
+  "src_end": 39.8333,
+  "out_start": 17.7,
+  "frames": 71
+ },
+ {
+  "label": "perut",
+  "src_start": 39.8667,
+  "src_end": 41.9667,
+  "out_start": 20.0667,
+  "frames": 63
+ },
+ {
+  "label": "perut",
+  "src_start": 42.2333,
+  "src_end": 46.6667,
+  "out_start": 22.1667,
+  "frames": 133
+ },
+ {
+  "label": "perut",
+  "src_start": 46.8333,
+  "src_end": 50.6,
+  "out_start": 26.6,
+  "frames": 113
+ },
+ {
+  "label": "wonders",
+  "src_start": 58.5333,
+  "src_end": 61.9333,
+  "out_start": 30.3667,
+  "frames": 102
+ },
+ {
+  "label": "sapa",
+  "src_start": 61.9333,
+  "src_end": 67.6,
+  "out_start": 33.7667,
+  "frames": 170
+ },
+ {
+  "label": "hampa",
+  "src_start": 68.8667,
+  "src_end": 72.5333,
+  "out_start": 39.4333,
+  "frames": 110
+ },
+ {
+  "label": "shake",
+  "src_start": 73.7333,
+  "src_end": 76.2333,
+  "out_start": 43.1,
+  "frames": 75
+ },
+ {
+  "label": "pagi",
+  "src_start": 86.8333,
+  "src_end": 87.5,
+  "out_start": 45.6,
+  "frames": 20
+ },
+ {
+  "label": "pagi",
+  "src_start": 87.8667,
+  "src_end": 90.6333,
+  "out_start": 46.2667,
+  "frames": 83
+ },
+ {
+  "label": "if",
+  "src_start": 92.4667,
+  "src_end": 96.0,
+  "out_start": 49.0333,
+  "frames": 106
+ },
+ {
+  "label": "outro",
+  "src_start": 96.2333,
+  "src_end": 98.0667,
+  "out_start": 52.5667,
+  "frames": 55
+ }
+]
