@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <style>
+      @font-face { font-family: "Inter"; src: url("fonts/Inter-400-latin.woff2") format("woff2"); font-weight: 400; font-display: block; }
+      @font-face { font-family: "Inter"; src: url("fonts/Inter-700-latin.woff2") format("woff2"); font-weight: 700; font-display: block; }
+      :root {
+        --ink: #0f172a;
+        --muted: #475569;
+        --green: #16a34a;
+        --green-soft: #dcfce7;
+        --amber: #f59e0b;
+        --red: #ef4444;
+        --card: rgba(255, 255, 255, 0.94);
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden; background: #000;
+        font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      }
+      #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #video-wrap {
+        position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+        transform-origin: 18% 62%;
+      }
+      #video-wrap video { width: 100%; height: 100%; object-fit: cover; }
+      /* soft top gradient so cards read against the bright sunroof */
+      #shade {
+        position: absolute; left: 0; top: 0; width: 1080px; height: 1000px;
+        background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.12) 60%, rgba(0,0,0,0) 100%);
+      }
+
+      /* Safe zone: x 120..960, y 220..1440. Cards live in y 240..830, captions at y 846..922. */
+      .scene { position: absolute; left: 120px; top: 240px; width: 840px; height: 590px; }
+      .panel {
+        position: absolute; left: 0; top: 0; width: 840px;
+        background: var(--card); border-radius: 40px; padding: 34px 44px;
+        box-shadow: 0 18px 50px rgba(0,0,0,0.28); color: var(--ink);
+      }
+      .panel.bare { background: transparent; box-shadow: none; text-align: center; color: #fff; }
+      .kicker {
+        display: inline-block; font-size: 26px; font-weight: 700; letter-spacing: 0.14em;
+        color: var(--green); background: var(--green-soft); padding: 8px 18px; border-radius: 999px;
+      }
+      .title { font-size: 54px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin-top: 18px; }
+      .title b { color: var(--green); }
+      .op { color: var(--muted); font-weight: 400; }
+
+      /* hook */
+      #sc-hook .panel { padding: 20px 0 0; }
+      .hook-1 { font-size: 72px; font-weight: 700; letter-spacing: -0.02em; text-shadow: 0 6px 24px rgba(0,0,0,0.45); }
+      .hook-2 {
+        display: inline-block; margin-top: 16px; font-size: 118px; font-weight: 700; letter-spacing: -0.03em;
+        color: #fff; background: var(--green); padding: 6px 38px 14px; border-radius: 28px;
+        box-shadow: 0 14px 40px rgba(0,0,0,0.3);
+      }
+      .hook-3 {
+        display: inline-flex; gap: 14px; align-items: center; margin-top: 34px; font-size: 44px; font-weight: 700;
+        background: #fff; color: var(--ink); padding: 18px 32px; border-radius: 999px;
+        box-shadow: 0 12px 34px rgba(0,0,0,0.25);
+      }
+      .hook-3 b { color: var(--amber); }
+
+      /* chips */
+      .pill {
+        display: inline-flex; align-items: center; gap: 16px; margin-top: 28px; font-size: 42px; font-weight: 700;
+        background: var(--green); color: #fff; padding: 18px 30px; border-radius: 24px;
+      }
+      .pill.soft { background: var(--green-soft); color: var(--green); }
+
+      /* lists */
+      .list { margin-top: 26px; display: flex; flex-direction: column; gap: 18px; }
+      .item { position: relative; display: flex; align-items: center; gap: 22px; font-size: 44px; font-weight: 700; }
+      .tick {
+        width: 60px; height: 60px; border-radius: 50%; background: var(--green); flex: none;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .tick.no { background: var(--red); }
+      .item .strike {
+        position: absolute; left: 82px; right: 0; top: 50%; height: 6px; margin-top: -3px;
+        background: var(--red); border-radius: 3px; transform-origin: left center;
+      }
+      .item.x { color: var(--muted); }
+      .note { margin-top: 24px; font-size: 36px; color: var(--muted); }
+      .note b { color: var(--ink); }
+
+      /* wonders */
+      #sc-wonders .panel { padding-top: 120px; }
+      .badge {
+        display: inline-block; font-size: 84px; font-weight: 700; letter-spacing: -0.02em; color: #fff;
+        background: var(--amber); padding: 18px 44px 26px; border-radius: 32px; box-shadow: 0 14px 40px rgba(0,0,0,0.3);
+      }
+      .badge small { display: block; font-size: 32px; letter-spacing: 0.1em; opacity: 0.9; margin-bottom: 4px; }
+
+      /* who */
+      .big-try { display: flex; align-items: baseline; gap: 18px; margin-top: 26px; }
+      .big-try .num { font-size: 110px; font-weight: 700; letter-spacing: -0.03em; color: var(--green); line-height: 1; }
+      .big-try .lbl { font-size: 44px; font-weight: 700; }
+
+      /* shake */
+      .eq { display: flex; align-items: center; gap: 18px; margin-top: 28px; font-size: 46px; font-weight: 700; }
+      .chip { padding: 16px 24px; border-radius: 22px; background: #f1f5f9; white-space: nowrap; }
+      .chip.res { background: var(--green); color: #fff; }
+
+      /* schedule */
+      .steps { display: flex; align-items: stretch; gap: 18px; margin-top: 28px; }
+      .step { flex: 1; border-radius: 28px; padding: 24px 18px; text-align: center; font-size: 50px; font-weight: 700; }
+      .step small { display: block; font-size: 26px; font-weight: 700; letter-spacing: 0.12em; margin-bottom: 8px; }
+      .step .sub { display: block; margin-top: 12px; font-size: 30px; font-weight: 700; }
+      .step.one { background: var(--green); color: #fff; }
+      .step.two { background: var(--green-soft); color: var(--green); }
+      .step.two .sub { color: var(--ink); }
+      #p-arrow { align-self: center; font-size: 50px; }
+
+      /* outro */
+      #sc-outro .panel { padding-top: 60px; }
+      .cta {
+        display: inline-block; font-size: 50px; font-weight: 700; color: var(--ink); background: #fff;
+        padding: 22px 40px; border-radius: 999px; box-shadow: 0 14px 40px rgba(0,0,0,0.3);
+      }
+      .cta b { color: var(--green); }
+
+      /* captions: one line above the head, inside safe zone */
+      .cap { position: absolute; left: 120px; top: 846px; width: 840px; height: 76px; display: flex; justify-content: center; }
+      .cap-pill {
+        display: inline-block; font-size: 44px; font-weight: 700; color: #fff; line-height: 1;
+        background: rgba(15, 23, 42, 0.78); padding: 16px 26px; border-radius: 20px; white-space: nowrap;
+      }
+      .cap-pill .hl { color: #86efac; }
+    </style>
+  </head>
+  <body>
+    <div id="stage" data-composition-id="manfaat-protein" data-start="0" data-duration="54.4"
+         data-fps="30" data-width="1080" data-height="1920">
+
+      <div id="video-wrap">
+        <video id="talk" src="talk.mp4" playsinline data-has-audio="true" data-volume="1"
+               data-start="0" data-duration="54.4" data-track-index="1"></video>
+      </div>
+      <div id="shade"></div>
+
+      <!-- HOOK -->
+      <div class="scene clip" id="sc-hook" data-start="0.0" data-duration="4.9333" data-track-index="3">
+        <div class="panel bare">
+          <div class="hook-1">Ambil protein</div>
+          <div class="hook-2" id="hook-2x">2× SEHARI</div>
+          <div><div class="hook-3" id="hook-res">Hasilnya: <b>tak craving</b></div></div>
+        </div>
+      </div>
+
+      <!-- STORY -->
+      <div class="scene clip" id="sc-story" data-start="5.2" data-duration="6.7" data-track-index="3">
+        <div class="panel">
+          <div class="kicker">PENGALAMAN JIHA</div>
+          <div class="title" id="s-title">Dulu struggle dengan <b>sugar craving</b></div>
+          <div class="pill" id="s-help"><span class="tick" style="background:#fff2;width:52px;height:52px"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Protein bantu kawal</div>
+        </div>
+      </div>
+
+      <!-- WHY -->
+      <div class="scene clip" id="sc-why" data-start="12.0" data-duration="11.5333" data-track-index="3">
+        <div class="panel">
+          <div class="kicker" id="w-q">SEBAB APA?</div>
+          <div class="list">
+            <div class="item" id="w-1"><span class="tick"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Maintain energy level</div>
+            <div class="item" id="w-2"><span class="tick"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Kenyang lebih lama</div>
+            <div class="item" id="w-3"><span class="tick"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Perut kata "dah cukup"</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESSERT -->
+      <div class="scene clip" id="sc-dessert" data-start="23.6667" data-duration="6.7333" data-track-index="3">
+        <div class="panel">
+          <div class="kicker">TAK PERLU DAH</div>
+          <div class="title" id="d-title">Sweet craving lepas makan</div>
+          <div class="list">
+            <div class="item x" id="d-1"><span class="tick no"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></span>Dessert<span class="strike"></span></div>
+            <div class="item x" id="d-2"><span class="tick no"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></span>Kuih-muih<span class="strike"></span></div>
+          </div>
+          <div class="note" id="d-note">lepas ambil <b>nasi</b> / meal</div>
+        </div>
+      </div>
+
+      <!-- WONDERS -->
+      <div class="scene clip" id="sc-wonders" data-start="30.5" data-duration="3.2667" data-track-index="3">
+        <div class="panel bare">
+          <div class="badge" id="wo-badge"><small>MEMANG</small>WORK WONDERS</div>
+        </div>
+      </div>
+
+      <!-- WHO -->
+      <div class="scene clip" id="sc-who" data-start="33.8667" data-duration="9.1333" data-track-index="3">
+        <div class="panel">
+          <div class="kicker">UNTUK ANDA</div>
+          <div class="title" id="h-title">Masalah utama berat badan: <b>craving?</b></div>
+          <div class="big-try" id="h-try"><span class="lbl">Try protein</span><span class="num">2×</span><span class="lbl">sehari</span></div>
+        </div>
+      </div>
+
+      <!-- SHAKE -->
+      <div class="scene clip" id="sc-shake" data-start="43.1" data-duration="2.4" data-track-index="3">
+        <div class="panel">
+          <div class="kicker">MAKSUD JIHA</div>
+          <div class="eq" id="sh-eq">
+            <span class="chip">Protein</span><span class="op">=</span><span class="chip res">Protein shake</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCHEDULE -->
+      <div class="scene clip" id="sc-schedule" data-start="45.6" data-duration="6.9333" data-track-index="3">
+        <div class="panel">
+          <div class="kicker">BILA JIHA AMBIL</div>
+          <div class="steps">
+            <div class="step one" id="p-1"><small>1</small>Pagi<span class="sub">buka IF</span></div>
+            <div class="op" id="p-arrow">→</div>
+            <div class="step two" id="p-2"><small>2</small>Petang<span class="sub">tutup IF</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTRO -->
+      <div class="scene clip" id="sc-outro" data-start="52.6667" data-duration="1.7333" data-track-index="3">
+        <div class="panel bare"><div class="cta" id="o-cta">Nak try? <b>Save</b> video ni</div></div>
+      </div>
+
+      <!-- CAPTIONS -->
+      <div class="cap clip" id="cap-0" data-start="0.0" data-duration="2.2333" data-track-index="4"><span class="cap-pill">Jiha start ambil <span class="hl">protein</span> dua kali</span></div>
+      <div class="cap clip" id="cap-1" data-start="2.2333" data-duration="1.2667" data-track-index="4"><span class="cap-pill">menyebabkan Jiha</span></div>
+      <div class="cap clip" id="cap-2" data-start="3.5333" data-duration="1.7333" data-track-index="4"><span class="cap-pill">rasa macam <span class="hl">tak craving</span></span></div>
+      <div class="cap clip" id="cap-3" data-start="5.2667" data-duration="1.2333" data-track-index="4"><span class="cap-pill">As someone yang struggle</span></div>
+      <div class="cap clip" id="cap-4" data-start="6.4667" data-duration="1.4333" data-track-index="4"><span class="cap-pill">dengan <span class="hl">sugar craving</span></span></div>
+      <div class="cap clip" id="cap-5" data-start="7.9" data-duration="0.9333" data-track-index="4"><span class="cap-pill">sangat-sangat membantu</span></div>
+      <div class="cap clip" id="cap-6" data-start="8.8333" data-duration="1.7333" data-track-index="4"><span class="cap-pill">untuk Jiha start</span></div>
+      <div class="cap clip" id="cap-7" data-start="10.5667" data-duration="1.4667" data-track-index="4"><span class="cap-pill">kawal <span class="hl">sugar craving</span></span></div>
+      <div class="cap clip" id="cap-8" data-start="12.0333" data-duration="0.5667" data-track-index="4"><span class="cap-pill">Sebab apa?</span></div>
+      <div class="cap clip" id="cap-9" data-start="12.6333" data-duration="2.0333" data-track-index="4"><span class="cap-pill">Bila kita ambil <span class="hl">protein</span></span></div>
+      <div class="cap clip" id="cap-10" data-start="14.6667" data-duration="1.6" data-track-index="4"><span class="cap-pill">protein bantu maintain</span></div>
+      <div class="cap clip" id="cap-11" data-start="16.2667" data-duration="1.6333" data-track-index="4"><span class="cap-pill">kita punya <span class="hl">energy level</span></span></div>
+      <div class="cap clip" id="cap-12" data-start="17.9" data-duration="1.3667" data-track-index="4"><span class="cap-pill">and then dia bagi kita</span></div>
+      <div class="cap clip" id="cap-13" data-start="19.2667" data-duration="0.8667" data-track-index="4"><span class="cap-pill"><span class="hl">kenyang</span> lebih lama</span></div>
+      <div class="cap clip" id="cap-14" data-start="20.1667" data-duration="2.1333" data-track-index="4"><span class="cap-pill">Bila perut dah kenyang</span></div>
+      <div class="cap clip" id="cap-15" data-start="22.2667" data-duration="1.4" data-track-index="4"><span class="cap-pill">dia kata, okay dah cukup</span></div>
+      <div class="cap clip" id="cap-16" data-start="23.6667" data-duration="1.4667" data-track-index="4"><span class="cap-pill">So kita tak perlu dah</span></div>
+      <div class="cap clip" id="cap-17" data-start="25.1667" data-duration="1.5" data-track-index="4"><span class="cap-pill"><span class="hl">sweet craving</span> daripada dessert</span></div>
+      <div class="cap clip" id="cap-18" data-start="26.6667" data-duration="1.3333" data-track-index="4"><span class="cap-pill">daripada kuih-muih</span></div>
+      <div class="cap clip" id="cap-19" data-start="28.0" data-duration="0.8" data-track-index="4"><span class="cap-pill">yang kita selalu makan</span></div>
+      <div class="cap clip" id="cap-20" data-start="28.8" data-duration="1.7333" data-track-index="4"><span class="cap-pill">lepas kita ambil nasi</span></div>
+      <div class="cap clip" id="cap-21" data-start="30.5333" data-duration="1.4" data-track-index="4"><span class="cap-pill">So memang sangat-sangat</span></div>
+      <div class="cap clip" id="cap-22" data-start="31.9333" data-duration="1.9333" data-track-index="4"><span class="cap-pill"><span class="hl">work wonders</span> untuk Jiha</span></div>
+      <div class="cap clip" id="cap-23" data-start="33.8667" data-duration="1.3" data-track-index="4"><span class="cap-pill">Jadi sapa-sapa yang</span></div>
+      <div class="cap clip" id="cap-24" data-start="35.1667" data-duration="1.4" data-track-index="4"><span class="cap-pill">selalu <span class="hl">craving</span> tu</span></div>
+      <div class="cap clip" id="cap-25" data-start="36.5667" data-duration="2.1667" data-track-index="4"><span class="cap-pill">masalah utama dengan berat</span></div>
+      <div class="cap clip" id="cap-26" data-start="38.7333" data-duration="0.8333" data-track-index="4"><span class="cap-pill">adalah <span class="hl">craving</span></span></div>
+      <div class="cap clip" id="cap-27" data-start="39.5667" data-duration="1.0333" data-track-index="4"><span class="cap-pill">hampa patut try juga</span></div>
+      <div class="cap clip" id="cap-28" data-start="40.6333" data-duration="1.4667" data-track-index="4"><span class="cap-pill">ambil <span class="hl">protein dua kali</span></span></div>
+      <div class="cap clip" id="cap-29" data-start="42.0667" data-duration="1.0667" data-track-index="4"><span class="cap-pill">dalam sehari</span></div>
+      <div class="cap clip" id="cap-30" data-start="43.1333" data-duration="1.3333" data-track-index="4"><span class="cap-pill">Maksud Jiha protein ni</span></div>
+      <div class="cap clip" id="cap-31" data-start="44.4667" data-duration="1.1667" data-track-index="4"><span class="cap-pill">adalah <span class="hl">protein shake</span></span></div>
+      <div class="cap clip" id="cap-32" data-start="45.6333" data-duration="1.9" data-track-index="4"><span class="cap-pill">Jiha ambil <span class="hl">pagi</span> sekali</span></div>
+      <div class="cap clip" id="cap-33" data-start="47.5333" data-duration="1.6" data-track-index="4"><span class="cap-pill">and then <span class="hl">petang</span> sekali</span></div>
+      <div class="cap clip" id="cap-34" data-start="49.1333" data-duration="1.7667" data-track-index="4"><span class="cap-pill">Waktu nak start open IF</span></div>
+      <div class="cap clip" id="cap-35" data-start="50.9333" data-duration="1.7333" data-track-index="4"><span class="cap-pill">and then untuk tutup IF</span></div>
+      <div class="cap clip" id="cap-36" data-start="52.6667" data-duration="0.9667" data-track-index="4"><span class="cap-pill">Sapa-sapa nak try,</span></div>
+      <div class="cap clip" id="cap-37" data-start="53.6333" data-duration="0.6667" data-track-index="4"><span class="cap-pill">boleh <span class="hl">try</span>!</span></div>
+
+      <!-- SFX (no background music) -->
+      <audio id="sfx-0" src="audio/pop.m4a" data-start="0.0" data-duration="0.12" data-volume="0.3" data-track-index="6"></audio>
+      <audio id="sfx-1" src="audio/pop.m4a" data-start="1.3333" data-duration="0.12" data-volume="0.45" data-track-index="7"></audio>
+      <audio id="sfx-2" src="audio/tick.m4a" data-start="4.1667" data-duration="0.08" data-volume="0.35" data-track-index="6"></audio>
+      <audio id="sfx-3" src="audio/whoosh.m4a" data-start="4.9333" data-duration="0.45" data-volume="0.35" data-track-index="7"></audio>
+      <audio id="sfx-4" src="audio/pop.m4a" data-start="7.9" data-duration="0.12" data-volume="0.4" data-track-index="6"></audio>
+      <audio id="sfx-5" src="audio/whoosh.m4a" data-start="11.9" data-duration="0.45" data-volume="0.35" data-track-index="7"></audio>
+      <audio id="sfx-6" src="audio/tick.m4a" data-start="16.8333" data-duration="0.08" data-volume="0.3" data-track-index="6"></audio>
+      <audio id="sfx-7" src="audio/tick.m4a" data-start="19.2667" data-duration="0.08" data-volume="0.3" data-track-index="7"></audio>
+      <audio id="sfx-8" src="audio/tick.m4a" data-start="23.0" data-duration="0.08" data-volume="0.3" data-track-index="6"></audio>
+      <audio id="sfx-9" src="audio/whoosh.m4a" data-start="23.5333" data-duration="0.45" data-volume="0.35" data-track-index="7"></audio>
+      <audio id="sfx-10" src="audio/pop.m4a" data-start="26.1333" data-duration="0.12" data-volume="0.35" data-track-index="6"></audio>
+      <audio id="sfx-11" src="audio/pop.m4a" data-start="27.4667" data-duration="0.12" data-volume="0.35" data-track-index="7"></audio>
+      <audio id="sfx-12" src="audio/ding.m4a" data-start="31.9333" data-duration="1.2" data-volume="0.35" data-track-index="6"></audio>
+      <audio id="sfx-13" src="audio/whoosh.m4a" data-start="33.7333" data-duration="0.45" data-volume="0.35" data-track-index="7"></audio>
+      <audio id="sfx-14" src="audio/pop.m4a" data-start="40.6333" data-duration="0.12" data-volume="0.4" data-track-index="6"></audio>
+      <audio id="sfx-15" src="audio/whoosh.m4a" data-start="43.0" data-duration="0.45" data-volume="0.3" data-track-index="7"></audio>
+      <audio id="sfx-16" src="audio/tick.m4a" data-start="44.6667" data-duration="0.08" data-volume="0.3" data-track-index="6"></audio>
+      <audio id="sfx-17" src="audio/whoosh.m4a" data-start="45.5" data-duration="0.45" data-volume="0.35" data-track-index="7"></audio>
+      <audio id="sfx-18" src="audio/pop.m4a" data-start="46.5333" data-duration="0.12" data-volume="0.35" data-track-index="6"></audio>
+      <audio id="sfx-19" src="audio/pop.m4a" data-start="48.1333" data-duration="0.12" data-volume="0.35" data-track-index="7"></audio>
+      <audio id="sfx-20" src="audio/whoosh.m4a" data-start="52.5333" data-duration="0.45" data-volume="0.3" data-track-index="6"></audio>
+
+      <script src="vendor/gsap.min.js"></script>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+
+        // jump-cut punch-ins
+        tl.set("#video-wrap",{scale:1.0},0.0);
+        tl.set("#video-wrap",{scale:1.07},2.0667);
+        tl.set("#video-wrap",{scale:1.0},2.9);
+        tl.set("#video-wrap",{scale:1.07},4.9667);
+        tl.set("#video-wrap",{scale:1.0},7.8);
+        tl.set("#video-wrap",{scale:1.07},9.9333);
+        tl.set("#video-wrap",{scale:1.0},11.8667);
+        tl.set("#video-wrap",{scale:1.07},17.7);
+        tl.set("#video-wrap",{scale:1.0},20.0667);
+        tl.set("#video-wrap",{scale:1.07},22.1667);
+        tl.set("#video-wrap",{scale:1.0},26.6);
+        tl.set("#video-wrap",{scale:1.07},30.3667);
+        tl.set("#video-wrap",{scale:1.0},33.7667);
+        tl.set("#video-wrap",{scale:1.07},39.4333);
+        tl.set("#video-wrap",{scale:1.0},43.1);
+        tl.set("#video-wrap",{scale:1.07},45.6);
+        tl.set("#video-wrap",{scale:1.0},46.2667);
+        tl.set("#video-wrap",{scale:1.07},49.0333);
+        tl.set("#video-wrap",{scale:1.0},52.5667);
+
+        // scene in/out
+        tl.fromTo("#sc-hook .panel",{opacity:0,y:-30,scale:0.97},{opacity:1,y:0,scale:1,duration:0.35,ease:"power3.out"},0.0);
+        tl.to("#sc-hook .panel",{opacity:0,y:-20,duration:0.22,ease:"power2.in"},4.7333);
+        tl.fromTo("#sc-story .panel",{opacity:0,y:-30,scale:0.97},{opacity:1,y:0,scale:1,duration:0.35,ease:"power3.out"},5.2);
+        tl.to("#sc-story .panel",{opacity:0,y:-20,duration:0.22,ease:"power2.in"},11.6667);
+        tl.fromTo("#sc-why .panel",{opacity:0,y:-30,scale:0.97},{opacity:1,y:0,scale:1,duration:0.35,ease:"power3.out"},12.0);
+        tl.to("#sc-why .panel",{opacity:0,y:-20,duration:0.22,ease:"power2.in"},23.3333);
+        tl.fromTo("#sc-dessert .panel",{opacity:0,y:-30,scale:0.97},{opacity:1,y:0,scale:1,duration:0.35,ease:"power3.out"},23.6667);
+        tl.to("#sc-dessert .panel",{opacity:0,y:-20,duration:0.22,ease:"power2.in"},30.1667);
+        tl.fromTo("#sc-wonders .panel",{opacity:0,y:-30,scale:0.97},{opacity:1,y:0,scale:1,duration:0.35,ease:"power3.out"},30.5);
+        tl.to("#sc-wonders .panel",{opacity:0,y:-20,duration:0.22,ease:"power2.in"},33.5333);
+        tl.fromTo("#sc-who .panel",{opacity:0,y:-30,scale:0.97},{opacity:1,y:0,scale:1,duration:0.35,ease:"power3.out"},33.8667);
+        tl.to("#sc-who .panel",{opacity:0,y:-20,duration:0.22,ease:"power2.in"},42.7667);
+        tl.fromTo("#sc-shake .panel",{opacity:0,y:-30,scale:0.97},{opacity:1,y:0,scale:1,duration:0.35,ease:"power3.out"},43.1);
+        tl.to("#sc-shake .panel",{opacity:0,y:-20,duration:0.22,ease:"power2.in"},45.2667);
+        tl.fromTo("#sc-schedule .panel",{opacity:0,y:-30,scale:0.97},{opacity:1,y:0,scale:1,duration:0.35,ease:"power3.out"},45.6);
+        tl.to("#sc-schedule .panel",{opacity:0,y:-20,duration:0.22,ease:"power2.in"},52.3333);
+        tl.fromTo("#sc-outro .panel",{opacity:0,y:-30,scale:0.97},{opacity:1,y:0,scale:1,duration:0.35,ease:"power3.out"},52.6667);
+        tl.to("#sc-outro .panel",{opacity:0,y:-20,duration:0.22,ease:"power2.in"},54.1667);
+
+        // element animations
+        tl.from(".hook-1", { opacity: 0, y: 16, duration: 0.25, ease: "power2.out" }, 0.0);
+        tl.fromTo("#hook-2x", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 1.3333);
+        tl.from("#hook-res", { opacity: 0, y: 16, duration: 0.25, ease: "power2.out" }, 4.1667);
+        tl.from("#s-title", { opacity: 0, y: 16, duration: 0.25, ease: "power2.out" }, 5.6);
+        tl.from("#s-help", { opacity: 0, scale: 0.6, duration: 0.3, ease: "back.out(2)" }, 7.9);
+        tl.from("#w-q", { opacity: 0, scale: 0.6, duration: 0.3, ease: "back.out(2)" }, 12.0333);
+        tl.from("#w-1", { opacity: 0, x: -40, duration: 0.3, ease: "power3.out" }, 16.8333);
+        tl.from("#w-2", { opacity: 0, x: -40, duration: 0.3, ease: "power3.out" }, 19.2667);
+        tl.from("#w-3", { opacity: 0, x: -40, duration: 0.3, ease: "power3.out" }, 22.9);
+        tl.from("#d-title", { opacity: 0, y: 16, duration: 0.25, ease: "power2.out" }, 23.9);
+        tl.from("#d-1", { opacity: 0, x: -40, duration: 0.3, ease: "power3.out" }, 26.1333);
+        tl.from("#d-2", { opacity: 0, x: -40, duration: 0.3, ease: "power3.out" }, 27.4667);
+        tl.from(["#d-1 .strike", "#d-2 .strike"], { scaleX: 0, duration: 0.35, stagger: 0.25, ease: "power2.out" }, 28.5);
+        tl.from("#d-note", { opacity: 0, y: 16, duration: 0.25, ease: "power2.out" }, 28.8);
+        tl.fromTo("#wo-badge", { opacity: 0, scale: 0.5, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.2)" }, 31.8667);
+        tl.from("#h-title", { opacity: 0, y: 16, duration: 0.25, ease: "power2.out" }, 35.2);
+        tl.from("#h-try", { opacity: 0, scale: 0.6, duration: 0.3, ease: "back.out(2)" }, 40.6333);
+        tl.from("#sh-eq", { opacity: 0, scale: 0.6, duration: 0.3, ease: "back.out(2)" }, 44.6);
+        tl.from("#p-1", { opacity: 0, scale: 0.6, duration: 0.3, ease: "back.out(2)" }, 46.5333);
+        tl.from("#p-arrow", { opacity: 0, y: 16, duration: 0.25, ease: "power2.out" }, 47.6);
+        tl.from("#p-2", { opacity: 0, scale: 0.6, duration: 0.3, ease: "back.out(2)" }, 48.1333);
+        tl.from("#p-1 .sub", { opacity: 0, y: 16, duration: 0.25, ease: "power2.out" }, 50.3333);
+        tl.from("#p-2 .sub", { opacity: 0, y: 16, duration: 0.25, ease: "power2.out" }, 51.7333);
+        tl.from("#o-cta", { opacity: 0, scale: 0.6, duration: 0.3, ease: "back.out(2)" }, 52.7);
+
+        // captions
+        tl.fromTo("#cap-0 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},0.0);
+        tl.fromTo("#cap-1 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},2.2333);
+        tl.fromTo("#cap-2 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},3.5333);
+        tl.fromTo("#cap-3 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},5.2667);
+        tl.fromTo("#cap-4 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},6.4667);
+        tl.fromTo("#cap-5 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},7.9);
+        tl.fromTo("#cap-6 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},8.8333);
+        tl.fromTo("#cap-7 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},10.5667);
+        tl.fromTo("#cap-8 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},12.0333);
+        tl.fromTo("#cap-9 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},12.6333);
+        tl.fromTo("#cap-10 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},14.6667);
+        tl.fromTo("#cap-11 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},16.2667);
+        tl.fromTo("#cap-12 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},17.9);
+        tl.fromTo("#cap-13 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},19.2667);
+        tl.fromTo("#cap-14 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},20.1667);
+        tl.fromTo("#cap-15 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},22.2667);
+        tl.fromTo("#cap-16 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},23.6667);
+        tl.fromTo("#cap-17 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},25.1667);
+        tl.fromTo("#cap-18 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},26.6667);
+        tl.fromTo("#cap-19 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},28.0);
+        tl.fromTo("#cap-20 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},28.8);
+        tl.fromTo("#cap-21 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},30.5333);
+        tl.fromTo("#cap-22 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},31.9333);
+        tl.fromTo("#cap-23 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},33.8667);
+        tl.fromTo("#cap-24 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},35.1667);
+        tl.fromTo("#cap-25 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},36.5667);
+        tl.fromTo("#cap-26 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},38.7333);
+        tl.fromTo("#cap-27 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},39.5667);
+        tl.fromTo("#cap-28 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},40.6333);
+        tl.fromTo("#cap-29 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},42.0667);
+        tl.fromTo("#cap-30 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},43.1333);
+        tl.fromTo("#cap-31 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},44.4667);
+        tl.fromTo("#cap-32 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},45.6333);
+        tl.fromTo("#cap-33 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},47.5333);
+        tl.fromTo("#cap-34 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},49.1333);
+        tl.fromTo("#cap-35 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},50.9333);
+        tl.fromTo("#cap-36 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},52.6667);
+        tl.fromTo("#cap-37 .cap-pill",{opacity:0,y:14,scale:0.96},{opacity:1,y:0,scale:1,duration:0.18,ease:"power2.out"},53.6333);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["manfaat-protein"] = tl;
+      </script>
+    </div>
+  </body>
+</html>
