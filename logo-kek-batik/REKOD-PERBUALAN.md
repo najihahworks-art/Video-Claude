@@ -56,7 +56,12 @@ Setiap konsep ada versi latar krim, latar coklat dan ikon profil (1200×1200).
 
 **Perubahan:** Simbol jadi bulatan coklat. Kepingan biskut dipotong ikut bentuk bulat, jadi nampak macam keratan kek batik gulung yang baru dihiris. Ada bingkai coklat di sekeliling.
 
-**Pilihan pemilik:** _(belum)_
+**Pilihan pemilik (15 Nov 2026):** Minta fail PNG untuk 3 versi ni:
+- **C1** = `png/C-slice-brown.png` (konsep C, latar coklat)
+- **B2** = `png/B-serif-cream.png` (konsep B, latar krim)
+- **B3** = `png/B-serif-icon.png` (ikon profil "BRB")
+
+(Nombor ikut lajur dalam `preview-semua-konsep.png`: 1 = latar coklat, 2 = latar krim, 3 = ikon.)
 
 ## Tagline
 
