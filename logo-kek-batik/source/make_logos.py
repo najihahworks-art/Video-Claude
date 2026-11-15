@@ -57,6 +57,44 @@ def spiral(cx, cy, r_max, turns, stroke, color):
     d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
     return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{stroke}" stroke-linecap="round" stroke-linejoin="round"/>'
 
+
+import random
+# Kek batik slice: chocolate block with broken biscuit pieces laid in layers
+def gen(seed, rows=5):
+    rnd=random.Random(seed); out=[]
+    rh=1/rows
+    for ri in range(rows):
+        y=rh*(ri+0.5)+rnd.uniform(-0.015,0.015)
+        x=rnd.uniform(0.0,0.06)
+        while True:
+            w=rnd.choice([rnd.uniform(0.10,0.17), rnd.uniform(0.22,0.38)])
+            if x+w>1.0:
+                if 1.0-x>0.09: out.append((x+(1.0-x)/2, y+rnd.uniform(-.02,.02), 1.0-x-0.01, rnd.uniform(0.09,0.12), rnd.uniform(-14,14), rnd.random()))
+                break
+            out.append((x+w/2, y+rnd.uniform(-.02,.02), w, rnd.uniform(0.09,0.12), rnd.uniform(-12,12), rnd.random()))
+            x+=w+rnd.uniform(0.045,0.07)
+    return out
+def slice2(cx,cy,size,choc,bis,shards,outline=None):
+    x0,y0=cx-size/2,cy-size/2
+    o=f' stroke="{outline}" stroke-width="{size*0.035:.1f}"' if outline else ""
+    s=[f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{size:.1f}" height="{size:.1f}" rx="{size*0.13:.1f}" fill="{choc}"{o}/>']
+    inner=size*0.80; ix,iy=cx-inner/2,cy-inner/2
+    for (x,y,w,h,r,k) in shards:
+        pw,ph=w*inner,h*inner
+        # broken end on one side: jagged 3-point edge
+        a=ph*0.25
+        if k<0.5:
+            pts=[(-pw/2,-ph/2),(pw/2,-ph/2),(pw/2-a*0.6,-ph*0.1),(pw/2+a*0.3,ph*0.2),(pw/2-a*0.2,ph/2),(-pw/2,ph/2)]
+        else:
+            pts=[(-pw/2+a*0.4,-ph/2),(pw/2,-ph/2),(pw/2,ph/2),(-pw/2,ph/2),(-pw/2+a*0.5,ph*0.15),(-pw/2-a*0.2,-ph*0.15)]
+        d=" ".join(f"{p:.1f},{q:.1f}" for p,q in pts)
+        s.append(f'<polygon points="{d}" fill="{bis}" stroke="{bis}" stroke-width="{size*0.015:.1f}" stroke-linejoin="round" transform="translate({ix+x*inner:.1f},{iy+y*inner:.1f}) rotate({r:.1f})"/>')
+    return "".join(s)
+SHARDS = gen(1)
+
+def batik_slice(cx, cy, size, choc, biscuit, outline=None):
+    return slice2(cx, cy, size, choc, biscuit, SHARDS, outline)
+
 def wave(y, amp, w, n, fill, top=True):
     # wavy edge across width w at height y; fills area above (top=True)
     seg = w / n
@@ -101,7 +139,7 @@ def concept_a_icon(bg, fg):
 # ---------- Concept B: Soft Serif ----------
 def concept_b(bg, fg):
     b = []
-    b.append(spiral(600, 300, 120, 3.2, 30, fg))
+    b.append(batik_slice(600, 300, 230, BROWN, CREAM, outline=CREAM if bg == BROWN else None))
     t, _ = text_el("fraunces", "Batik Roll", 190, 600, 680, fg, tracking=-0.02)
     b.append(t)
     t, _ = text_el("fraunces", "Bites", 190, 600, 860, fg, tracking=-0.02)
@@ -112,16 +150,15 @@ def concept_b(bg, fg):
     return svg("".join(b), bg=bg)
 
 def concept_b_icon(bg, fg):
-    b = [spiral(600, 470, 210, 3.2, 52, fg)]
+    b = [batik_slice(600, 480, 440, BROWN, CREAM)]
     t, _ = text_el("fraunces", "BRB", 150, 600, 920, fg, tracking=0.12)
     b.append(t)
     return svg("".join(b), bg=bg)
 
-# ---------- Concept C: Swirl Badge ----------
+# ---------- Concept C: Batik Slice Badge ----------
 def concept_c(bg, fg):
     b = []
-    b.append(f'<circle cx="600" cy="440" r="250" fill="{fg}"/>')
-    b.append(spiral(600, 440, 175, 3.4, 40, bg))
+    b.append(batik_slice(600, 440, 460, BROWN, CREAM, outline=CREAM if bg == BROWN else None))
     t, _ = text_el("outfit", "BATIK ROLL BITES", 92, 600, 880, fg, tracking=0.12)
     b.append(t)
     t, _ = text_el("dmsans", "brb, on a sweet escape", 46, 600, 970, MID if bg != BROWN else "#C9A98A", tracking=0.04)
@@ -129,7 +166,7 @@ def concept_c(bg, fg):
     return svg("".join(b), bg=bg)
 
 def concept_c_icon(bg, fg):
-    b = [f'<circle cx="600" cy="600" r="470" fill="{fg}"/>', spiral(600, 600, 340, 3.4, 74, bg)]
+    b = [batik_slice(600, 600, 720, BROWN, CREAM)]
     return svg("".join(b), bg=bg)
 
 files = {
@@ -139,9 +176,9 @@ files = {
     "B-serif-cream.svg": concept_b(LIGHT, BROWN),
     "B-serif-brown.svg": concept_b(BROWN, CREAM),
     "B-serif-icon.svg": concept_b_icon(CREAM, BROWN),
-    "C-swirl-cream.svg": concept_c(CREAM, BROWN),
-    "C-swirl-brown.svg": concept_c(BROWN, CREAM),
-    "C-swirl-icon.svg": concept_c_icon(CREAM, BROWN),
+    "C-slice-cream.svg": concept_c(CREAM, BROWN),
+    "C-slice-brown.svg": concept_c(BROWN, CREAM),
+    "C-slice-icon.svg": concept_c_icon(CREAM, BROWN),
 }
 for k, v in files.items():
     save(k, v)

@@ -36,10 +36,19 @@ Font (semua percuma, Google Fonts, boleh guna untuk komersial): Bagel Fat One, F
 
 ### Konsep pusingan 1
 - **A – Groovy:** huruf tebal bulat "batik / roll bites" dengan band beralun. Paling dekat dengan inspo. Ikon profil: "brb".
-- **B – Serif lembut:** font serif elegan dengan simbol lingkaran (keratan kek batik gulung). Paling nampak premium. Ikon profil: lingkaran + "BRB".
-- **C – Swirl badge:** bulatan coklat dengan lingkaran krim, huruf sans-serif yang jarang. Paling minimalis, dan ikonnya paling jelas walaupun saiz kecil.
+- **B – Serif lembut** _(simbol ditukar dalam pusingan 2)_: font serif elegan dengan simbol lingkaran (keratan kek batik gulung). Paling nampak premium. Ikon profil: lingkaran + "BRB".
+- **C – Swirl badge** _(simbol ditukar dalam pusingan 2)_: bulatan coklat dengan lingkaran krim, huruf sans-serif yang jarang. Paling minimalis, dan ikonnya paling jelas walaupun saiz kecil.
 
 Setiap konsep ada versi latar krim, latar coklat dan ikon profil (1200×1200).
+
+### Pusingan 2: tukar simbol lingkaran (15 Nov 2026)
+
+**Permintaan:** Logo yang berpusing (lingkaran) ditukar. Ambil inspirasi dari corak potongan kek batik (`inspo/inspo-potongan-kek-batik.jpg`).
+
+**Perubahan:**
+- Simbol lingkaran dalam konsep B dan C diganti dengan **potongan kek batik**: segi empat coklat bucu bulat, dengan kepingan biskut krim tersusun ikut lapisan. Setiap kepingan senget sikit, dan sebelah hujungnya macam biskut patah.
+- Konsep C ditukar nama kepada **C – Batik Slice Badge** (fail `C-slice-*`).
+- Konsep A tak berubah sebab memang tiada simbol lingkaran.
 
 **Pilihan pemilik:** _(belum)_
 
