@@ -63,6 +63,16 @@ Setiap konsep ada versi latar krim, latar coklat dan ikon profil (1200×1200).
 
 (Nombor ikut lajur dalam `preview-semua-konsep.png`: 1 = latar coklat, 2 = latar krim, 3 = ikon.)
 
+### Versi latar telus (15 Nov 2026)
+
+**Permintaan:** Versi transparent untuk C1, B2, B3.
+
+Setiap satu ada 2 warna, dalam `png-transparent/` (PNG, dipotong rapat ikut logo) dan `svg/transparent/`:
+- `*-coklat.png`: tulisan coklat, untuk letak atas latar **cerah** (gambar produk, video terang)
+- `*-krim.png`: tulisan krim, untuk letak atas latar **gelap**
+
+Fail: `C1-slice-*`, `B2-serif-*`, `B3-icon-*`. Contoh rupa atas latar cerah dan gelap: `png-transparent/preview-transparent.png`.
+
 ## Tagline
 
 **Permintaan (15 Nov 2026):** Tambah tagline yang cliché sikit, guna "be right back" (BRB = Batik Roll Bites) untuk kaitkan makan kek batik sebagai *sweet escape*.

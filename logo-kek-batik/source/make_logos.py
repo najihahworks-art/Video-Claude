@@ -156,7 +156,7 @@ def concept_b(bg, fg):
     return svg("".join(b), bg=bg)
 
 def concept_b_icon(bg, fg):
-    b = [batik_slice(600, 480, 440, BROWN, CREAM)]
+    b = [batik_slice(600, 480, 440, BROWN, CREAM, outline=CREAM if bg == BROWN else None)]
     t, _ = text_el("fraunces", "BRB", 150, 600, 920, fg, tracking=0.12)
     b.append(t)
     return svg("".join(b), bg=bg)
@@ -186,6 +186,18 @@ files = {
     "C-slice-brown.svg": concept_c(BROWN, CREAM),
     "C-slice-icon.svg": concept_c_icon(CREAM, BROWN),
 }
+import re
+def transparent(x):
+    return re.sub(r'<rect width="1200" height="1200" fill="[^"]+"/>', '', x, count=1)
+files.update({
+    "transparent/C1-slice-coklat.svg": transparent(concept_c(CREAM, BROWN)),
+    "transparent/C1-slice-krim.svg": transparent(concept_c(BROWN, CREAM)),
+    "transparent/B2-serif-coklat.svg": transparent(concept_b(LIGHT, BROWN)),
+    "transparent/B2-serif-krim.svg": transparent(concept_b(BROWN, CREAM)),
+    "transparent/B3-icon-coklat.svg": transparent(concept_b_icon(CREAM, BROWN)),
+    "transparent/B3-icon-krim.svg": transparent(concept_b_icon(BROWN, CREAM)),
+})
+os.makedirs(os.path.join(OUT, "transparent"), exist_ok=True)
 for k, v in files.items():
     save(k, v)
 print("ok", len(files))
