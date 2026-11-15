@@ -50,6 +50,12 @@ Setiap konsep ada versi latar krim, latar coklat dan ikon profil (1200×1200).
 - Konsep C ditukar nama kepada **C – Batik Slice Badge** (fail `C-slice-*`).
 - Konsep A tak berubah sebab memang tiada simbol lingkaran.
 
+### Pusingan 3: bentuk bulat (15 Nov 2026)
+
+**Permintaan:** Tukar bentuk segi empat jadi bulat, sebab produk ni kek batik **gulung** (roll).
+
+**Perubahan:** Simbol jadi bulatan coklat. Kepingan biskut dipotong ikut bentuk bulat, jadi nampak macam keratan kek batik gulung yang baru dihiris. Ada bingkai coklat di sekeliling.
+
 **Pilihan pemilik:** _(belum)_
 
 ## Tagline

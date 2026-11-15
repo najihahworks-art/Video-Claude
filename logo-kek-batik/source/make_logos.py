@@ -74,11 +74,16 @@ def gen(seed, rows=5):
             out.append((x+w/2, y+rnd.uniform(-.02,.02), w, rnd.uniform(0.09,0.12), rnd.uniform(-12,12), rnd.random()))
             x+=w+rnd.uniform(0.045,0.07)
     return out
+_clip_n = 0
 def slice2(cx,cy,size,choc,bis,shards,outline=None):
     x0,y0=cx-size/2,cy-size/2
     o=f' stroke="{outline}" stroke-width="{size*0.035:.1f}"' if outline else ""
-    s=[f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{size:.1f}" height="{size:.1f}" rx="{size*0.13:.1f}" fill="{choc}"{o}/>']
-    inner=size*0.80; ix,iy=cx-inner/2,cy-inner/2
+    global _clip_n
+    _clip_n += 1
+    cid = f"roll{_clip_n}"
+    s=[f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{size/2:.1f}" fill="{choc}"{o}/>',
+       f'<clipPath id="{cid}"><circle cx="{cx:.1f}" cy="{cy:.1f}" r="{size*0.40:.1f}"/></clipPath><g clip-path="url(#{cid})">']
+    inner=size*0.86; ix,iy=cx-inner/2,cy-inner/2
     for (x,y,w,h,r,k) in shards:
         pw,ph=w*inner,h*inner
         # broken end on one side: jagged 3-point edge
@@ -89,6 +94,7 @@ def slice2(cx,cy,size,choc,bis,shards,outline=None):
             pts=[(-pw/2+a*0.4,-ph/2),(pw/2,-ph/2),(pw/2,ph/2),(-pw/2,ph/2),(-pw/2+a*0.5,ph*0.15),(-pw/2-a*0.2,-ph*0.15)]
         d=" ".join(f"{p:.1f},{q:.1f}" for p,q in pts)
         s.append(f'<polygon points="{d}" fill="{bis}" stroke="{bis}" stroke-width="{size*0.015:.1f}" stroke-linejoin="round" transform="translate({ix+x*inner:.1f},{iy+y*inner:.1f}) rotate({r:.1f})"/>')
+    s.append("</g>")
     return "".join(s)
 SHARDS = gen(1)
 
