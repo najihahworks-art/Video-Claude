@@ -73,6 +73,45 @@ Setiap satu ada 2 warna, dalam `png-transparent/` (PNG, dipotong rapat ikut logo
 
 Fail: `C1-slice-*`, `B2-serif-*`, `B3-icon-*`. Contoh rupa atas latar cerah dan gelap: `png-transparent/preview-transparent.png`.
 
+## Packaging: sleeve dan stiker (15 Nov 2026)
+
+**Permintaan:** Sleeve atau stiker dengan pilihan perisa (Classic / Magnum / Hazelnut), "manufactured by", "best by" dan "Buatan Malaysia". Pemilik juga tanya apa lagi maklumat yang perlu ada.
+
+**Warna ikut perisa:**
+| Perisa | Latar | Aksen |
+|---|---|---|
+| Classic | Krim `#F3E6D0` | Coklat |
+| Magnum | Coklat gelap `#2B1810` | Emas `#C9A45C` |
+| Hazelnut | Tan `#D9B68F` | Coklat |
+
+**Sleeve** (`packaging/sleeve/`): balut keliling bekas segi empat. Saiz andaian: lebar sleeve 120 mm, panel ATAS 70 · DEPAN 60 · BAWAH 70 · BELAKANG 60 · GAM 10 mm, termasuk bleed 3 mm.
+- ATAS: band beralun, simbol keratan, nama perisa dan penerangan
+- DEPAN: wordmark "Batik Roll Bites" dan tagline
+- BAWAH: ramuan, alergen, simpanan, dibuat oleh, kotak Best By dan Batch, berat bersih, Buatan Malaysia
+- BELAKANG (dipusing 180°): "be right back, on a sweet escape.", penerangan, @handle media sosial
+- `*.pdf` untuk cetak, `*-guide.png` tunjuk garisan lipat
+
+**Stiker** (`packaging/stiker/`): A4 setiap perisa, 6 stiker bulat 60 mm dan 4 label maklumat 85×55 mm. Cetak 100%.
+
+**Placeholder yang perlu diisi:** nama syarikat, No. SSM, alamat, no. telefon, berat bersih, handle media sosial. Ramuan dan alergen dalam fail ini hanya **contoh** dan perlu disahkan ikut resepi sebenar.
+
+**Isu belum selesai:**
+- Saiz sebenar bekas (P × L × T)
+- Nama "Magnum" ialah tanda dagangan Unilever. Dicadangkan tukar nama (contoh: "Choc Shell", "Double Choc") sebelum cetak untuk jualan.
+
+**Maklumat lain yang biasa perlu ada pada label makanan di Malaysia** (semak dengan KKM / Bahagian Keselamatan dan Kualiti Makanan):
+1. Nama makanan / jenis produk (contoh: "Kek Batik")
+2. Senarai ramuan, ikut berat dari paling banyak ke paling sedikit
+3. Pengisytiharan alergen
+4. Berat bersih
+5. Nama dan alamat pengeluar
+6. Tarikh luput / "Guna Sebelum"
+7. Arahan penyimpanan
+8. Negara asal ("Buatan Malaysia")
+9. Label mesti dalam Bahasa Malaysia (boleh tambah English)
+10. Logo Halal hanya boleh diletak jika ada sijil JAKIM/JAIN
+11. Pilihan: no. kelompok, harga, kod bar, QR ke media sosial
+
 ## Tagline
 
 **Permintaan (15 Nov 2026):** Tambah tagline yang cliché sikit, guna "be right back" (BRB = Batik Roll Bites) untuk kaitkan makan kek batik sebagai *sweet escape*.
