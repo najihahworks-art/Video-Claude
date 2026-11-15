@@ -126,6 +126,32 @@ Fail: `C1-slice-*`, `B2-serif-*`, `B3-icon-*`. Contoh rupa atas latar cerah dan 
 - Ramuan digabung: ramuan asas, kemudian "Magnum: + ..." dan "Hazelnut: + ...". Alergen pula sebut kacang hazelnut untuk perisa Hazelnut.
 - Bahagian warna ikut perisa di atas tidak terpakai lagi.
 
+## Packaging untuk pos (15 Nov 2026)
+
+**Soalan:** Jenis packaging yang sesuai untuk kek batik yang dihantar melalui pos.
+
+**Cabaran:** cuaca panas (coklat dan mentega boleh lembik), kotak terhentak dalam perjalanan, dan masa transit 1–3 hari.
+
+**Pilihan bekas:**
+| Jenis | Kelebihan | Kekurangan |
+|---|---|---|
+| Bekas plastik keras PP/PET segi empat, penutup kedap | Tahan hentakan, kedap, murah, padan dengan design sleeve | Kurang mesra alam |
+| Tin bulat | Premium, padan bentuk "roll" dan stiker bulat, sesuai untuk hadiah | Lebih mahal, berat (kos pos naik) |
+| Bekas aluminium foil + penutup | Murah, kedap | Mudah kemik, nampak kurang premium |
+| Kotak kraft bertingkap | Cantik untuk gambar | Tak tahan hentakan, perlu pembalut dalam |
+| Vacuum / pouch heat-seal | Paling kedap, tahan lebih lama | Perlu mesin sealer |
+
+**Cadangan:** pouch vacuum atau cling wrap, dalam bekas PP keras dengan sleeve, dalam beg bubble foil (thermal) dengan ice pack, dalam kotak kadbod beralun dengan bubble wrap.
+
+**Tips pos:**
+- Pos hari Isnin–Rabu sahaja, supaya parcel tak tersangkut di gudang hujung minggu
+- Guna servis next-day
+- Tampal label "Makanan / Mudah Rosak / Simpan Sejuk / Arah Atas"
+- Buat ujian hantar ke diri sendiri dulu
+- Sabah/Sarawak ambil masa transit lebih lama
+
+**Nota:** Saiz sleeve bergantung pada bekas yang dipilih. Pilih bekas dahulu, kemudian ukur.
+
 ## Tagline
 
 **Permintaan (15 Nov 2026):** Tambah tagline yang cliché sikit, guna "be right back" (BRB = Batik Roll Bites) untuk kaitkan makan kek batik sebagai *sweet escape*.
