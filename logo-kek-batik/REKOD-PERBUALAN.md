@@ -93,7 +93,9 @@ Fail: `C1-slice-*`, `B2-serif-*`, `B3-icon-*`. Contoh rupa atas latar cerah dan 
 
 **Stiker** (`packaging/stiker/`): A4 setiap perisa, 6 stiker bulat 60 mm dan 4 label maklumat 85×55 mm. Cetak 100%.
 
-**Placeholder yang perlu diisi:** nama syarikat, No. SSM, alamat, no. telefon, berat bersih, handle media sosial. Ramuan dan alergen dalam fail ini hanya **contoh** dan perlu disahkan ikut resepi sebenar.
+**Handle media sosial (disahkan 15 Nov 2026):** `@batikrollbites_brb` (IG, TikTok, FB, Threads). Handle `@batikrollbites` sebelum ni salah.
+
+**Placeholder yang perlu diisi:** nama syarikat, No. SSM, alamat, no. telefon, berat bersih. Ramuan dan alergen dalam fail ini hanya **contoh** dan perlu disahkan ikut resepi sebenar.
 
 **Isu belum selesai:**
 - Saiz sebenar bekas (P × L × T)

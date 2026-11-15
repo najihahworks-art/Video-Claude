@@ -17,7 +17,7 @@ INFO = {
     "ssm": "[No. SSM]",
     "address": "[Alamat penuh, poskod, negeri]",
     "phone": "[No. telefon]",
-    "handle": "@batikrollbites",
+    "handle": "@batikrollbites_brb",
     "net_weight": "_____ g",
 }
 BASE_ING = ("Biskut Marie (tepung gandum, gula, minyak sayuran, agen penaik), coklat masakan, "
