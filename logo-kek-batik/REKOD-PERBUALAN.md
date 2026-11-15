@@ -6,7 +6,7 @@ Fail ini simpan rekod perbualan dan keputusan untuk projek logo, supaya boleh ru
 
 **Permintaan:** Buat logo untuk bisnes kek batik. Simpan rekod perbualan untuk rujukan masa depan.
 
-**Status:** Tunggu maklumat asas daripada pemilik bisnes.
+**Status:** Maklumat asas diterima. 3 konsep pertama siap, tunggu pilihan.
 
 **Soalan yang ditanya:**
 1. Nama bisnes (dan tagline, kalau ada)
@@ -15,12 +15,37 @@ Fail ini simpan rekod perbualan dan keputusan untuk projek logo, supaya boleh ru
 4. Di mana logo akan digunakan: label kotak/bekas, Instagram/TikTok, banner gerai, kad nama
 5. Logo atau contoh yang disukai (kalau ada)
 
-**Jawapan:** _(belum)_
+**Jawapan (15 Nov 2026):**
+- Nama: **Batik Roll Bites**
+- Gaya: moden minimalis, aesthetic
+- Warna: coklat + krim
+- Platform: TikTok, Instagram, Facebook, Threads
+- Inspirasi: pembungkusan @mamibombay (`inspo/inspo-mamibombay.png`): wordmark tebal bulat gaya retro, band coklat beralun macam coklat cair, tulisan kecil huruf besar yang jarang-jarang
 
 ## Keputusan reka bentuk
 
-_(akan dikemas kini)_
+Palet warna:
+| Nama | Hex |
+|---|---|
+| Coklat gelap | `#4A2C1D` |
+| Coklat sederhana | `#8A5A3B` |
+| Krim | `#F3E6D0` |
+| Krim cerah | `#FBF5EA` |
+
+Font (semua percuma, Google Fonts, boleh guna untuk komersial): Bagel Fat One, Fraunces, Outfit, DM Sans.
+
+### Konsep pusingan 1
+- **A – Groovy:** huruf tebal bulat "batik / roll bites" dengan band beralun. Paling dekat dengan inspo. Ikon profil: "brb".
+- **B – Serif lembut:** font serif elegan dengan simbol lingkaran (keratan kek batik gulung). Paling nampak premium. Ikon profil: lingkaran + "BRB".
+- **C – Swirl badge:** bulatan coklat dengan lingkaran krim, huruf sans-serif yang jarang. Paling minimalis, dan ikonnya paling jelas walaupun saiz kecil.
+
+Setiap konsep ada versi latar krim, latar coklat dan ikon profil (1200×1200).
+
+**Pilihan pemilik:** _(belum)_
 
 ## Fail logo
 
-_(akan ditambah dalam folder ini)_
+- `preview-semua-konsep.png`: semua konsep dalam satu gambar
+- `svg/`: fail vektor (boleh besarkan tanpa pecah, untuk cetak)
+- `png/`: 1200×1200, sedia untuk upload ke media sosial
+- `source/make_logos.py`: skrip untuk jana semula logo
