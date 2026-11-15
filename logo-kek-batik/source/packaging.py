@@ -1,4 +1,4 @@
-"""Batik Roll Bites packaging: sleeve (wrap) + sticker sheet, per flavour.
+"""Batik Roll Bites packaging: one sleeve + one sticker sheet for all flavours (tick-box flavour).
 All units are millimetres. Text is converted to outlines so printing needs no fonts.
 Usage: python3 packaging.py OUTDIR
 """
@@ -42,6 +42,13 @@ FLAVOURS = {
         allergens="Mengandungi gandum (gluten), susu, soya dan kacang hazelnut.",
     ),
 }
+FLAVOUR_NAMES = ["Classic", "Magnum", "Hazelnut"]
+U = dict(
+    bg=CREAM, ink=BROWN, band=BROWN, band_ink=CREAM, accent=MID, ring=None,
+    ingredients=BASE_ING + ". Magnum: + coklat salutan (gula, lemak sayuran, serbuk koko, susu tepung, lesitin soya). "
+                "Hazelnut: + kacang hazelnut, sapuan coklat hazelnut.",
+    allergens="Mengandungi gandum (gluten), susu dan soya. Perisa Hazelnut juga mengandungi kacang hazelnut.",
+)
 STORAGE = "Simpan dalam peti sejuk (0-4°C). Paling sedap dimakan sejuk."
 
 # ---------------- helpers ----------------
@@ -79,6 +86,22 @@ def labelled(label, body, size, x, y, maxw, ink, accent):
     p, y2 = para("dmsans", body, size, x, y + size * 1.35, maxw, ink)
     out.append(p)
     return "".join(out), y2 + size * 0.55
+
+def checkbox(x, y, s, label, font_name, size, ink, gap=1.4):
+    """box with top-left at (x, y-s), label baseline at y; returns (svg, total width)"""
+    box = f'<rect x="{x:.2f}" y="{y-s:.2f}" width="{s:.2f}" height="{s:.2f}" rx="{s*0.18:.2f}" fill="none" stroke="{ink}" stroke-width="{max(0.25, s*0.08):.2f}"/>'
+    lw = width(font_name, label, size)
+    return box + t(font_name, label, size, x + s + gap, y - (s - size * 0.72) / 2, ink), s + gap + lw
+
+def checkbox_row(cx, y, s, font_name, size, ink, spacing):
+    parts = [checkbox(0, 0, s, n, font_name, size, ink) for n in FLAVOUR_NAMES]
+    total = sum(w for _, w in parts) + spacing * (len(parts) - 1)
+    x = cx - total / 2
+    out = []
+    for el, w in parts:
+        out.append(f'<g transform="translate({x:.2f},{y:.2f})">{el}</g>')
+        x += w + spacing
+    return "".join(out), total
 
 def svg_mm(body, w, h):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="{h}mm" '
@@ -127,13 +150,14 @@ def sleeve(f, guides=False):
     o.append(f'<rect x="0" y="0" width="{W}" height="{y0}" fill="{f["band"]}"/>')
     o.append(t("dmsans", "KEK BATIK GULUNG  ·  HOMEMADE", 2.6, cx, y0 + 10.5, f["band_ink"], tracking=0.3, anchor="middle"))
     o.append(batik_slice(B + 26, y0 + 44, 30, BROWN, CREAM, outline=f["ring"] or (CREAM if f["bg"] == BROWN else None)))
-    o.append(t("fraunces", f["name"], fit("fraunces", f["name"], 15, 64), B + 48, y0 + 45, f["ink"]))
-    p, _ = para("dmsans", f["desc"], 3.0, B + 48.5, y0 + 52.5, 64, f["ink"])
-    o.append(p)
+    o.append(t("dmsansbold", "PERISA / FLAVOUR", 2.4, B + 50, y0 + 30.5, f["accent"], tracking=0.2))
+    for i, n in enumerate(FLAVOUR_NAMES):
+        el, _ = checkbox(B + 50, y0 + 39.5 + i * 8.5, 5.2, n, "fraunces", 6.2, f["ink"], gap=3)
+        o.append(el)
 
     # FRONT: wordmark
     y0, h = panel_y("FRONT")
-    o.append(t("dmsans", f'KEK BATIK  ·  {f["name"].upper()}', 2.8, cx, y0 + 15, f["accent"], tracking=0.32, anchor="middle"))
+    o.append(t("dmsans", "KEK BATIK  ·  HOMEMADE", 2.8, cx, y0 + 15, f["accent"], tracking=0.32, anchor="middle"))
     s = fit("fraunces", "Batik Roll Bites", 15, SW - 16)
     o.append(t("fraunces", "Batik Roll Bites", s, cx, y0 + 34, f["ink"], tracking=-0.01, anchor="middle"))
     o.append(f'<rect x="{cx-14}" y="{y0+40}" width="28" height="0.4" fill="{f["accent"]}"/>')
@@ -143,7 +167,9 @@ def sleeve(f, guides=False):
     y0, h = panel_y("BOTTOM")
     lx, lw = B + 6, 72
     o.append(t("dmsansbold", "MAKLUMAT PRODUK", 2.6, lx, y0 + 8, f["ink"], tracking=0.15))
-    blk, _ = info_block(f, lx, y0 + 13.5, lw, 2.15, f["ink"], f["accent"])
+    blk, yend = info_block(f, lx, y0 + 13.5, lw, 2.1, f["ink"], f["accent"])
+    if yend > y0 + h - 2:
+        print("WARNING sleeve bottom overflow", round(yend - (y0 + h - 2), 1))
     o.append(blk)
     rx, rw = B + 84, 30
     o.append(date_box(rx, y0 + 5, rw, 12, "GUNA SEBELUM / BEST BY", f["ink"], 1.9))
@@ -187,18 +213,24 @@ def sleeve(f, guides=False):
 def round_sticker(f, cx, cy, d=60):
     r = d / 2
     o = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{f["bg"]}"/>']
-    o.append(batik_slice(cx, cy - 9, 23, BROWN, CREAM, outline=f["ring"] or (CREAM if f["bg"] == BROWN else None)))
-    o.append(t("fraunces", "Batik Roll Bites", fit("fraunces", "Batik Roll Bites", 6, d * 0.78), cx, cy + 10.5, f["ink"], anchor="middle"))
-    o.append(t("dmsans", f["name"].upper(), 2.8, cx, cy + 16.5, f["accent"], tracking=0.35, anchor="middle"))
-    o.append(t("dmsans", "brb, on a sweet escape", 2.2, cx, cy + 21.5, f["ink"], anchor="middle"))
+    o.append(batik_slice(cx, cy - 11, 21, BROWN, CREAM))
+    o.append(t("fraunces", "Batik Roll Bites", fit("fraunces", "Batik Roll Bites", 5.6, d * 0.74), cx, cy + 6.5, f["ink"], anchor="middle"))
+    row, rw = checkbox_row(cx, cy + 13.5, 2.6, "dmsans", 2.5, f["ink"], 2.4)
+    if rw > 2 * (r * r - 15.5 ** 2) ** 0.5:
+        print("WARNING round sticker row too wide", round(rw, 1))
+    o.append(row)
+    o.append(t("dmsans", "brb, on a sweet escape", 2.1, cx, cy + 20.5, f["accent"], anchor="middle"))
     o.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#BBBBBB" stroke-width="0.15"/>')
     return "".join(o)
 
 def info_sticker(f, x, y, w=85, h=55):
     o = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{LIGHT}"/>']
     ink, acc = BROWN, MID
-    o.append(t("fraunces", f'Batik Roll Bites · {f["name"]}', 3.6, x + 4, y + 6.5, ink))
-    blk, yy = info_block(f, x + 4, y + 11, w - 8, 1.75, ink, acc)
+    o.append(t("fraunces", "Batik Roll Bites", 3.6, x + 4, y + 6.5, ink))
+    for i, n in enumerate(FLAVOUR_NAMES):
+        el, _ = checkbox(x + 36 + i * 15.5, y + 6.3, 2.4, n, "dmsans", 2.1, ink, gap=1.0)
+        o.append(el)
+    blk, yy = info_block(f, x + 4, y + 10.5, w - 8, 1.7, ink, acc)
     o.append(blk)
     by = y + h - 9.5
     o.append(date_box(x + 4, by, 25, 7.5, "BEST BY", ink, 1.6))
@@ -226,8 +258,7 @@ def sticker_sheet(f):
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for key, f in FLAVOURS.items():
-        open(os.path.join(OUT, f"sleeve-{key}.svg"), "w").write(sleeve(f))
-        open(os.path.join(OUT, f"sleeve-{key}-guide.svg"), "w").write(sleeve(f, guides=True))
-        open(os.path.join(OUT, f"stickers-{key}.svg"), "w").write(sticker_sheet(f))
+    open(os.path.join(OUT, "sleeve.svg"), "w").write(sleeve(U))
+    open(os.path.join(OUT, "sleeve-guide.svg"), "w").write(sleeve(U, guides=True))
+    open(os.path.join(OUT, "stiker.svg"), "w").write(sticker_sheet(U))
     print("ok")

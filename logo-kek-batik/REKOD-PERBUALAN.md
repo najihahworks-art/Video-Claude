@@ -114,6 +114,18 @@ Fail: `C1-slice-*`, `B2-serif-*`, `B3-icon-*`. Contoh rupa atas latar cerah dan 
 10. Logo Halal hanya boleh diletak jika ada sijil JAKIM/JAIN
 11. Pilihan: no. kelompok, harga, kod bar, QR ke media sosial
 
+### Packaging v2: satu design untuk semua perisa (15 Nov 2026)
+
+**Permintaan:** Tak nak 3 sleeve atau stiker yang berbeza. Guna satu packaging yang sama, dengan kotak untuk tick perisa (Classic / Magnum / Hazelnut).
+
+**Perubahan:**
+- Fail per perisa dibuang. Sekarang hanya ada `packaging/sleeve.pdf` dan `packaging/stiker.pdf`, dengan preview dalam `packaging/preview-packaging.png`.
+- Warna: krim dan coklat (skema Classic) untuk semua perisa.
+- Sleeve panel ATAS: "PERISA / FLAVOUR" dengan 3 kotak tick. Panel DEPAN: "KEK BATIK · HOMEMADE".
+- Stiker bulat dan label maklumat pun ada kotak tick perisa.
+- Ramuan digabung: ramuan asas, kemudian "Magnum: + ..." dan "Hazelnut: + ...". Alergen pula sebut kacang hazelnut untuk perisa Hazelnut.
+- Bahagian warna ikut perisa di atas tidak terpakai lagi.
+
 ## Tagline
 
 **Permintaan (15 Nov 2026):** Tambah tagline yang cliché sikit, guna "be right back" (BRB = Batik Roll Bites) untuk kaitkan makan kek batik sebagai *sweet escape*.
