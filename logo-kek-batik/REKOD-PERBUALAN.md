@@ -43,6 +43,22 @@ Setiap konsep ada versi latar krim, latar coklat dan ikon profil (1200×1200).
 
 **Pilihan pemilik:** _(belum)_
 
+## Tagline
+
+**Permintaan (15 Nov 2026):** Tambah tagline yang cliché sikit, guna "be right back" (BRB = Batik Roll Bites) untuk kaitkan makan kek batik sebagai *sweet escape*.
+
+**Tagline dalam logo sekarang:** "brb, on a sweet escape"
+
+Pilihan lain:
+1. Be right back, I'm on a sweet escape.
+2. BRB, sweet escape in progress.
+3. BRB. One bite, sweet escape.
+4. Be right back, lost in a sweet escape.
+5. Kejap, BRB. Tengah sweet escape. (versi rojak untuk caption TikTok)
+6. Brb, in my sweet escape era.
+
+**Tagline pilihan pemilik:** _(belum)_
+
 ## Fail logo
 
 - `preview-semua-konsep.png`: semua konsep dalam satu gambar

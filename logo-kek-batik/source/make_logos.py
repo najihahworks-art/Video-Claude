@@ -86,9 +86,10 @@ def concept_a(bg, fg, band):
     b.append(t)
     t, _ = text_el("bagel", "roll bites", 170, 600, 880, fg, tracking=0.0)
     b.append(t)
-    # little biscuit squares
-    for (x, y, r) in [(250, 990, -12), (600, 1010, 6), (950, 990, 14)]:
-        b.append(f'<rect x="{x-18}" y="{y-18}" width="36" height="36" rx="8" fill="{MID}" transform="rotate({r} {x} {y})"/>')
+    # tagline
+    b.append(f'<rect x="440" y="945" width="320" height="4" rx="2" fill="{MID}"/>')
+    t, _ = text_el("dmsans", "brb, on a sweet escape", 50, 600, 1040, fg, tracking=0.03)
+    b.append(t)
     return svg("".join(b), bg=bg)
 
 def concept_a_icon(bg, fg):
@@ -106,7 +107,7 @@ def concept_b(bg, fg):
     t, _ = text_el("fraunces", "Bites", 190, 600, 860, fg, tracking=-0.02)
     b.append(t)
     b.append(f'<rect x="470" y="940" width="260" height="4" fill="{MID}"/>')
-    t, _ = text_el("dmsans", "KEK BATIK HOMEMADE", 34, 600, 1030, fg, tracking=0.3)
+    t, _ = text_el("dmsans", "BRB, ON A SWEET ESCAPE", 34, 600, 1030, fg, tracking=0.3)
     b.append(t)
     return svg("".join(b), bg=bg)
 
@@ -123,7 +124,7 @@ def concept_c(bg, fg):
     b.append(spiral(600, 440, 175, 3.4, 40, bg))
     t, _ = text_el("outfit", "BATIK ROLL BITES", 92, 600, 880, fg, tracking=0.12)
     b.append(t)
-    t, _ = text_el("dmsans", "kek batik gulung  ·  sekali gigit", 40, 600, 970, MID if bg != BROWN else "#C9A98A", tracking=0.04)
+    t, _ = text_el("dmsans", "brb, on a sweet escape", 46, 600, 970, MID if bg != BROWN else "#C9A98A", tracking=0.04)
     b.append(t)
     return svg("".join(b), bg=bg)
 
