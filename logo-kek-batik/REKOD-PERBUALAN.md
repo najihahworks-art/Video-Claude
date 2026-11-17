@@ -167,7 +167,20 @@ Fail: `C1-slice-*`, `B2-serif-*`, `B3-icon-*`. Contoh rupa atas latar cerah dan 
 - **Set ikon/stiker (12):** keratan, bubble "brb", gulungan, biskut Marie, coklat, hati, simpan sejuk, jam (be right back), badge "sweet escape!", hadiah, parcel, senarai tick perisa
 - **Mockup:** bekas dengan sleeve dan tin bulat dengan stiker. Mockup ni ilustrasi rata, bukan gambar foto.
 
-**Belum ada:** maskot. Contoh-contoh rujukan ada maskot (chef, Mat Bege, Nenek).
+### Maskot (17 Nov 2026)
+
+**Permintaan:** Buat maskot untuk BRB.
+
+**Maskot "Rolly"** (nama cadangan, boleh ditukar): keratan kek batik bulat yang comel, dengan mata besar, pipi merah jambu, tangan dan kaki kecil. Biskut di sekitar mata dan mulut dibuang supaya muka jelas, tapi corak kek batik masih nampak. Warna tambahan untuk maskot sahaja: pink `#E8938F` dan tan `#D9A866`.
+
+**12 pose stiker:** Hai brb!, Sayang, Sweet escape (atas pelampung), Be right back (lari), Wink, Simpan sejuk, Hadiah, Order now, Dah pos!, Sedapnya!, Cuti jap (beg dan topi), Food coma.
+
+**Fail:**
+- `maskot/maskot-rolly-stiker.png`: semua pose dalam satu helaian
+- `maskot/stiker-png/`: setiap stiker PNG transparent dengan border putih (1200×1200), sesuai untuk IG/TikTok
+- `maskot/stiker-svg/`
+
+**Brand board dikemas kini:** kotak ICON diganti dengan MASCOT, dan set ikon diganti dengan 12 stiker maskot.
 
 ## Tagline
 

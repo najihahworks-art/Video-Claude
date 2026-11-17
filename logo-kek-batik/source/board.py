@@ -8,6 +8,10 @@ G = {"__name__": "pkg", "__file__": os.path.join(HERE, "packaging.py")}
 exec(open(os.path.join(HERE, "packaging.py")).read(), G)
 sys.argv = _argv
 globals().update({k: v for k, v in G.items() if not k.startswith("__")})
+M = {"__name__": "mascot", "__file__": os.path.join(HERE, "mascot.py")}
+exec(open(os.path.join(HERE, "mascot.py")).read(), M)
+POSES, p_wave, sticker_filter = M["POSES"], M["p_wave"], M["sticker_filter"]
+M["slice2"].__globals__["_clip_n"] = 10000  # keep clipPath ids unique across both modules
 
 W, H = 828, 1035
 TAN = "#D9A866"
@@ -41,8 +45,8 @@ o.append(f'<rect x="384" y="{y2+180}" width="60" height="2" fill="{CREAM}"/>')
 o.append(t("dmsans", "BATIK ROLL BITES", 9, 414, y2 + 200, CREAM, tracking=0.35, anchor="middle"))
 
 o.append(f'<rect x="552" y="{y2}" width="276" height="276" fill="{LIGHT}"/>')
-label("ICON", 586, y2 + 34, BROWN)
-o.append(batik_slice(690, y2 + 150, 150, BROWN, CREAM))
+label("MASCOT", 586, y2 + 34, BROWN)
+o.append(f'<defs>{sticker_filter("stkm", 4)}</defs><g filter="url(#stkm)">{p_wave(675, y2 + 160, 110)}</g>')
 
 # ---------- row 3: palette ----------
 y3 = 568
@@ -155,10 +159,11 @@ o.append('<defs><filter id="stk" x="-30%" y="-30%" width="160%" height="160%">'
          '<feMorphology in="SourceAlpha" operator="dilate" radius="3.5" result="d"/>'
          '<feFlood flood-color="#FFFFFF"/><feComposite in2="d" operator="in" result="w"/>'
          '<feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>')
-for i, fn in enumerate(icons):
+o.append(f'<defs>{sticker_filter("stks", 2.5)}</defs>')
+for i, (name, fn) in enumerate(POSES):
     c, r = i % 3, i // 3
-    cx, cy = 46 + c * 92, y4 + 50 + r * 94
-    o.append(f'<g filter="url(#stk)">{fn(cx, cy, 52)}</g>')
+    cx, cy = 46 + c * 92, y4 + 52 + r * 94
+    o.append(f'<g filter="url(#stks)">{fn(cx, cy, 40)}</g>')
 
 # ---------- row 4b: sleeve container mockup ----------
 o.append(f'<rect x="276" y="{y4}" width="276" height="383" fill="#E7D3B8"/>')
