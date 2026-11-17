@@ -152,6 +152,23 @@ Fail: `C1-slice-*`, `B2-serif-*`, `B3-icon-*`. Contoh rupa atas latar cerah dan 
 
 **Nota:** Saiz sleeve bergantung pada bekas yang dipilih. Pilih bekas dahulu, kemudian ukur.
 
+## Brand board (17 Nov 2026)
+
+**Permintaan:** Buat brand board BRB dengan format yang sama macam contoh Rica Cookies, Mat Bege, Nasi Lemak Nenek dan Bayang (`inspo/brand-board/`).
+
+**Fail:** `brand-board/brand-board-brb.png` (1656×2070) dan `.svg`
+
+**Isi:**
+- **Primary logo:** "Batik Roll Bites" serif (Fraunces) dengan tagline, latar coklat
+- **Secondary logo:** simbol keratan bulat di sebelah wordmark
+- **Submark:** "BRB" dengan garisan dan "BATIK ROLL BITES"
+- **Icon:** simbol keratan kek batik bulat
+- **Palet:** #4A2C1D · #8A5A3B · #F3E6D0 · #FBF5EA
+- **Set ikon/stiker (12):** keratan, bubble "brb", gulungan, biskut Marie, coklat, hati, simpan sejuk, jam (be right back), badge "sweet escape!", hadiah, parcel, senarai tick perisa
+- **Mockup:** bekas dengan sleeve dan tin bulat dengan stiker. Mockup ni ilustrasi rata, bukan gambar foto.
+
+**Belum ada:** maskot. Contoh-contoh rujukan ada maskot (chef, Mat Bege, Nenek).
+
 ## Tagline
 
 **Permintaan (15 Nov 2026):** Tambah tagline yang cliché sikit, guna "be right back" (BRB = Batik Roll Bites) untuk kaitkan makan kek batik sebagai *sweet escape*.
