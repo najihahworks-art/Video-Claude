@@ -45,6 +45,14 @@ Gambar: `gambar/delfi-borong-din-beseri.jpg`, `gambar/delfi-yonhin.jpg`
 
 Saiz atau isipadu (ml) belum dicatat.
 
+## 5. Almond (Yonhin)
+
+| Jenis | Saiz | Harga | Harga / 100 g |
+|---|---|---|---|
+| Almond nibs (cincang) | 100 g | RM6.60 | RM6.60 |
+
+Gambar: `gambar/almond-yonhin.jpg`. Kedai diandaikan Yonhin sebab format tag rak sama.
+
 ## Perlu dilengkapkan
 - Saiz Biskut Marie Hup Seng
 - Saiz Vico RM19.50 di Borong Din PB
