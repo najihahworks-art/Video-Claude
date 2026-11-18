@@ -14,17 +14,19 @@ Saiz: _(belum dicatat)_
 | Borong Din Beseri | RM4.50 ✅ |
 | Peladang Beseri | RM4.50 ✅ |
 
-## 2. Delfi (Borong Din Beseri sahaja)
-Harga di bawah ikut tag rak dalam gambar `gambar/delfi-borong-din-beseri.jpg`.
+## 2. Delfi
 
-| Nama pada tag | Produk (ikut kedudukan di rak) | Harga |
+Semua saiz 350 g kecuali yang dinyatakan. Balang Borong Din Beseri dipadankan dengan barcode yang sama pada tag Yonhin.
+
+| Jenis | Borong Din Beseri | Yonhin |
 |---|---|---|
-| DELFI DOUBLE HAZEL | Hazeljoy Double Hazelnut, balang besar (penutup hitam) | RM26.90 |
-| DELFI DOUBLE HAZEL | Hazeljoy Double Hazelnut, balang kecil | RM8.50 |
-| DF CHOCO SPREAD C | ⚠️ Kurang pasti: balang sederhana penutup emas atau Rich Choco Spread | RM15.50 |
-| DELFI CHOCO HAZELN | ⚠️ Kurang pasti: Rich Choco Spread (penutup putih) atau balang sederhana | RM10.90 |
+| Choco Hazelnut 350 g (penutup merah) | **RM10.90** ✅ | RM14.30 |
+| Choco Hazelnut & Milk 350 g (penutup biru) | RM15.50 | **RM13.20** ✅ |
+| Hazeljoy Double Hazelnut 350 g (penutup emas) | – | RM14.30 |
+| Hazeljoy Double Hazelnut, balang besar (saiz ?) | RM26.90 | – |
+| Hazeljoy Double Hazelnut, balang kecil (saiz ?) | RM8.50 | – |
 
-Saiz (gram) tak jelas dalam gambar. Sila semak berat bersih pada balang.
+Gambar: `gambar/delfi-borong-din-beseri.jpg`, `gambar/delfi-yonhin.jpg`
 
 ## 3. Vico
 
@@ -46,7 +48,7 @@ Saiz atau isipadu (ml) belum dicatat.
 ## Perlu dilengkapkan
 - Saiz Biskut Marie Hup Seng
 - Saiz Vico RM19.50 di Borong Din PB
-- Saiz dan padanan sebenar balang Delfi RM15.50 dan RM10.90
+- Saiz balang Delfi Hazeljoy besar dan kecil di Borong Din Beseri
 - Harga Delfi dan Vico di Peladang Beseri
 - Saiz (ml / dimensi) bekas Yonhin, dan harga bekas di kedai lain
 - Ada tag "Borong Din RM1.80" berhampiran Vico 1.8 kg. Tak pasti untuk barang apa.

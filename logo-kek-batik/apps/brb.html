@@ -209,7 +209,7 @@ label .opt { font-weight: 400; }
       const buckets = new Map();
       for (const r of g.rows) {
         const u = per100(r);
-        const key = u != null ? "per100" : (r.variant || "").toLowerCase() + "|" + (r.size || "").toLowerCase();
+        const key = (r.variant || "").toLowerCase().trim() + "|" + (u != null ? "per100" : (r.size || "").toLowerCase());
         if (!buckets.has(key)) buckets.set(key, []);
         buckets.get(key).push({ r, v: u != null ? u : r.price });
       }
@@ -223,6 +223,8 @@ label .opt { font-weight: 400; }
         list.filter((x) => Math.abs(x.v - min) < 0.005).forEach((x) => g.best.add(x.r.id));
       }
       g.rows.sort((a, b) => {
+        const va = (a.variant || "").toLowerCase(), vb = (b.variant || "").toLowerCase();
+        if (va !== vb) return va.localeCompare(vb);
         const ua = per100(a), ub = per100(b);
         if (ua != null && ub != null) return ua - ub;
         if (ua != null) return -1;
@@ -305,7 +307,7 @@ label .opt { font-weight: 400; }
       }
       // saving line for the cheapest vs most expensive of the same size
       const withU = rows.map((r) => ({ r, u: per100(r) })).filter((x) => x.u != null);
-      if (withU.length >= 2) {
+      if (withU.length >= 2 && new Set(withU.map((x) => (x.r.variant || "").toLowerCase().trim())).size === 1) {
         const min = Math.min(...withU.map((x) => x.u)), max = Math.max(...withU.map((x) => x.u));
         if (max > min) card.append(el("div", "save-hint", "Jimat " + Math.round((1 - min / max) * 100) + "% per gram kalau pilih yang paling murah."));
       }
