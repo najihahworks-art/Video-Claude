@@ -127,6 +127,10 @@ label .opt { font-weight: 400; }
 .btn.danger { color: var(--warn); border-color: var(--warn); }
 .btn.danger.armed { background: var(--warn); color: var(--card); }
 .formerr { color: var(--warn); font-size: 13px; min-height: 1em; }
+.photo { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.photo img { max-width: 100%; max-height: 160px; border-radius: 12px; object-fit: cover; cursor: zoom-in; border: 1.5px solid var(--line); }
+.photo img.big { max-height: none; width: 100%; cursor: zoom-out; }
+.cam { font-size: 12px; margin-left: 4px; }
 @media (prefers-reduced-motion: no-preference) { .sheet { animation: up .18s ease-out; } @keyframes up { from { transform: translateY(24px); opacity: .6; } } }
 </style>
 
@@ -155,6 +159,7 @@ label .opt { font-weight: 400; }
   <button class="fab" id="add" type="button">+ Tambah harga</button>
 </div>
 <input type="file" id="photo" accept="image/*" capture="environment" hidden>
+<input type="file" id="attach" accept="image/*" hidden>
 
 <div class="scrim" id="scrim" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
@@ -209,6 +214,11 @@ label .opt { font-weight: 400; }
         <label><span>Nota <span class="opt">(pilihan)</span></span>
           <input id="f-note" placeholder="Contoh: harga promosi" autocomplete="off">
         </label>
+      </div>
+      <div class="photo" id="photoBox" hidden>
+        <img id="photoImg" alt="Gambar tag harga" hidden>
+        <span class="hint" id="photoMsg"></span>
+        <button class="btn" type="button" id="photoBtn">📎 Lampir gambar</button>
       </div>
       <div class="formerr" id="formerr" role="alert"></div>
       <div class="actions">
@@ -338,6 +348,7 @@ label .opt { font-weight: 400; }
         const b = el("button", "row");
         b.type = "button";
         const shop = el("span", "shop", r.shop);
+        if (r.photo) shop.append(el("span", "cam", "📷"));
         if (g.best.has(r.id)) shop.append(el("span", "pill", "PALING MURAH"));
         const price = el("span", "price", fmtRM(r.price));
         const metaBits = [r.variant, r.size].filter(Boolean).join(" · ");
@@ -383,6 +394,8 @@ label .opt { font-weight: 400; }
     del.classList.remove("armed");
     del.textContent = "Padam";
     $("save").disabled = !state.canWrite;
+    state.formPhoto = row ? (row.photo || null) : (prefill ? state.pendingPhoto || null : null);
+    showFormPhoto(state.formPhoto, prefill ? state.pendingUrl : null);
     if (prefill) {
       $("f-item").value = prefill.item || "";
       $("f-variant").value = prefill.variant || "";
@@ -397,8 +410,49 @@ label .opt { font-weight: 400; }
   }
   function closeSheet() {
     if (state.readCtl) { state.readCtl.abort(); state.readCtl = null; }
-    $("scrim").hidden = true; state.editing = null;
+    $("scrim").hidden = true; state.editing = null; state.pendingPhoto = null; state.pendingUrl = null; state.formPhoto = null;
   }
+  // ---------- photos ----------
+  function shrink(file) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      const u = URL.createObjectURL(file);
+      img.onload = () => {
+        const max = 1600, k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u);
+        c.toBlob((b) => resolve(b || file), "image/jpeg", 0.82);
+      };
+      img.onerror = () => { URL.revokeObjectURL(u); resolve(file); };
+      img.src = u;
+    });
+  }
+  function uploadPhoto(file) {
+    if (!state.assets) return null;
+    return shrink(file).then((b) => state.assets.upload(b, { type: "image/jpeg" })).then((r) => r.id).catch(() => null);
+  }
+  function showFormPhoto(p, localUrl) {
+    const box = $("photoBox"), img = $("photoImg");
+    box.hidden = !state.assets && !p;
+    img.classList.remove("big");
+    $("photoBtn").hidden = !state.assets || !state.canWrite;
+    $("photoMsg").textContent = "";
+    if (typeof p === "string") { img.src = "/_blob/" + p; img.hidden = false; $("photoBtn").textContent = "📎 Tukar gambar"; }
+    else if (p && localUrl) { img.src = localUrl; img.hidden = false; $("photoMsg").textContent = "Gambar akan disimpan bersama harga."; $("photoBtn").textContent = "📎 Tukar gambar"; }
+    else { img.hidden = true; img.removeAttribute("src"); $("photoBtn").textContent = "📎 Lampir gambar"; }
+  }
+  $("photoImg").onclick = () => $("photoImg").classList.toggle("big");
+  $("photoImg").onerror = () => { $("photoImg").hidden = true; $("photoMsg").textContent = "Gambar tak dapat dimuatkan."; };
+  $("photoBtn").onclick = () => { $("attach").value = ""; $("attach").click(); };
+  $("attach").addEventListener("change", () => {
+    const f = $("attach").files && $("attach").files[0];
+    if (!f) return;
+    state.formPhoto = uploadPhoto(f);
+    showFormPhoto(state.formPhoto, URL.createObjectURL(f));
+  });
+
   function lastShop() { try { return localStorage.getItem("brb-last-shop") || ""; } catch (e) { return ""; } }
   function rememberShop(v) { try { localStorage.setItem("brb-last-shop", v); } catch (e) {} }
 
@@ -413,6 +467,8 @@ label .opt { font-weight: 400; }
     $("sheetTitle").textContent = "Baca tag harga";
     showView("reading");
     const url = URL.createObjectURL(file);
+    state.pendingPhoto = uploadPhoto(file);
+    state.pendingUrl = url;
     $("readImg").src = url;
     $("readMsg").textContent = "Claude sedang baca tag harga… (biasanya 10–30 saat)";
     $("readMsg").classList.remove("err");
@@ -460,7 +516,7 @@ label .opt { font-weight: 400; }
       $("readMsg").classList.add("err");
       if (e && ["not_granted", "sampling_disabled", "images_unavailable", "not_declared"].includes(e.code)) $("snap").hidden = true;
     } finally {
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      setTimeout(() => URL.revokeObjectURL(url), 300000);
     }
   });
 
@@ -494,8 +550,9 @@ label .opt { font-weight: 400; }
     if (!picks.length) { $("merr").textContent = "Tanda sekurang-kurangnya satu harga."; return; }
     $("msave").disabled = true; $("msave").textContent = "Menyimpan…";
     try {
+      const photo = await Promise.resolve(state.pendingPhoto);
       for (const p of picks) {
-        await state.col.add({ item: p.item, variant: p.variant, size: p.size, price: Math.round(p.price * 100) / 100, shop, note: "", date: $("m-date").value || today() });
+        await state.col.add({ ...(photo ? { photo } : {}), item: p.item, variant: p.variant, size: p.size, price: Math.round(p.price * 100) / 100, shop, note: "", date: $("m-date").value || today() });
       }
       rememberShop(shop);
       closeSheet();
@@ -536,6 +593,8 @@ label .opt { font-weight: 400; }
     $("save").disabled = true;
     $("save").textContent = "Menyimpan…";
     try {
+      const photo = await Promise.resolve(state.formPhoto);
+      if (photo) body.photo = photo;
       if (state.editing) await state.col.doc(state.editing.id).set(body);
       else await state.col.add(body);
       rememberShop(shop);
@@ -554,7 +613,14 @@ label .opt { font-weight: 400; }
   $("del").onclick = async () => {
     const del = $("del");
     if (!del.classList.contains("armed")) { del.classList.add("armed"); del.textContent = "Tekan lagi untuk padam"; return; }
-    try { await state.col.doc(state.editing.id).delete(); closeSheet(); }
+    try {
+      const gone = state.editing;
+      await state.col.doc(gone.id).delete();
+      if (gone.photo && state.assets && !state.rows.some((r) => r.id !== gone.id && r.photo === gone.photo)) {
+        state.assets.delete(gone.photo).catch(() => {});
+      }
+      closeSheet();
+    }
     catch (err) { $("formerr").textContent = "Tak berjaya padam. Cuba lagi."; }
   };
 
@@ -578,6 +644,7 @@ label .opt { font-weight: 400; }
     } catch (e) {}
     state.db = db;
     state.col = db.collection("prices");
+    window.claude.use("assets").then((a) => { if (a) state.assets = a; }).catch(() => {});
     window.claude.use("sample").then(async (sample) => {
       if (!sample || !state.canWrite) return;
       const caps = await sample.limits().catch(() => null);
