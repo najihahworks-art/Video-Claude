@@ -1,0 +1,422 @@
+<title>brb</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow column like a shopping list; each ingredient is a card, shops are rows, cheapest gets a pill. */
+:root {
+  --bg: #F6EEDF;
+  --card: #FFFBF4;
+  --ink: #3B2316;
+  --muted: #8A6A55;
+  --line: #E6D6BE;
+  --choc: #4A2C1D;
+  --cream: #F3E6D0;
+  --good-bg: #DDEBD3;
+  --good-fg: #2F5A22;
+  --warn: #A1541F;
+  --shadow: 0 1px 0 rgba(74, 44, 29, .06), 0 8px 24px -16px rgba(74, 44, 29, .35);
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1E140E; --card: #2A1C14; --ink: #F3E6D0; --muted: #BFA58C; --line: #3F2B1F;
+    --choc: #F3E6D0; --cream: #4A2C1D; --good-bg: #2C4123; --good-fg: #C9E6B8; --warn: #E7A26E;
+    --shadow: 0 1px 0 rgba(0,0,0,.3), 0 8px 24px -16px rgba(0,0,0,.8);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1E140E; --card: #2A1C14; --ink: #F3E6D0; --muted: #BFA58C; --line: #3F2B1F;
+  --choc: #F3E6D0; --cream: #4A2C1D; --good-bg: #2C4123; --good-fg: #C9E6B8; --warn: #E7A26E;
+  --shadow: 0 1px 0 rgba(0,0,0,.3), 0 8px 24px -16px rgba(0,0,0,.8);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 120px;
+}
+.wrap { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; align-items: center; gap: 12px; }
+header svg { width: 48px; height: 48px; flex: none; }
+header h1 { font-family: var(--display); font-weight: 800; font-size: 40px; line-height: 1; margin: 0; letter-spacing: -.02em; color: var(--choc); }
+header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.summary { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.summary b { color: var(--ink); font-weight: 700; }
+.tools { display: flex; flex-direction: column; gap: 10px; }
+input, select, textarea {
+  font: inherit; color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
+  padding: 11px 13px; width: 100%;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.chip {
+  flex: none; font: inherit; font-size: 13px; font-weight: 500; padding: 7px 12px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--choc); border-color: var(--choc); color: var(--cream); }
+.status { color: var(--muted); font-size: 14px; padding: 8px 2px; }
+.status.err { color: var(--warn); }
+.list { display: flex; flex-direction: column; gap: 14px; }
+.item { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+.item h2 {
+  margin: 0; padding: 14px 16px 10px; font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.2;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px; text-wrap: balance;
+}
+.item h2 small { font-family: var(--body); font-size: 12px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.row {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; width: 100%; text-align: left;
+  padding: 11px 16px; border: 0; border-top: 1px solid var(--line); background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.row:hover { background: color-mix(in srgb, var(--line) 35%, transparent); }
+.row .shop { font-weight: 700; min-width: 0; }
+.row .meta { grid-column: 1; color: var(--muted); font-size: 13px; min-width: 0; overflow-wrap: anywhere; }
+.row .price { grid-row: 1; grid-column: 2; text-align: right; font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
+.row .unit { grid-column: 2; text-align: right; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.pill { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--good-bg); color: var(--good-fg); font-size: 11px; font-weight: 700; letter-spacing: .03em; vertical-align: 2px; }
+.note { color: var(--warn); }
+.save-hint { padding: 0 16px 12px; font-size: 13px; color: var(--good-fg); }
+.empty { text-align: center; padding: 36px 16px; color: var(--muted); background: var(--card); border-radius: 16px; }
+.empty strong { display: block; font-family: var(--display); font-size: 20px; color: var(--ink); margin-bottom: 4px; }
+.fab {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  font: inherit; font-weight: 700; font-size: 16px; padding: 14px 24px; border-radius: 999px; border: 0;
+  background: var(--choc); color: var(--cream); box-shadow: 0 10px 28px -10px rgba(0,0,0,.5); cursor: pointer;
+}
+.fab[disabled] { opacity: .45; cursor: not-allowed; }
+/* sheet */
+.scrim { position: fixed; inset: 0; background: rgba(30, 18, 10, .45); display: flex; align-items: flex-end; justify-content: center; z-index: 20; }
+.sheet {
+  background: var(--bg); width: 100%; max-width: 640px; border-radius: 20px 20px 0 0; max-height: 92%; overflow-y: auto;
+  padding-block: 18px calc(18px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.sheet h3 { font-family: var(--display); font-size: 24px; margin: 0 0 12px; }
+form { display: flex; flex-direction: column; gap: 12px; }
+label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+label .opt { font-weight: 400; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two > * { min-width: 0; }
+.hint { font-weight: 400; font-size: 12px; color: var(--muted); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.btn { font: inherit; font-weight: 700; padding: 12px 18px; border-radius: 12px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--choc); color: var(--cream); border-color: var(--choc); flex: 1; }
+.btn.danger { color: var(--warn); border-color: var(--warn); }
+.btn.danger.armed { background: var(--warn); color: var(--card); }
+.formerr { color: var(--warn); font-size: 13px; min-height: 1em; }
+@media (prefers-reduced-motion: no-preference) { .sheet { animation: up .18s ease-out; } @keyframes up { from { transform: translateY(24px); opacity: .6; } } }
+</style>
+
+<div class="wrap">
+  <header>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50.0" cy="50.0" r="48.0" fill="#4A2C1D"/><clipPath id="roll1"><circle cx="50.0" cy="50.0" r="38.4"/></clipPath><g clip-path="url(#roll1)"><polygon points="-10.8,-4.3 10.8,-4.3 9.5,-0.9 11.4,1.7 10.3,4.3 -10.8,4.3" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(23.7,16.9) rotate(-2.9)"/><polygon points="-5.9,-4.0 6.7,-4.0 6.7,4.0 -6.7,4.0 -5.7,1.2 -7.1,-1.2" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(45.9,16.7) rotate(7.2)"/><polygon points="-5.0,-4.2 5.0,-4.2 3.8,-0.8 5.7,1.7 4.6,4.2 -5.0,4.2" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(61.6,17.5) rotate(-6.8)"/><polygon points="-9.2,-4.1 10.0,-4.1 10.0,4.1 -10.0,4.1 -9.0,1.2 -10.5,-1.2" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(80.8,16.2) rotate(5.0)"/><polygon points="-5.3,-4.9 5.3,-4.9 3.8,-1.0 6.1,2.0 4.8,4.9 -5.3,4.9" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(18.6,33.6) rotate(8.6)"/><polygon points="-13.8,-4.8 13.8,-4.8 12.3,-1.0 14.5,1.9 13.3,4.8 -13.8,4.8" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(42.2,34.6) rotate(-7.4)"/><polygon points="-13.6,-3.8 14.4,-3.8 14.4,3.8 -14.4,3.8 -13.5,1.1 -14.8,-1.1" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(76.5,34.9) rotate(-7.2)"/><polygon points="-13.7,-4.5 13.7,-4.5 12.4,-0.9 14.4,1.8 13.3,4.5 -13.7,4.5" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(23.3,48.4) rotate(-9.4)"/><polygon points="-13.0,-4.6 13.9,-4.6 13.9,4.6 -13.9,4.6 -12.8,1.4 -14.4,-1.4" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(56.4,48.3) rotate(11.6)"/><polygon points="-4.6,-4.4 4.6,-4.4 3.3,-0.9 5.3,1.8 4.2,4.4 -4.6,4.4" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(79.5,50.7) rotate(8.6)"/><polygon points="-13.0,-4.7 13.9,-4.7 13.9,4.7 -13.9,4.7 -12.7,1.4 -14.4,-1.4" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(25.9,68.5) rotate(9.3)"/><polygon points="-11.9,-4.3 12.8,-4.3 12.8,4.3 -12.8,4.3 -11.7,1.3 -13.2,-1.3" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(58.0,69.0) rotate(-3.2)"/><polygon points="-6.1,-4.4 7.0,-4.4 7.0,4.4 -7.0,4.4 -5.9,1.3 -7.5,-1.3" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(83.8,67.0) rotate(3.5)"/><polygon points="-3.9,-4.7 4.8,-4.7 4.8,4.7 -4.8,4.7 -3.6,1.4 -5.3,-1.4" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(13.7,84.1) rotate(7.1)"/><polygon points="-6.6,-4.3 6.6,-4.3 5.3,-0.9 7.2,1.7 6.1,4.3 -6.6,4.3" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(29.2,84.1) rotate(6.1)"/><polygon points="-10.3,-3.9 10.3,-3.9 9.1,-0.8 10.9,1.6 9.9,3.9 -10.3,3.9" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(50.4,81.5) rotate(0.7)"/><polygon points="-12.1,-3.9 12.1,-3.9 10.9,-0.8 12.7,1.5 11.7,3.9 -12.1,3.9" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(77.0,82.9) rotate(-4.5)"/></g></svg>
+    <div>
+      <h1>brb</h1>
+      <p>Banding harga bahan kek batik antara kedai</p>
+    </div>
+  </header>
+
+  <div class="summary" id="summary"></div>
+
+  <div class="tools">
+    <input id="q" type="search" placeholder="Cari barang, contoh: Vico" autocomplete="off" aria-label="Cari barang">
+    <div class="chips" id="chips" role="group" aria-label="Tapis ikut kedai"></div>
+  </div>
+
+  <div id="status" class="status">Memuatkan senarai harga…</div>
+  <div class="list" id="list"></div>
+</div>
+
+<button class="fab" id="add" type="button">+ Tambah harga</button>
+
+<div class="scrim" id="scrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h3 id="sheetTitle">Tambah harga</h3>
+    <form id="form" novalidate>
+      <label>Barang
+        <input id="f-item" list="dl-items" required placeholder="Contoh: Biskut Marie Hup Seng" autocomplete="off">
+      </label>
+      <label><span>Jenis / variasi <span class="opt">(pilihan)</span></span>
+        <input id="f-variant" list="dl-variants" placeholder="Contoh: Hazeljoy balang besar" autocomplete="off">
+      </label>
+      <label>Kedai
+        <input id="f-shop" list="dl-shops" required placeholder="Contoh: Borong Din Beseri" autocomplete="off">
+      </label>
+      <div class="two">
+        <label>Harga (RM)
+          <input id="f-price" inputmode="decimal" required placeholder="4.50">
+        </label>
+        <label><span>Saiz <span class="opt">(pilihan)</span></span>
+          <input id="f-size" placeholder="1.8 kg / 200 g" autocomplete="off">
+        </label>
+      </div>
+      <span class="hint" id="sizeHint">Isi saiz dalam g, kg, ml atau L supaya harga per 100 g dikira.</span>
+      <div class="two">
+        <label>Tarikh survey
+          <input id="f-date" type="date">
+        </label>
+        <label><span>Nota <span class="opt">(pilihan)</span></span>
+          <input id="f-note" placeholder="Contoh: harga promosi" autocomplete="off">
+        </label>
+      </div>
+      <div class="formerr" id="formerr" role="alert"></div>
+      <div class="actions">
+        <button class="btn primary" type="submit" id="save">Simpan</button>
+        <button class="btn" type="button" id="cancel">Batal</button>
+        <button class="btn danger" type="button" id="del" hidden>Padam</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<datalist id="dl-items"></datalist>
+<datalist id="dl-variants"></datalist>
+<datalist id="dl-shops"></datalist>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const state = { rows: [], q: "", shop: "", db: null, col: null, editing: null, canWrite: true };
+  const fmtRM = (n) => "RM" + Number(n).toFixed(2);
+  const today = () => new Date().toISOString().slice(0, 10);
+
+  // "1.8 kg" -> 1800, "200g" -> 200, "1 L" -> 1000; null if unknown
+  function grams(size) {
+    if (!size) return null;
+    const m = String(size).toLowerCase().replace(",", ".").match(/([\d.]+)\s*(kg|g|gm|gram|ml|l|liter|litre)\b/);
+    if (!m) return null;
+    const v = parseFloat(m[1]);
+    if (!isFinite(v) || v <= 0) return null;
+    return /^(kg|l|liter|litre)$/.test(m[2]) ? v * 1000 : v;
+  }
+  const per100 = (r) => { const g = grams(r.size); return g ? (r.price / g) * 100 : null; };
+
+  function groups(rows) {
+    const map = new Map();
+    for (const r of rows) {
+      const k = r.item.trim().toLowerCase();
+      if (!map.has(k)) map.set(k, { name: r.item.trim(), rows: [] });
+      map.get(k).rows.push(r);
+    }
+    for (const g of map.values()) {
+      // cheapest: per 100 g among rows with a known size; otherwise same variant + size
+      const buckets = new Map();
+      for (const r of g.rows) {
+        const u = per100(r);
+        const key = u != null ? "per100" : (r.variant || "").toLowerCase() + "|" + (r.size || "").toLowerCase();
+        if (!buckets.has(key)) buckets.set(key, []);
+        buckets.get(key).push({ r, v: u != null ? u : r.price });
+      }
+      g.best = new Set();
+      g.saving = null;
+      for (const list of buckets.values()) {
+        if (list.length < 2) continue;
+        const min = Math.min(...list.map((x) => x.v));
+        const max = Math.max(...list.map((x) => x.v));
+        if (max - min < 0.005) continue;
+        list.filter((x) => Math.abs(x.v - min) < 0.005).forEach((x) => g.best.add(x.r.id));
+      }
+      g.rows.sort((a, b) => {
+        const ua = per100(a), ub = per100(b);
+        if (ua != null && ub != null) return ua - ub;
+        if (ua != null) return -1;
+        if (ub != null) return 1;
+        if ((a.variant || "") !== (b.variant || "")) return (a.variant || "").localeCompare(b.variant || "");
+        return a.price - b.price;
+      });
+    }
+    return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function render() {
+    const shops = [...new Set(state.rows.map((r) => r.shop.trim()))].sort();
+    const items = groups(state.rows);
+    const summary = $("summary");
+    summary.replaceChildren();
+    if (state.rows.length) {
+      const bestCount = {};
+      for (const g of items) for (const r of g.rows) if (g.best.has(r.id)) bestCount[r.shop] = (bestCount[r.shop] || 0) + 1;
+      const top = Object.entries(bestCount).sort((a, b) => b[1] - a[1])[0];
+      const parts = [[items.length, " barang"], [shops.length, " kedai"], [state.rows.length, " harga dicatat"]];
+      for (const [n, t] of parts) { const s = el("span"); s.append(el("b", null, String(n)), t); summary.append(s); }
+      if (top) { const s = el("span"); s.append("Paling banyak murah: ", el("b", null, top[0])); summary.append(s); }
+    }
+
+    // shop chips
+    const chips = $("chips");
+    chips.replaceChildren();
+    if (shops.length) {
+      for (const s of ["", ...shops]) {
+        const b = el("button", "chip", s || "Semua kedai");
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(state.shop === s));
+        b.onclick = () => { state.shop = s; render(); };
+        chips.append(b);
+      }
+    }
+
+    // datalists
+    const fill = (id, vals) => { const d = $(id); d.replaceChildren(...[...new Set(vals)].filter(Boolean).sort().map((v) => { const o = el("option"); o.value = v; return o; })); };
+    fill("dl-items", state.rows.map((r) => r.item));
+    fill("dl-variants", state.rows.map((r) => r.variant));
+    fill("dl-shops", shops);
+
+    const list = $("list");
+    list.replaceChildren();
+    const q = state.q.trim().toLowerCase();
+    const shown = items.filter((g) => !q || g.name.toLowerCase().includes(q) || g.rows.some((r) => (r.variant || "").toLowerCase().includes(q)));
+    if (!state.rows.length) {
+      const e = el("div", "empty");
+      e.append(el("strong", null, "Belum ada harga"), "Tekan “+ Tambah harga” untuk catat harga pertama dari kedai.");
+      list.append(e);
+      return;
+    }
+    if (!shown.length) { list.append(el("div", "empty", "Tiada barang sepadan dengan carian.")); return; }
+    for (const g of shown) {
+      const rows = g.rows.filter((r) => !state.shop || r.shop.trim() === state.shop);
+      if (!rows.length) continue;
+      const card = el("section", "item");
+      const h = el("h2", null, g.name);
+      h.append(el("small", null, new Set(g.rows.map((r) => r.shop)).size + " kedai"));
+      card.append(h);
+      for (const r of rows) {
+        const b = el("button", "row");
+        b.type = "button";
+        const shop = el("span", "shop", r.shop);
+        if (g.best.has(r.id)) shop.append(el("span", "pill", "PALING MURAH"));
+        const price = el("span", "price", fmtRM(r.price));
+        const metaBits = [r.variant, r.size].filter(Boolean).join(" · ");
+        const meta = el("span", "meta");
+        meta.append(metaBits || "Saiz belum dicatat");
+        if (r.note) { meta.append(" · "); meta.append(el("span", "note", r.note)); }
+        const u = per100(r);
+        const unit = el("span", "unit", u != null ? fmtRM(u) + " / 100 g" : "");
+        b.append(shop, price, meta, unit);
+        b.onclick = () => openSheet(r);
+        card.append(b);
+      }
+      // saving line for the cheapest vs most expensive of the same size
+      const withU = rows.map((r) => ({ r, u: per100(r) })).filter((x) => x.u != null);
+      if (withU.length >= 2) {
+        const min = Math.min(...withU.map((x) => x.u)), max = Math.max(...withU.map((x) => x.u));
+        if (max > min) card.append(el("div", "save-hint", "Jimat " + Math.round((1 - min / max) * 100) + "% per gram kalau pilih yang paling murah."));
+      }
+      list.append(card);
+    }
+  }
+
+  // ---------- sheet ----------
+  function openSheet(row) {
+    state.editing = row || null;
+    $("sheetTitle").textContent = row ? "Kemas kini harga" : "Tambah harga";
+    $("f-item").value = row ? row.item : (state.q && !row ? "" : "");
+    $("f-variant").value = row ? row.variant || "" : "";
+    $("f-shop").value = row ? row.shop : (state.shop || "");
+    $("f-price").value = row ? Number(row.price).toFixed(2) : "";
+    $("f-size").value = row ? row.size || "" : "";
+    $("f-date").value = row ? row.date || today() : today();
+    $("f-note").value = row ? row.note || "" : "";
+    $("formerr").textContent = "";
+    const del = $("del");
+    del.hidden = !row || !state.canWrite;
+    del.classList.remove("armed");
+    del.textContent = "Padam";
+    $("save").disabled = !state.canWrite;
+    sizeHint();
+    $("scrim").hidden = false;
+    setTimeout(() => (row ? $("f-price") : $("f-item")).focus(), 30);
+  }
+  function closeSheet() { $("scrim").hidden = true; state.editing = null; }
+  function sizeHint() {
+    const g = grams($("f-size").value);
+    const p = parseFloat(String($("f-price").value).replace(",", "."));
+    $("sizeHint").textContent = g && p > 0
+      ? "≈ " + fmtRM((p / g) * 100) + " per 100 g"
+      : "Isi saiz dalam g, kg, ml atau L supaya harga per 100 g dikira.";
+  }
+  $("f-size").addEventListener("input", sizeHint);
+  $("f-price").addEventListener("input", sizeHint);
+  $("cancel").onclick = closeSheet;
+  $("scrim").addEventListener("click", (e) => { if (e.target === $("scrim")) closeSheet(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("scrim").hidden) closeSheet(); });
+  $("add").onclick = () => openSheet(null);
+  $("q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const item = $("f-item").value.trim();
+    const shop = $("f-shop").value.trim();
+    const price = parseFloat(String($("f-price").value).replace(",", ".").replace(/^rm/i, ""));
+    if (!item || !shop) { $("formerr").textContent = "Isi nama barang dan kedai."; return; }
+    if (!(price > 0)) { $("formerr").textContent = "Isi harga dalam RM, contoh 4.50."; return; }
+    if (!state.col) { $("formerr").textContent = "Storan tak dapat dihubungi. Cuba buka semula app ini."; return; }
+    const body = {
+      item, shop, price: Math.round(price * 100) / 100,
+      variant: $("f-variant").value.trim(), size: $("f-size").value.trim(),
+      note: $("f-note").value.trim(), date: $("f-date").value || today(),
+    };
+    $("save").disabled = true;
+    $("save").textContent = "Menyimpan…";
+    try {
+      if (state.editing) await state.col.doc(state.editing.id).set(body);
+      else await state.col.add(body);
+      closeSheet();
+    } catch (err) {
+      $("formerr").textContent = err && err.code === "invalid_argument"
+        ? "Awak tiada kebenaran untuk ubah senarai ini."
+        : err && err.code === "quota_exceeded" ? "Storan dah penuh. Padam beberapa rekod lama dulu." : "Tak berjaya simpan. Cuba lagi.";
+      if (err && err.code === "invalid_argument") { state.canWrite = false; $("add").disabled = true; }
+    } finally {
+      $("save").disabled = !state.canWrite;
+      $("save").textContent = "Simpan";
+    }
+  });
+
+  $("del").onclick = async () => {
+    const del = $("del");
+    if (!del.classList.contains("armed")) { del.classList.add("armed"); del.textContent = "Tekan lagi untuk padam"; return; }
+    try { await state.col.doc(state.editing.id).delete(); closeSheet(); }
+    catch (err) { $("formerr").textContent = "Tak berjaya padam. Cuba lagi."; }
+  };
+
+  // ---------- data ----------
+  render();
+  const status = $("status");
+  const timer = setTimeout(() => { status.textContent = "Senarai belum dapat dimuatkan. Semak sambungan internet."; status.classList.add("err"); }, 10000);
+  (async () => {
+    const db = window.claude && window.claude.use ? await window.claude.use("db") : null;
+    if (!db) {
+      clearTimeout(timer);
+      status.textContent = "Storan tak tersedia di sini. Log masuk ke Claude untuk lihat dan simpan harga.";
+      status.classList.add("err");
+      $("add").disabled = true;
+      return;
+    }
+    try {
+      const user = await window.claude.use("user");
+      const can = user && user.can ? await user.can("data.write") : null;
+      if (can === false) { state.canWrite = false; $("add").disabled = true; }
+    } catch (e) {}
+    state.db = db;
+    state.col = db.collection("prices");
+    state.col.onSnapshot((snap) => {
+      state.rows = snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((r) => r.item && r.shop && typeof r.price === "number");
+      if (!snap.metadata.fromCache) { clearTimeout(timer); status.hidden = true; status.classList.remove("err"); }
+      render();
+    }, (err) => {
+      clearTimeout(timer);
+      status.hidden = false;
+      status.textContent = "Senarai tak dapat dimuatkan sekarang. Buka semula app ini sebentar lagi.";
+      status.classList.add("err");
+    });
+  })();
+})();
+</script>

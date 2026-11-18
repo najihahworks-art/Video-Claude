@@ -182,6 +182,20 @@ Fail: `C1-slice-*`, `B2-serif-*`, `B3-icon-*`. Contoh rupa atas latar cerah dan 
 
 **Brand board dikemas kini:** kotak ICON diganti dengan MASCOT, dan set ikon diganti dengan 12 stiker maskot.
 
+## App "brb": banding harga (18 Nov 2026)
+
+**Permintaan:** Buat app ringkas untuk banding harga bahan, dengan nama **brb**.
+
+**Link app:** https://claude.ai/artifact/TcJnHbSYEqaebhn7siTqYr (private, hanya pemilik boleh buka sehingga dikongsi)
+**Kod sumber:** `apps/brb.html`
+
+**Fungsi:**
+- Harga dikumpul ikut barang. Setiap kedai satu baris, dan harga paling murah ditanda "PALING MURAH".
+- Kalau saiz diisi (g, kg, ml, L), harga per 100 g dikira automatik dan dibandingkan.
+- Boleh cari barang dan tapis ikut kedai.
+- Tambah, kemas kini atau padam harga dari telefon. Data disimpan dalam storan app, jadi tak hilang.
+- Data awal dimasukkan dari survey 18 Nov 2026 (10 harga: Biskut Marie, Delfi, Vico).
+
 ## Tagline
 
 **Permintaan (15 Nov 2026):** Tambah tagline yang cliché sikit, guna "be right back" (BRB = Batik Roll Bites) untuk kaitkan makan kek batik sebagai *sweet escape*.
