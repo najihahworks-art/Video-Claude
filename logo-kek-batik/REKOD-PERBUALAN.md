@@ -204,6 +204,19 @@ Fail: `C1-slice-*`, `B2-serif-*`, `B3-icon-*`. Contoh rupa atas latar cerah dan 
 - Data dibetulkan: almond 40 g (Borong Din PB) dimasukkan ke kad Almond, dan "Eenie Ingredients Mart" ditukar kepada "Eenie Kangar".
 - 7 gambar survey dimuat naik dan dipautkan kepada 15 harga sedia ada. Harga Biskut Marie, Vico Borong Din PB dan balang Yonhin tiada gambar.
 
+## Bekas final dan stiker (18 Nov 2026)
+
+**Bekas dipilih dan dibeli:** balang plastik PET bulat, lutsinar, penutup skru (kod di bawah bekas kelihatan seperti siri BP0304). Gambar: `packaging/bekas-final.jpg`. Design sleeve segi empat sebelum ni tak sesuai lagi, dan perlu diganti dengan label balut keliling bekas bulat.
+
+**Cadangan stiker:**
+1. **Stiker penutup (bulat):** diameter = diameter permukaan rata penutup tolak 3–4 mm. Isi: logo bulat dan kotak tick perisa.
+2. **Label badan (segi empat, balut):** tinggi = tinggi dinding lurus tolak kira-kira 1 cm. Panjang = separuh lilitan (label depan sahaja), atau lilitan penuh (π × diameter) tolak 1–1.5 cm (label balut). Isi: logo, maklumat produk, Best By.
+3. **Stiker seal (pilihan, untuk pos):** jalur kecil merentas penutup dan badan, sebagai tanda bekas belum dibuka.
+
+**Bahan:** vinyl atau sintetik kalis air (BOPP/PP), sebab kek batik disimpan dalam peti sejuk dan bekas akan berpeluh. Elakkan kertas biasa atau mirrorcoat tanpa laminate. Pilihan: vinyl putih matte (nampak premium), atau vinyl lutsinar (kek kelihatan; warna putih/krim perlu dicetak dengan white ink).
+
+**Perlu diukur:** diameter permukaan penutup, diameter badan, tinggi dinding lurus (tanpa penutup dan lengkung bawah).
+
 ## Tagline
 
 **Permintaan (15 Nov 2026):** Tambah tagline yang cliché sikit, guna "be right back" (BRB = Batik Roll Bites) untuk kaitkan makan kek batik sebagai *sweet escape*.
