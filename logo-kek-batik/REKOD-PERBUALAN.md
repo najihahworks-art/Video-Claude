@@ -240,6 +240,19 @@ Placeholder masih perlu diisi: nama syarikat, SSM, alamat, telefon, berat bersih
 
 **Andaian:** tinggi tepi penutup 12 mm. Kalau berbeza, ukur dan kemas kini.
 
+### Stiker balang v3: satu keping (18 Nov 2026)
+
+**Permintaan:** Gabungkan stiker penutup dan seal jadi satu stiker, dalam PDF A4.
+
+**Bentuk:** bulatan Ø 62 mm (atas penutup), bersambung dengan jalur 22 mm lebar yang turun 55.5 mm (1.5 mm ke tepi penutup, 12 mm pada tepi penutup dengan "brb", 42 mm pada badan dengan tick perisa dan Best By). Tinggi keseluruhan 117.5 mm.
+
+**Fail:**
+- `A4-stiker-penutup-seal.pdf`: 6 keping sehelai A4
+- `stiker-penutup-seal-satu.pdf`: satu keping, untuk kedai cetak (bleed 2 mm, garisan potong pink)
+- `mockup-balang-satu-stiker.png`
+
+Stiker bawah Ø 55 mm (maklumat wajib) masih fail berasingan.
+
 ## Tagline
 
 **Permintaan (15 Nov 2026):** Tambah tagline yang cliché sikit, guna "be right back" (BRB = Batik Roll Bites) untuk kaitkan makan kek batik sebagai *sweet escape*.
