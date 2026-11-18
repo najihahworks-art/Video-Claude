@@ -54,6 +54,14 @@ Saiz atau isipadu (ml) belum dicatat.
 
 Gambar: `gambar/almond-yonhin.jpg`, `gambar/almond-500g-yonhin.jpg`. Pek 500 g kira-kira 22% lebih jimat per gram.
 
+## 6. Susu pekat / krimer manis (Yonhin)
+
+| Jenis | Saiz | Harga | Harga / 100 g |
+|---|---|---|---|
+| Marigold Kopi & Teh Tarik (krimer manis) | 500 g | RM3.10 | RM0.62 |
+
+Gambar: `gambar/marigold-yonhin.jpg`. Nota: ini **krimer manis** (guna lemak sayuran), bukan susu pekat manis. Kalau guna ini, senarai ramuan pada label perlu tulis "krimer manis", bukan "susu pekat manis".
+
 ## Perlu dilengkapkan
 - Saiz Biskut Marie Hup Seng
 - Saiz Vico RM19.50 di Borong Din PB
