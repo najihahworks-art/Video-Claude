@@ -195,6 +195,8 @@ Fail: `C1-slice-*`, `B2-serif-*`, `B3-icon-*`. Contoh rupa atas latar cerah dan 
 - Boleh cari barang dan tapis ikut kedai.
 - Tambah, kemas kini atau padam harga dari telefon. Data disimpan dalam storan app, jadi tak hilang.
 - Data awal dimasukkan dari survey 18 Nov 2026 (10 harga: Biskut Marie, Delfi, Vico).
+- **📷 Snap (versi 3):** ambil gambar tag harga. Claude baca nama barang, jenis, saiz dan harga, kemudian isi borang. Kalau ada beberapa tag dalam satu gambar, semua disenaraikan untuk ditanda dan disimpan sekali gus. Kedai terakhir yang diguna akan diingat. Ciri ini guna kuota Claude akaun sendiri, dan kali pertama app akan minta kebenaran.
+- Tanda "PALING MURAH" hanya banding jenis (variant) yang sama.
 
 ## Tagline
 

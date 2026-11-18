@@ -83,12 +83,29 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 .save-hint { padding: 0 16px 12px; font-size: 13px; color: var(--good-fg); }
 .empty { text-align: center; padding: 36px 16px; color: var(--muted); background: var(--card); border-radius: 16px; }
 .empty strong { display: block; font-family: var(--display); font-size: 20px; color: var(--ink); margin-bottom: 4px; }
-.fab {
-  position: fixed; left: 50%; transform: translateX(-50%);
+.fabs {
+  position: fixed; left: 0; right: 0; display: flex; justify-content: center; gap: 8px;
   bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-  font: inherit; font-weight: 700; font-size: 16px; padding: 14px 24px; border-radius: 999px; border: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  pointer-events: none;
+}
+.fab {
+  pointer-events: auto;
+  font: inherit; font-weight: 700; font-size: 16px; padding: 14px 22px; border-radius: 999px; border: 0;
   background: var(--choc); color: var(--cream); box-shadow: 0 10px 28px -10px rgba(0,0,0,.5); cursor: pointer;
 }
+.fab.alt { background: var(--card); color: var(--ink); border: 1.5px solid var(--line); }
+.reading { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.reading img { max-width: 100%; max-height: 220px; border-radius: 12px; object-fit: cover; }
+.found { display: flex; flex-direction: column; gap: 8px; }
+.found label.pick {
+  flex-direction: row; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--line);
+  border-radius: 12px; background: var(--card); color: var(--ink); font-weight: 500; letter-spacing: 0; cursor: pointer;
+}
+.found label.pick input { width: 20px; height: 20px; padding: 0; flex: none; margin-top: 2px; accent-color: var(--choc); }
+.found .ptxt { display: flex; flex-direction: column; min-width: 0; }
+.found .ptxt b { font-size: 15px; }
+.found .ptxt span { color: var(--muted); font-size: 13px; }
 .fab[disabled] { opacity: .45; cursor: not-allowed; }
 /* sheet */
 .scrim { position: fixed; inset: 0; background: rgba(30, 18, 10, .45); display: flex; align-items: flex-end; justify-content: center; z-index: 20; }
@@ -133,11 +150,39 @@ label .opt { font-weight: 400; }
   <div class="list" id="list"></div>
 </div>
 
-<button class="fab" id="add" type="button">+ Tambah harga</button>
+<div class="fabs">
+  <button class="fab alt" id="snap" type="button" hidden>📷 Snap</button>
+  <button class="fab" id="add" type="button">+ Tambah harga</button>
+</div>
+<input type="file" id="photo" accept="image/*" capture="environment" hidden>
 
 <div class="scrim" id="scrim" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <h3 id="sheetTitle">Tambah harga</h3>
+    <div class="reading" id="reading" hidden>
+      <img id="readImg" alt="Gambar tag harga">
+      <div class="status" id="readMsg">Claude sedang baca tag harga…</div>
+      <button class="btn" type="button" id="readStop">Batal</button>
+    </div>
+    <div id="multi" hidden>
+      <form id="mform" novalidate>
+        <span class="hint">Tanda harga yang betul, kemudian simpan. Awak boleh betulkan satu-satu kemudian.</span>
+        <div class="found" id="found"></div>
+        <div class="two">
+          <label>Kedai
+            <input id="m-shop" list="dl-shops" required placeholder="Contoh: Yonhin" autocomplete="off">
+          </label>
+          <label>Tarikh survey
+            <input id="m-date" type="date">
+          </label>
+        </div>
+        <div class="formerr" id="merr" role="alert"></div>
+        <div class="actions">
+          <button class="btn primary" type="submit" id="msave">Simpan yang ditanda</button>
+          <button class="btn" type="button" id="mcancel">Batal</button>
+        </div>
+      </form>
+    </div>
     <form id="form" novalidate>
       <label>Barang
         <input id="f-item" list="dl-items" required placeholder="Contoh: Biskut Marie Hup Seng" autocomplete="off">
@@ -316,12 +361,18 @@ label .opt { font-weight: 400; }
   }
 
   // ---------- sheet ----------
-  function openSheet(row) {
+  function showView(v) {
+    $("reading").hidden = v !== "reading";
+    $("multi").hidden = v !== "multi";
+    $("form").hidden = v !== "form";
+  }
+  function openSheet(row, prefill) {
+    showView("form");
     state.editing = row || null;
     $("sheetTitle").textContent = row ? "Kemas kini harga" : "Tambah harga";
     $("f-item").value = row ? row.item : (state.q && !row ? "" : "");
     $("f-variant").value = row ? row.variant || "" : "";
-    $("f-shop").value = row ? row.shop : (state.shop || "");
+    $("f-shop").value = row ? row.shop : (state.shop || lastShop());
     $("f-price").value = row ? Number(row.price).toFixed(2) : "";
     $("f-size").value = row ? row.size || "" : "";
     $("f-date").value = row ? row.date || today() : today();
@@ -332,11 +383,128 @@ label .opt { font-weight: 400; }
     del.classList.remove("armed");
     del.textContent = "Padam";
     $("save").disabled = !state.canWrite;
+    if (prefill) {
+      $("f-item").value = prefill.item || "";
+      $("f-variant").value = prefill.variant || "";
+      $("f-size").value = prefill.size || "";
+      $("f-price").value = prefill.price > 0 ? Number(prefill.price).toFixed(2) : "";
+      $("f-shop").value = prefill.shop || lastShop() || $("f-shop").value;
+      $("sheetTitle").textContent = "Semak & simpan";
+    }
     sizeHint();
     $("scrim").hidden = false;
-    setTimeout(() => (row ? $("f-price") : $("f-item")).focus(), 30);
+    if (!prefill) setTimeout(() => (row ? $("f-price") : $("f-item")).focus(), 30);
   }
-  function closeSheet() { $("scrim").hidden = true; state.editing = null; }
+  function closeSheet() {
+    if (state.readCtl) { state.readCtl.abort(); state.readCtl = null; }
+    $("scrim").hidden = true; state.editing = null;
+  }
+  function lastShop() { try { return localStorage.getItem("brb-last-shop") || ""; } catch (e) { return ""; } }
+  function rememberShop(v) { try { localStorage.setItem("brb-last-shop", v); } catch (e) {} }
+
+  // ---------- snap a price tag ----------
+  state.sample = null;
+  $("snap").onclick = () => { $("photo").value = ""; $("photo").click(); };
+  $("readStop").onclick = closeSheet;
+  $("mcancel").onclick = closeSheet;
+  $("photo").addEventListener("change", async () => {
+    const file = $("photo").files && $("photo").files[0];
+    if (!file || !state.sample) return;
+    $("sheetTitle").textContent = "Baca tag harga";
+    showView("reading");
+    const url = URL.createObjectURL(file);
+    $("readImg").src = url;
+    $("readMsg").textContent = "Claude sedang baca tag harga… (biasanya 10–30 saat)";
+    $("readMsg").classList.remove("err");
+    $("scrim").hidden = false;
+    const uniq = (k) => [...new Set(state.rows.map((r) => r[k]).filter(Boolean))].slice(0, 60);
+    const prompt = [
+      "Gambar ini ialah tag harga di rak kedai runcit/borong di Malaysia (bahan membuat kek batik).",
+      "Baca SETIAP tag harga yang jelas dalam gambar, dan padankan dengan produk di atasnya.",
+      "Balas dengan JSON SAHAJA, bentuk: {\"shop\": string|null, \"entries\": [{\"item\": string, \"variant\": string, \"size\": string, \"price\": number}]}",
+      "- item: nama bahan umum (contoh: \"Delfi\", \"Vico\", \"Almond\", \"Biskut Marie Hup Seng\"). Guna nama sedia ada kalau sama: " + JSON.stringify(uniq("item")),
+      "- variant: jenis/perisa/jenama kecil, kosong jika tiada. Guna nama sedia ada kalau produk sama: " + JSON.stringify(uniq("variant")),
+      "- size: berat/isipadu dengan unit, contoh \"350 g\", \"1.8 kg\", \"500 ml\"; kosong jika tak tertulis.",
+      "- price: harga dalam RM sebagai nombor (contoh 14.3).",
+      "- shop: nama kedai jika tertulis jelas pada tag/pembungkusan, jika tidak null. Kedai sedia ada: " + JSON.stringify(uniq("shop")),
+      "Jangan teka harga yang tak nampak. Jika tiada tag yang boleh dibaca, balas {\"shop\": null, \"entries\": []}."
+    ].join("\n");
+    const ctl = new AbortController();
+    state.readCtl = ctl;
+    try {
+      const out = await state.sample.json(prompt, { images: file, signal: ctl.signal });
+      state.readCtl = null;
+      const entries = (out && Array.isArray(out.entries) ? out.entries : [])
+        .map((e) => ({ item: String(e.item || "").trim(), variant: String(e.variant || "").trim(), size: String(e.size || "").trim(), price: Number(e.price) }))
+        .filter((e) => e.item && e.price > 0);
+      const shop = out && typeof out.shop === "string" && out.shop.trim() ? out.shop.trim() : "";
+      if (!entries.length) {
+        $("readMsg").textContent = "Tak jumpa tag harga yang jelas. Cuba ambil gambar lebih dekat pada tag, atau isi sendiri.";
+        $("readMsg").classList.add("err");
+        return;
+      }
+      if (entries.length === 1) { openSheet(null, { ...entries[0], shop }); return; }
+      showMulti(entries, shop);
+    } catch (e) {
+      state.readCtl = null;
+      if (e && e.code === "cancelled") return;
+      const msg = {
+        not_granted: "Awak tak benarkan app guna Claude, jadi snap tak boleh digunakan. Isi harga secara manual.",
+        sampling_disabled: "Claude tak tersedia untuk akaun ini. Isi harga secara manual.",
+        images_unavailable: "Gambar tak boleh dihantar dari sini. Isi harga secara manual.",
+        image_rejected: "Gambar tak dapat dibaca. Cuba gambar lain (JPEG atau PNG).",
+        rate_limited: "Terlalu banyak cubaan. Tunggu sekejap dan cuba lagi.",
+        invalid_json: "Claude tak dapat baca tag dengan jelas. Cuba snap semula.",
+      }[e && e.code] || "Tak berjaya baca gambar. Cuba lagi.";
+      $("readMsg").textContent = msg;
+      $("readMsg").classList.add("err");
+      if (e && ["not_granted", "sampling_disabled", "images_unavailable", "not_declared"].includes(e.code)) $("snap").hidden = true;
+    } finally {
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+  });
+
+  function showMulti(entries, shop) {
+    $("sheetTitle").textContent = entries.length + " harga dijumpai";
+    const box = $("found");
+    box.replaceChildren();
+    entries.forEach((e, i) => {
+      const lab = el("label", "pick");
+      const cb = el("input");
+      cb.type = "checkbox"; cb.checked = true; cb.id = "pick-" + i; cb.dataset.i = String(i);
+      const txt = el("span", "ptxt");
+      txt.append(el("b", null, e.item + " · " + fmtRM(e.price)));
+      txt.append(el("span", null, [e.variant, e.size].filter(Boolean).join(" · ") || "Saiz tak tertulis"));
+      lab.append(cb, txt);
+      box.append(lab);
+    });
+    state.found = entries;
+    $("m-shop").value = shop || lastShop();
+    $("m-date").value = today();
+    $("merr").textContent = "";
+    $("msave").disabled = !state.canWrite;
+    showView("multi");
+  }
+
+  $("mform").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const shop = $("m-shop").value.trim();
+    if (!shop) { $("merr").textContent = "Isi nama kedai."; return; }
+    const picks = [...$("found").querySelectorAll("input[type=checkbox]")].filter((c) => c.checked).map((c) => state.found[Number(c.dataset.i)]);
+    if (!picks.length) { $("merr").textContent = "Tanda sekurang-kurangnya satu harga."; return; }
+    $("msave").disabled = true; $("msave").textContent = "Menyimpan…";
+    try {
+      for (const p of picks) {
+        await state.col.add({ item: p.item, variant: p.variant, size: p.size, price: Math.round(p.price * 100) / 100, shop, note: "", date: $("m-date").value || today() });
+      }
+      rememberShop(shop);
+      closeSheet();
+    } catch (err) {
+      $("merr").textContent = err && err.code === "invalid_argument" ? "Awak tiada kebenaran untuk ubah senarai ini." : "Tak berjaya simpan semua. Semak senarai dan cuba lagi.";
+    } finally {
+      $("msave").disabled = !state.canWrite; $("msave").textContent = "Simpan yang ditanda";
+    }
+  });
   function sizeHint() {
     const g = grams($("f-size").value);
     const p = parseFloat(String($("f-price").value).replace(",", "."));
@@ -370,6 +538,7 @@ label .opt { font-weight: 400; }
     try {
       if (state.editing) await state.col.doc(state.editing.id).set(body);
       else await state.col.add(body);
+      rememberShop(shop);
       closeSheet();
     } catch (err) {
       $("formerr").textContent = err && err.code === "invalid_argument"
@@ -409,6 +578,14 @@ label .opt { font-weight: 400; }
     } catch (e) {}
     state.db = db;
     state.col = db.collection("prices");
+    window.claude.use("sample").then(async (sample) => {
+      if (!sample || !state.canWrite) return;
+      const caps = await sample.limits().catch(() => null);
+      if (!caps || !caps.images) return;
+      state.sample = sample;
+      $("photo").accept = caps.images.mediaTypes.join(",") || "image/*";
+      $("snap").hidden = false;
+    });
     state.col.onSnapshot((snap) => {
       state.rows = snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((r) => r.item && r.shop && typeof r.price === "number");
       if (!snap.metadata.fromCache) { clearTimeout(timer); status.hidden = true; status.classList.remove("err"); }
