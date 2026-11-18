@@ -198,6 +198,10 @@ Fail: `C1-slice-*`, `B2-serif-*`, `B3-icon-*`. Contoh rupa atas latar cerah dan 
 - **📷 Snap (versi 3):** ambil gambar tag harga. Claude baca nama barang, jenis, saiz dan harga, kemudian isi borang. Kalau ada beberapa tag dalam satu gambar, semua disenaraikan untuk ditanda dan disimpan sekali gus. Kedai terakhir yang diguna akan diingat. Ciri ini guna kuota Claude akaun sendiri, dan kali pertama app akan minta kebenaran.
 - Tanda "PALING MURAH" hanya banding jenis (variant) yang sama.
 - **Simpan gambar (versi 4):** gambar dari Snap disimpan bersama harga. Gambar dikecilkan ke maksimum 1600 px sebelum disimpan. Untuk harga sedia ada, boleh guna "📎 Lampir gambar" dalam borang. Baris yang ada gambar ditanda 📷. Tekan gambar untuk besarkan. Bila harga dipadam, gambar ikut dipadam kalau tiada harga lain guna gambar yang sama.
+- **Pembetulan logik (versi 5):** Versi lama banding harga per 100 g untuk semua saiz sekali, jadi pek paling besar sentiasa "menang". Sekarang ada dua tanda:
+  - **PALING MURAH**: kedai paling murah untuk jenis DAN saiz yang sama
+  - **NILAI TERBAIK**: saiz paling jimat per 100 g, atau per pcs untuk saiz seperti "10 pcs"
+- Data dibetulkan: almond 40 g (Borong Din PB) dimasukkan ke kad Almond, dan "Eenie Ingredients Mart" ditukar kepada "Eenie Kangar".
 - 7 gambar survey dimuat naik dan dipautkan kepada 15 harga sedia ada. Harga Biskut Marie, Vico Borong Din PB dan balang Yonhin tiada gambar.
 
 ## Tagline

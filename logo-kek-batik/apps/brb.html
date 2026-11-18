@@ -78,6 +78,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 .row .meta { grid-column: 1; color: var(--muted); font-size: 13px; min-width: 0; overflow-wrap: anywhere; }
 .row .price { grid-row: 1; grid-column: 2; text-align: right; font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
 .row .unit { grid-column: 2; text-align: right; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.pill.value { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
 .pill { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--good-bg); color: var(--good-fg); font-size: 11px; font-weight: 700; letter-spacing: .03em; vertical-align: 2px; }
 .note { color: var(--warn); }
 .save-hint { padding: 0 16px 12px; font-size: 13px; color: var(--good-fg); }
@@ -131,6 +132,8 @@ label .opt { font-weight: 400; }
 .photo img { max-width: 100%; max-height: 160px; border-radius: 12px; object-fit: cover; cursor: zoom-in; border: 1.5px solid var(--line); }
 .photo img.big { max-height: none; width: 100%; cursor: zoom-out; }
 .cam { font-size: 12px; margin-left: 4px; }
+.legend { margin: -8px 0 0; line-height: 1.9; }
+.pill.first { margin-left: 0; }
 @media (prefers-reduced-motion: no-preference) { .sheet { animation: up .18s ease-out; } @keyframes up { from { transform: translateY(24px); opacity: .6; } } }
 </style>
 
@@ -144,6 +147,7 @@ label .opt { font-weight: 400; }
   </header>
 
   <div class="summary" id="summary"></div>
+  <p class="hint legend"><span class="pill first">PALING MURAH</span> kedai paling murah untuk jenis &amp; saiz yang sama · <span class="pill value">NILAI TERBAIK</span> saiz paling jimat per 100 g / per pcs</p>
 
   <div class="tools">
     <input id="q" type="search" placeholder="Cari barang, contoh: Vico" autocomplete="off" aria-label="Cari barang">
@@ -241,16 +245,34 @@ label .opt { font-weight: 400; }
   const fmtRM = (n) => "RM" + Number(n).toFixed(2);
   const today = () => new Date().toISOString().slice(0, 10);
 
-  // "1.8 kg" -> 1800, "200g" -> 200, "1 L" -> 1000; null if unknown
-  function grams(size) {
+  // "1.8 kg" -> {kind:"g", qty:1800}; "10 pcs" -> {kind:"pcs", qty:10}; null if unknown
+  function measure(size) {
     if (!size) return null;
-    const m = String(size).toLowerCase().replace(",", ".").match(/([\d.]+)\s*(kg|g|gm|gram|ml|l|liter|litre)\b/);
-    if (!m) return null;
-    const v = parseFloat(m[1]);
-    if (!isFinite(v) || v <= 0) return null;
-    return /^(kg|l|liter|litre)$/.test(m[2]) ? v * 1000 : v;
+    const t = String(size).toLowerCase().replace(",", ".");
+    let m = t.match(/([\d.]+)\s*(kg|g|gm|gram|ml|l|liter|litre)\b/);
+    if (m) {
+      const v = parseFloat(m[1]);
+      if (!isFinite(v) || v <= 0) return null;
+      return { kind: "g", qty: /^(kg|l|liter|litre)$/.test(m[2]) ? v * 1000 : v };
+    }
+    m = t.match(/([\d.]+)\s*(pcs|pc|biji|unit|keping)\b/);
+    if (m) { const v = parseFloat(m[1]); return v > 0 ? { kind: "pcs", qty: v } : null; }
+    return null;
   }
+  function grams(size) { const m = measure(size); return m && m.kind === "g" ? m.qty : null; }
+  // unit price: per 100 g, or per piece
+  function unitPrice(r) { const m = measure(r.size); return m ? (m.kind === "g" ? (r.price / m.qty) * 100 : r.price / m.qty) : null; }
+  function unitLabel(r) { const m = measure(r.size); return m ? (m.kind === "g" ? " / 100 g" : " / pcs") : ""; }
   const per100 = (r) => { const g = grams(r.size); return g ? (r.price / g) * 100 : null; };
+  const vkey = (r) => (r.variant || "").toLowerCase().trim();
+
+  function markLowest(list, valueOf, into) {
+    if (list.length < 2) return;
+    const vals = list.map(valueOf);
+    const min = Math.min(...vals), max = Math.max(...vals);
+    if (max - min < 0.005) return;
+    list.forEach((r, i) => { if (Math.abs(vals[i] - min) < 0.005) into.add(r.id); });
+  }
 
   function groups(rows) {
     const map = new Map();
@@ -260,31 +282,32 @@ label .opt { font-weight: 400; }
       map.get(k).rows.push(r);
     }
     for (const g of map.values()) {
-      // cheapest: per 100 g among rows with a known size; otherwise same variant + size
-      const buckets = new Map();
+      g.best = new Set();   // cheapest shop for the same variant AND the same size
+      g.value = new Set();  // cheapest per 100 g / per piece across sizes of the same variant
+      const same = new Map(), byKind = new Map();
       for (const r of g.rows) {
-        const u = per100(r);
-        const key = (r.variant || "").toLowerCase().trim() + "|" + (u != null ? "per100" : (r.size || "").toLowerCase());
-        if (!buckets.has(key)) buckets.set(key, []);
-        buckets.get(key).push({ r, v: u != null ? u : r.price });
+        const m = measure(r.size);
+        const sk = vkey(r) + "|" + (m ? m.kind + ":" + m.qty : (r.size || "").toLowerCase().trim());
+        if (!same.has(sk)) same.set(sk, []);
+        same.get(sk).push(r);
+        if (m) {
+          const kk = vkey(r) + "|" + m.kind;
+          if (!byKind.has(kk)) byKind.set(kk, []);
+          byKind.get(kk).push(r);
+        }
       }
-      g.best = new Set();
-      g.saving = null;
-      for (const list of buckets.values()) {
-        if (list.length < 2) continue;
-        const min = Math.min(...list.map((x) => x.v));
-        const max = Math.max(...list.map((x) => x.v));
-        if (max - min < 0.005) continue;
-        list.filter((x) => Math.abs(x.v - min) < 0.005).forEach((x) => g.best.add(x.r.id));
+      for (const list of same.values()) markLowest(list, (r) => r.price, g.best);
+      for (const list of byKind.values()) {
+        if (new Set(list.map((r) => measure(r.size).qty)).size < 2) continue;
+        markLowest(list, unitPrice, g.value);
       }
       g.rows.sort((a, b) => {
-        const va = (a.variant || "").toLowerCase(), vb = (b.variant || "").toLowerCase();
+        const va = vkey(a), vb = vkey(b);
         if (va !== vb) return va.localeCompare(vb);
-        const ua = per100(a), ub = per100(b);
-        if (ua != null && ub != null) return ua - ub;
-        if (ua != null) return -1;
-        if (ub != null) return 1;
-        if ((a.variant || "") !== (b.variant || "")) return (a.variant || "").localeCompare(b.variant || "");
+        const ma = measure(a.size), mb = measure(b.size);
+        if (ma && mb && ma.kind === mb.kind && ma.qty !== mb.qty) return ma.qty - mb.qty;
+        if (ma && !mb) return -1;
+        if (mb && !ma) return 1;
         return a.price - b.price;
       });
     }
@@ -350,20 +373,21 @@ label .opt { font-weight: 400; }
         const shop = el("span", "shop", r.shop);
         if (r.photo) shop.append(el("span", "cam", "📷"));
         if (g.best.has(r.id)) shop.append(el("span", "pill", "PALING MURAH"));
+        if (g.value.has(r.id)) shop.append(el("span", "pill value", "NILAI TERBAIK"));
         const price = el("span", "price", fmtRM(r.price));
         const metaBits = [r.variant, r.size].filter(Boolean).join(" · ");
         const meta = el("span", "meta");
         meta.append(metaBits || "Saiz belum dicatat");
         if (r.note) { meta.append(" · "); meta.append(el("span", "note", r.note)); }
-        const u = per100(r);
-        const unit = el("span", "unit", u != null ? fmtRM(u) + " / 100 g" : "");
+        const u = unitPrice(r);
+        const unit = el("span", "unit", u != null ? fmtRM(u) + unitLabel(r) : "");
         b.append(shop, price, meta, unit);
         b.onclick = () => openSheet(r);
         card.append(b);
       }
       // saving line for the cheapest vs most expensive of the same size
       const withU = rows.map((r) => ({ r, u: per100(r) })).filter((x) => x.u != null);
-      if (withU.length >= 2 && new Set(withU.map((x) => (x.r.variant || "").toLowerCase().trim())).size === 1) {
+      if (withU.length >= 2 && new Set(withU.map((x) => vkey(x.r))).size === 1 && new Set(withU.map((x) => grams(x.r.size))).size > 1) {
         const min = Math.min(...withU.map((x) => x.u)), max = Math.max(...withU.map((x) => x.u));
         if (max > min) card.append(el("div", "save-hint", "Jimat " + Math.round((1 - min / max) * 100) + "% per gram kalau pilih yang paling murah."));
       }
