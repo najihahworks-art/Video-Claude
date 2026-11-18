@@ -259,6 +259,24 @@ Ikon: `apps/brb-app-icon.png` (1024 × 1024): latar coklat, simbol keratan krim 
 
 Cara letak di home screen iPhone dengan ikon sendiri: guna app Shortcuts, tambah tindakan "Open URL" dengan link app, kemudian Add to Home Screen dan pilih gambar ikon. Kalau guna "Add to Home Screen" dari Safari, ikon yang keluar ialah ikon Claude, bukan ikon brb.
 
+## Idea: app brb sebagai produk untuk pemilik bisnes (18 Nov 2026), ditangguhkan
+
+**Soalan:** Ada potensi tak app ni jadi app untuk pemilik bisnes, untuk jejak dan banding kos bahan dalam industri pembuatan atau pengeluaran?
+
+**Ringkasan jawapan:** Ada potensi, kalau fokus pada "kos sebenar satu unit produk". Ciri penting: kos resepi/BOM, harga jual dan margin, sejarah harga, pembekal termurah untuk satu senarai belian, stok, dan akaun pasukan. Sasaran: IKS makanan di Malaysia, dalam BM, dengan Snap tag harga. Risiko: app sekarang masih prototaip atas claude.ai, IKS sensitif harga, kos AI, data harga cepat basi.
+
+**Keputusan pemilik:** Tangguh dulu. Ingatkan semula bila app dah matang dalam kegunaan sendiri dan sesuai untuk dipasarkan.
+
+**Kriteria "matang":**
+1. Digunakan secara konsisten sekurang-kurangnya 2 bulan (harga dikemas kini setiap kali survey atau beli stok)
+2. Lebih 100 rekod harga, dari 5 kedai atau lebih
+3. Ada contoh sebenar duit dijimatkan (RM berapa sebulan)
+4. Ciri kos resepi dah dibina dan digunakan untuk tetapkan harga jual
+5. Ada 3–5 orang lain (kawan usahawan) yang cuba dan nak guna
+6. Pemilik tahu masalah utama yang orang lain sanggup bayar untuk selesaikan
+
+**Peringatan dijadualkan:** 18 Jan 2027, 10:00 pagi (waktu Malaysia). Semak data app dan bandingkan dengan kriteria di atas.
+
 ## Tagline
 
 **Permintaan (15 Nov 2026):** Tambah tagline yang cliché sikit, guna "be right back" (BRB = Batik Roll Bites) untuk kaitkan makan kek batik sebagai *sweet escape*.
