@@ -227,6 +227,19 @@ Fail: `C1-slice-*`, `B2-serif-*`, `B3-icon-*`. Contoh rupa atas latar cerah dan 
 
 Placeholder masih perlu diisi: nama syarikat, SSM, alamat, telefon, berat bersih, ramuan sebenar.
 
+### Stiker balang v2: minimal (18 Nov 2026)
+
+**Permintaan:** Tak nak terlalu banyak stiker. Cukup stiker atas penutup dan seal antara penutup dan balang, dengan bahagian yang turun ke bawah tak terlalu besar. Inspo dalam `packaging/stiker-balang/inspo/`.
+
+**Fail baru** (`packaging/stiker-balang/`, menggantikan label badan 150 × 70):
+- `stiker-penutup-62mm.pdf`: latar coklat, logo keratan, nama, "KEK BATIK · HOMEMADE", tagline.
+- `seal-22x58mm.pdf`: jalur menegak. 12 mm atas pada tepi penutup ("brb"), 46 mm turun ke badan dengan kad krim (tick perisa, Best By, Simpan sejuk). Seal akan koyak bila penutup dibuka.
+- `stiker-bawah-55mm.pdf` (disyorkan): maklumat wajib (ramuan, alergen, simpanan, pengeluar, berat, Buatan Malaysia) di bawah balang, supaya tak ganggu rupa depan.
+- A4: `A4-stiker-penutup.pdf` (12), `A4-seal.pdf` (28), `A4-stiker-bawah.pdf` (12).
+- `mockup-balang.png`
+
+**Andaian:** tinggi tepi penutup 12 mm. Kalau berbeza, ukur dan kemas kini.
+
 ## Tagline
 
 **Permintaan (15 Nov 2026):** Tambah tagline yang cliché sikit, guna "be right back" (BRB = Batik Roll Bites) untuk kaitkan makan kek batik sebagai *sweet escape*.
