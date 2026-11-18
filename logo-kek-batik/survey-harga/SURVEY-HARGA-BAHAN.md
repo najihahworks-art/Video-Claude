@@ -50,8 +50,9 @@ Saiz atau isipadu (ml) belum dicatat.
 | Jenis | Saiz | Harga | Harga / 100 g |
 |---|---|---|---|
 | Almond nibs (cincang) | 100 g | RM6.60 | RM6.60 |
+| Almond nibs (cincang) | 500 g | RM25.90 | **RM5.18** ✅ |
 
-Gambar: `gambar/almond-yonhin.jpg`. Kedai diandaikan Yonhin sebab format tag rak sama.
+Gambar: `gambar/almond-yonhin.jpg`, `gambar/almond-500g-yonhin.jpg`. Pek 500 g kira-kira 22% lebih jimat per gram.
 
 ## Perlu dilengkapkan
 - Saiz Biskut Marie Hup Seng
