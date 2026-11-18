@@ -5,7 +5,9 @@ Tarikh survey: 18 Nov 2026 (dikemas kini bila ada harga baru)
 
 ✅ = paling murah untuk barang dan saiz yang sama
 
-## 1. Biskut Marie Hup Seng
+## 1. Biskut Marie
+
+### Hup Seng
 Saiz: _(belum dicatat)_
 
 | Kedai | Harga |
@@ -13,6 +15,15 @@ Saiz: _(belum dicatat)_
 | Borong Din PB | RM4.80 |
 | Borong Din Beseri | RM4.50 ✅ |
 | Peladang Beseri | RM4.50 ✅ |
+
+### Pukal (tanpa jenama), Eenie Kangar
+
+| Jenis | Saiz | Harga | Harga / 100 g |
+|---|---|---|---|
+| Saiz kecil | 500 g | RM7.00 | RM1.40 |
+| Saiz besar | 500 g | RM7.00 | RM1.40 |
+
+Gambar: `gambar/marie-kecil-eenie-kangar.jpg`, `gambar/marie-besar-eenie-kangar.jpg`. Untuk banding dengan Hup Seng, catat berat bersih paket Hup Seng.
 
 ## 2. Delfi
 
