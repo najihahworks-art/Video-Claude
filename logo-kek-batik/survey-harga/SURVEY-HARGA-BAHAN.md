@@ -51,10 +51,10 @@ Gambar: `gambar/delfi-borong-din-beseri.jpg`, `gambar/delfi-yonhin.jpg`
 
 | Jenis | Harga |
 |---|---|
-| Bekas melintang, paling kecil | RM2.30 |
-| Bekas menegak, paling kecil | RM1.10 |
+| Bekas melintang, paling kecil (1 pcs) | RM2.30 |
+| Bekas menegak, paling kecil (1 pcs) | RM1.10 |
 
-Saiz atau isipadu (ml) belum dicatat.
+Harga seunit. Banding: Eenie Kangar bekas melintang 10 pcs RM7.60 (RM0.76/pcs).
 
 ## 5. Almond nibs (badam cincang)
 
@@ -68,11 +68,12 @@ Saiz atau isipadu (ml) belum dicatat.
 
 Gambar: `gambar/almond-yonhin.jpg`, `gambar/almond-500g-yonhin.jpg`, `gambar/almond-eenie-kangar.jpg`
 
-## 6. Susu pekat / krimer manis (Yonhin)
+## 6. Susu pekat / krimer manis
 
 | Jenis | Saiz | Harga | Harga / 100 g |
 |---|---|---|---|
-| Marigold Kopi & Teh Tarik (krimer manis) | 500 g | RM3.10 | RM0.62 |
+| Marigold Kopi & Teh Tarik (krimer manis), Yonhin | 500 g | RM3.10 | RM0.62 |
+| Marigold Kopi & Teh Tarik (krimer manis), Borong Din PB | 500 g | RM2.89 ✅ | RM0.58 |
 
 Gambar: `gambar/marigold-yonhin.jpg`. Nota: ini **krimer manis** (guna lemak sayuran), bukan susu pekat manis. Kalau guna ini, senarai ramuan pada label perlu tulis "krimer manis", bukan "susu pekat manis".
 
