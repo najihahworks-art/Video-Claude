@@ -215,7 +215,17 @@ Fail: `C1-slice-*`, `B2-serif-*`, `B3-icon-*`. Contoh rupa atas latar cerah dan 
 
 **Bahan:** vinyl atau sintetik kalis air (BOPP/PP), sebab kek batik disimpan dalam peti sejuk dan bekas akan berpeluh. Elakkan kertas biasa atau mirrorcoat tanpa laminate. Pilihan: vinyl putih matte (nampak premium), atau vinyl lutsinar (kek kelihatan; warna putih/krim perlu dicetak dengan white ink).
 
-**Perlu diukur:** diameter permukaan penutup, diameter badan, tinggi dinding lurus (tanpa penutup dan lengkung bawah).
+**Ukuran balang (18 Nov 2026):** A (permukaan penutup) 6.5 cm, B (badan) 6.5 cm, C (dinding lurus) 9 cm.
+
+**Fail stiker dihasilkan** (`packaging/stiker-balang/`):
+- `stiker-penutup-62mm.pdf`: bulat Ø 62 mm. Logo, kotak tick perisa, tagline.
+- `label-badan-150x70mm.pdf`: 150 × 70 mm. Panel depan (logo, perisa), kiri (maklumat produk), kanan (Best By, Batch, berat, Buatan Malaysia), band coklat beralun dengan @batikrollbites_brb. Lilitan balang ≈ 204 mm, jadi ~54 mm di belakang dibiarkan terbuka supaya kek nampak.
+- `seal-60x15mm.pdf`: jalur seal "Sealed with love".
+- Semua fail ada bleed 2 mm, dan garisan potong pink nipis yang tidak dicetak.
+- `A4-label-badan-dan-seal.pdf` (3 label + 8 seal) dan `A4-stiker-penutup.pdf` (12 stiker): susun atur A4 untuk kiss-cut.
+- `mockup-balang.png`: gambaran rupa pada balang.
+
+Placeholder masih perlu diisi: nama syarikat, SSM, alamat, telefon, berat bersih, ramuan sebenar.
 
 ## Tagline
 
