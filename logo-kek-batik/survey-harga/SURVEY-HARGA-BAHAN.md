@@ -1,6 +1,6 @@
 # Survey Harga Bahan Kek Batik
 
-Kedai: **Borong Din PB**, **Borong Din Beseri**, **Peladang Beseri**, **Yonhin**
+Kedai: **Borong Din PB**, **Borong Din Beseri**, **Peladang Beseri**, **Yonhin**, **Eenie Kangar**
 Tarikh survey: 18 Nov 2026 (dikemas kini bila ada harga baru)
 
 ✅ = paling murah untuk barang dan saiz yang sama
@@ -45,14 +45,17 @@ Gambar: `gambar/delfi-borong-din-beseri.jpg`, `gambar/delfi-yonhin.jpg`
 
 Saiz atau isipadu (ml) belum dicatat.
 
-## 5. Almond (Yonhin)
+## 5. Almond nibs (badam cincang)
 
-| Jenis | Saiz | Harga | Harga / 100 g |
+| Kedai | Saiz | Harga | Harga / 100 g |
 |---|---|---|---|
-| Almond nibs (cincang) | 100 g | RM6.60 | RM6.60 |
-| Almond nibs (cincang) | 500 g | RM25.90 | **RM5.18** ✅ |
+| Eenie Kangar | 1 kg | RM43.90 | **RM4.39** ✅ |
+| Eenie Kangar | 500 g | RM22.90 | RM4.58 |
+| Yonhin | 500 g | RM25.90 | RM5.18 |
+| Yonhin | 100 g | RM6.60 | RM6.60 |
+| Eenie Kangar | 100 g | RM6.90 | RM6.90 |
 
-Gambar: `gambar/almond-yonhin.jpg`, `gambar/almond-500g-yonhin.jpg`. Pek 500 g kira-kira 22% lebih jimat per gram.
+Gambar: `gambar/almond-yonhin.jpg`, `gambar/almond-500g-yonhin.jpg`, `gambar/almond-eenie-kangar.jpg`
 
 ## 6. Susu pekat / krimer manis (Yonhin)
 
