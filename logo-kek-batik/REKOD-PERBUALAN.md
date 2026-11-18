@@ -253,6 +253,12 @@ Placeholder masih perlu diisi: nama syarikat, SSM, alamat, telefon, berat bersih
 
 Stiker bawah Ø 55 mm (maklumat wajib) masih fail berasingan.
 
+## Ikon app brb untuk home screen (18 Nov 2026)
+
+Ikon: `apps/brb-app-icon.png` (1024 × 1024): latar coklat, simbol keratan krim dan "brb".
+
+Cara letak di home screen iPhone dengan ikon sendiri: guna app Shortcuts, tambah tindakan "Open URL" dengan link app, kemudian Add to Home Screen dan pilih gambar ikon. Kalau guna "Add to Home Screen" dari Safari, ikon yang keluar ialah ikon Claude, bukan ikon brb.
+
 ## Tagline
 
 **Permintaan (15 Nov 2026):** Tambah tagline yang cliché sikit, guna "be right back" (BRB = Batik Roll Bites) untuk kaitkan makan kek batik sebagai *sweet escape*.
