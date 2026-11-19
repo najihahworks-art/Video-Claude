@@ -160,7 +160,7 @@ label .opt { font-weight: 400; }
 .good { color: var(--good-fg); font-weight: 700; }
 .bad { color: var(--warn); font-weight: 700; }
 .erows { display: flex; flex-direction: column; gap: 8px; }
-.erow { display: grid; grid-template-columns: 1.4fr 1.2fr .8fr .8fr auto; gap: 6px; align-items: end; }
+.erow { display: grid; grid-template-columns: 1.3fr 1.1fr .9fr .7fr .7fr auto; gap: 6px; align-items: end; }
 .erow > * { min-width: 0; }
 .erow input, .erow select { padding: 9px 8px; font-size: 14px; }
 .erow .x { padding: 9px 10px; }
@@ -752,8 +752,10 @@ label .opt { font-weight: 400; }
   // cheapest current price for one recipe ingredient
   function ingCost(ing) {
     const it = (ing.item || "").trim().toLowerCase(), v = (ing.variant || "").trim().toLowerCase();
-    const cand = state.rows.filter((r) => r.item.trim().toLowerCase() === it && (!v || vkey(r) === v));
-    if (!cand.length || !(ing.qty > 0)) return null;
+    const want = measure(ing.size);
+    const cand = state.rows.filter((r) => r.item.trim().toLowerCase() === it && (!v || vkey(r) === v)
+      && (!want || (() => { const m = measure(r.size); return m && m.kind === want.kind && Math.abs(m.qty - want.qty) < 0.01; })()));
+    if (!cand.length || !(ing.qty > 0)) return want ? { missing: "tiada harga untuk saiz " + ing.size } : null;
     if (ing.unit === "g") {
       const c = cand.filter((r) => grams(r.size));
       if (!c.length) return { missing: "tiada harga dengan saiz (g)" };
@@ -811,7 +813,7 @@ label .opt { font-weight: 400; }
       const tb = el("tbody");
       for (const { g, c } of k.ings) {
         const tr = el("tr");
-        const td1 = el("td", null, g.item + (g.variant ? " · " + g.variant : ""));
+        const td1 = el("td", null, g.item + (g.variant ? " · " + g.variant : "") + (g.size ? " (pack " + g.size + ")" : ""));
         if (c && c.row) td1.append(el("small", null, c.row.shop + " · " + c.basis));
         else td1.append(el("small", "miss", c && c.missing ? c.missing : "Tiada harga dalam senarai"));
         const qty = num(g.qty) * n;
@@ -879,11 +881,12 @@ label .opt { font-weight: 400; }
     const r = el("div", "erow");
     const it = el("input"); it.placeholder = "Bahan"; it.value = g.item || ""; it.setAttribute("list", "dl-ritems"); it.className = "ri-item";
     const va = el("input"); va.placeholder = "Jenis (pilihan)"; va.value = g.variant || ""; va.setAttribute("list", "dl-rvariants"); va.className = "ri-var";
+    const sz = el("input"); sz.placeholder = "Saiz pack (pilihan)"; sz.value = g.size || ""; sz.className = "ri-size";
     const q = el("input"); q.placeholder = "Kuantiti"; q.inputMode = "decimal"; q.value = g.qty || ""; q.className = "ri-qty";
     const u = el("select"); u.className = "ri-unit";
     for (const o of ["g", "pack", "pcs"]) { const op = el("option", null, o); op.value = o; if ((g.unit || "g") === o) op.selected = true; u.append(op); }
     const x = el("button", "btn x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Buang bahan"); x.onclick = () => r.remove();
-    r.append(it, va, q, u, x);
+    r.append(it, va, sz, q, u, x);
     return r;
   }
   function yieldRow(y) {
@@ -923,6 +926,7 @@ label .opt { font-weight: 400; }
     if (!name) { $("rerr").textContent = "Isi nama resepi."; return; }
     const ingredients = [...$("r-ings").children].map((r) => ({
       item: r.querySelector(".ri-item").value.trim(), variant: r.querySelector(".ri-var").value.trim(),
+      size: r.querySelector(".ri-size").value.trim(),
       qty: num(r.querySelector(".ri-qty").value), unit: r.querySelector(".ri-unit").value,
     })).filter((g) => g.item && g.qty > 0);
     const yields = [...$("r-yields").children].map((r) => ({

@@ -319,7 +319,17 @@ Kos per 100 g ≈ RM1.46. Gulung 120 g ≈ RM1.75; gulung 200 g ≈ RM2.92. Belu
 
 Jika Buttercup dibeli tub 227 g (RM3.39/100 g): gulung 120 g ≈ RM2.19, 200 g ≈ RM3.65.
 
-**Perlu disahkan:** saiz pack Buttercup yang digunakan ("2 Buttercup = 3 adunan" bermaksud ~255 g setiap satu, tapi 170 g/adunan), saiz pack biskut Marie Hup Seng, dan jenis bekas untuk setiap gulung.
+**Pengesahan (19 Nov 2026):** Buttercup dibeli dalam tub **227 g**, dan guna **170 g** setiap adunan. Baki tub disimpan. Resepi dikemas kini supaya guna harga tub 227 g (Eenie Kangar RM7.70 = RM3.39/100 g). App versi 7: bahan resepi boleh dikunci kepada saiz pack tertentu.
+
+**Kos dikemas kini (2 adunan):** bahan ≈ RM26.27
+- Biskut Marie RM9.00
+- Marigold RM1.85
+- Buttercup RM11.53
+- Vico RM3.89
+
+Kos per 100 g ≈ RM1.82. Gulung 120 g ≈ **RM2.19**; gulung 200 g ≈ **RM3.65**.
+
+Bekas dan stiker: pemilik akan kemas kini kemudian. Saiz pack biskut Marie Hup Seng masih belum disahkan.
 
 ## Tagline
 
