@@ -277,6 +277,20 @@ Cara letak di home screen iPhone dengan ikon sendiri: guna app Shortcuts, tambah
 
 **Peringatan dijadualkan:** 18 Jan 2027, 10:00 pagi (waktu Malaysia). Semak data app dan bandingkan dengan kriteria di atas.
 
+## Pelan Instagram (19 Nov 2026)
+
+**Permintaan:** Tengok video inspo "if I ran your bakery's Instagram". Kalau untuk IG @batikrollbites_brb, macam mana?
+
+**Hasil:** `instagram/PELAN-INSTAGRAM.md`, merangkumi:
+- Gambar profil: simbol keratan
+- Nama boleh dicari: "Kek Batik Gulung | Batik Roll Bites"
+- Bio ikut formula
+- 5 highlight: Menu, Order, Testi, Pos, BTS (cover maskot Rolly)
+- Grid 9 post: 5 foto + 4 grafik siap, dalam corak X, dipost dari #9 ke #1
+- Jadual dan idea Reels
+
+Fail: `instagram/profil-mockup.png`, `instagram/post/`, `instagram/highlight/`.
+
 ## Tagline
 
 **Permintaan (15 Nov 2026):** Tambah tagline yang cliché sikit, guna "be right back" (BRB = Batik Roll Bites) untuk kaitkan makan kek batik sebagai *sweet escape*.
