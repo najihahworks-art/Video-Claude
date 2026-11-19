@@ -349,6 +349,8 @@ Kos per 100 g ≈ RM1.82. Gulung 120 g ≈ **RM2.19**; gulung 200 g ≈ **RM3.65
 - Kos penuh: 120 g RM9.44 (untung RM2.56, 21%), 200 g RM13.40 (untung RM6.60, 33%)
 - 2 adunan: untung bersih RM37.73 selepas upah, atau RM82.73 tanpa upah (≈ RM27.58 sejam)
 
+**Belum disahkan (19 Nov 2026):** gulung 120 g muat dalam 1 balang (RM1.50). Gulung 200 g mungkin perlu **2–3 balang**, dan pemilik akan sahkan kemudian. Kos 200 g dalam app sekarang masih anggap 1 set pembungkusan, jadi kos sebenar mungkin lebih tinggi. Bila disahkan, app perlu sokong bilangan balang yang berbeza untuk setiap produk.
+
 Saiz pack biskut Marie Hup Seng masih belum disahkan.
 
 ## Tagline
