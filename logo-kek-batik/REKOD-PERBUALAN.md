@@ -291,6 +291,36 @@ Cara letak di home screen iPhone dengan ikon sendiri: guna app Shortcuts, tambah
 
 Fail: `instagram/profil-mockup.png`, `instagram/post/`, `instagram/highlight/`.
 
+## Rekod resepi & ciri Resepi & Kos (19 Nov 2026)
+
+**Rekod pemilik:**
+- 2 adunan = 3 jam (masak, gulung, cuci)
+- 1 tin Marigold = 3 adunan
+- 3 adunan = 3 pack biskut Marie
+- 3 adunan = 2 Buttercup
+- 1 adunan = 160 g susu pekat, 110 g Vico, 170 g butter
+- 2 adunan = 7 gulung 120 g + 3 gulung 200 g (jumlah 1,440 g)
+
+**App brb versi 6:** tab baru **Resepi & Kos**.
+- Bahan per adunan dikira guna harga termurah dalam senarai harga: ikut gram (per 100 g) atau ikut pack/pcs.
+- Boleh kira untuk 1–4 adunan.
+- Tunjuk masa, hasil, kos per 100 g, dan kos setiap gulung.
+- Boleh isi harga jual untuk dapat untung dan margin.
+- Pilihan: upah sejam.
+- Resepi "Kek batik Classic" dimasukkan (`apps/resepi-classic-seed.json`).
+
+**Anggaran kos (harga terendah semasa, 2 adunan):** bahan ≈ RM21.04
+- Biskut Marie Hup Seng 2 pack RM9.00
+- Marigold 320 g RM1.85
+- Buttercup 340 g RM6.29 (ikut tub 4.8 kg)
+- Vico 220 g RM3.89
+
+Kos per 100 g ≈ RM1.46. Gulung 120 g ≈ RM1.75; gulung 200 g ≈ RM2.92. Belum termasuk balang, stiker dan upah.
+
+Jika Buttercup dibeli tub 227 g (RM3.39/100 g): gulung 120 g ≈ RM2.19, 200 g ≈ RM3.65.
+
+**Perlu disahkan:** saiz pack Buttercup yang digunakan ("2 Buttercup = 3 adunan" bermaksud ~255 g setiap satu, tapi 170 g/adunan), saiz pack biskut Marie Hup Seng, dan jenis bekas untuk setiap gulung.
+
 ## Tagline
 
 **Permintaan (15 Nov 2026):** Tambah tagline yang cliché sikit, guna "be right back" (BRB = Batik Roll Bites) untuk kaitkan makan kek batik sebagai *sweet escape*.

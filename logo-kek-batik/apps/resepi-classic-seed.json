@@ -1,0 +1,3 @@
+{"name":"Kek batik Classic","note":"Rekod 19 Nov 2026:\n• 2 adunan = 3 jam (masak, gulung, cuci)\n• 1 tin Marigold = 3 adunan · 3 pack biskut Marie = 3 adunan · 2 Buttercup = 3 adunan\n• 2 adunan = 7 gulung 120 g + 3 gulung 200 g","hoursPerBatch":1.5,"labourRate":0,"defaultBatches":2,
+"ingredients":[{"item":"Biskut Marie","variant":"Hup Seng","qty":1,"unit":"pack"},{"item":"Susu pekat / krimer manis","variant":"Marigold Kopi & Teh Tarik (krimer manis)","qty":160,"unit":"g"},{"item":"Buttercup","variant":"Original Salted Luxury Spread","qty":170,"unit":"g"},{"item":"Vico","variant":"","qty":110,"unit":"g"}],
+"yields":[{"label":"Gulung kecil","grams":120,"count":3.5,"price":0},{"label":"Gulung besar","grams":200,"count":1.5,"price":0}]}

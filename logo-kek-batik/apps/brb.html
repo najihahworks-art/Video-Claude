@@ -132,6 +132,41 @@ label .opt { font-weight: 400; }
 .photo img { max-width: 100%; max-height: 160px; border-radius: 12px; object-fit: cover; cursor: zoom-in; border: 1.5px solid var(--line); }
 .photo img.big { max-height: none; width: 100%; cursor: zoom-out; }
 .cam { font-size: 12px; margin-left: 4px; }
+.tabs { display: flex; gap: 6px; background: color-mix(in srgb, var(--line) 55%, transparent); padding: 4px; border-radius: 14px; }
+.tabs button { flex: 1; font: inherit; font-weight: 700; padding: 10px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+.rcard { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.rcard h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 24px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.rcard h2 button { font-size: 13px; }
+.rnote { color: var(--muted); font-size: 13px; margin: -8px 0 0; white-space: pre-line; }
+.mult { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.rtable { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.rtable th { text-align: left; font-size: 11px; letter-spacing: .06em; color: var(--muted); font-weight: 700; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.rtable td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.rtable td.num, .rtable th.num { text-align: right; padding-left: 8px; white-space: nowrap; }
+.rtable small { display: block; color: var(--muted); font-size: 12px; }
+.rtable tfoot td { font-weight: 700; border-bottom: 0; }
+.rtable .miss { color: var(--warn); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.kpi { background: var(--bg); border-radius: 12px; padding: 10px 12px; }
+.kpi span { display: block; font-size: 11px; color: var(--muted); letter-spacing: .05em; font-weight: 700; }
+.kpi b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.prod { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 10px 0; border-top: 1px solid var(--line); align-items: center; }
+.prod .pname { font-weight: 700; }
+.prod .pmeta { grid-column: 1 / -1; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.prod .pcost { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.sell { display: flex; align-items: center; gap: 8px; grid-column: 1 / -1; font-size: 13px; }
+.sell input { width: 110px; padding: 8px 10px; }
+.good { color: var(--good-fg); font-weight: 700; }
+.bad { color: var(--warn); font-weight: 700; }
+.erows { display: flex; flex-direction: column; gap: 8px; }
+.erow { display: grid; grid-template-columns: 1.4fr 1.2fr .8fr .8fr auto; gap: 6px; align-items: end; }
+.erow > * { min-width: 0; }
+.erow input, .erow select { padding: 9px 8px; font-size: 14px; }
+.erow .x { padding: 9px 10px; }
+.yrow { grid-template-columns: 1.4fr .8fr .9fr .9fr auto; }
+@media (max-width: 520px) { .erow, .yrow { grid-template-columns: 1fr 1fr; } .erow .x { grid-column: 2; justify-self: end; } }
+.sub { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .05em; margin-top: 6px; }
 .legend { margin: -8px 0 0; line-height: 1.9; }
 .pill.first { margin-left: 0; }
 @media (prefers-reduced-motion: no-preference) { .sheet { animation: up .18s ease-out; } @keyframes up { from { transform: translateY(24px); opacity: .6; } } }
@@ -142,9 +177,16 @@ label .opt { font-weight: 400; }
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50.0" cy="50.0" r="48.0" fill="#4A2C1D"/><clipPath id="roll1"><circle cx="50.0" cy="50.0" r="38.4"/></clipPath><g clip-path="url(#roll1)"><polygon points="-10.8,-4.3 10.8,-4.3 9.5,-0.9 11.4,1.7 10.3,4.3 -10.8,4.3" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(23.7,16.9) rotate(-2.9)"/><polygon points="-5.9,-4.0 6.7,-4.0 6.7,4.0 -6.7,4.0 -5.7,1.2 -7.1,-1.2" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(45.9,16.7) rotate(7.2)"/><polygon points="-5.0,-4.2 5.0,-4.2 3.8,-0.8 5.7,1.7 4.6,4.2 -5.0,4.2" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(61.6,17.5) rotate(-6.8)"/><polygon points="-9.2,-4.1 10.0,-4.1 10.0,4.1 -10.0,4.1 -9.0,1.2 -10.5,-1.2" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(80.8,16.2) rotate(5.0)"/><polygon points="-5.3,-4.9 5.3,-4.9 3.8,-1.0 6.1,2.0 4.8,4.9 -5.3,4.9" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(18.6,33.6) rotate(8.6)"/><polygon points="-13.8,-4.8 13.8,-4.8 12.3,-1.0 14.5,1.9 13.3,4.8 -13.8,4.8" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(42.2,34.6) rotate(-7.4)"/><polygon points="-13.6,-3.8 14.4,-3.8 14.4,3.8 -14.4,3.8 -13.5,1.1 -14.8,-1.1" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(76.5,34.9) rotate(-7.2)"/><polygon points="-13.7,-4.5 13.7,-4.5 12.4,-0.9 14.4,1.8 13.3,4.5 -13.7,4.5" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(23.3,48.4) rotate(-9.4)"/><polygon points="-13.0,-4.6 13.9,-4.6 13.9,4.6 -13.9,4.6 -12.8,1.4 -14.4,-1.4" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(56.4,48.3) rotate(11.6)"/><polygon points="-4.6,-4.4 4.6,-4.4 3.3,-0.9 5.3,1.8 4.2,4.4 -4.6,4.4" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(79.5,50.7) rotate(8.6)"/><polygon points="-13.0,-4.7 13.9,-4.7 13.9,4.7 -13.9,4.7 -12.7,1.4 -14.4,-1.4" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(25.9,68.5) rotate(9.3)"/><polygon points="-11.9,-4.3 12.8,-4.3 12.8,4.3 -12.8,4.3 -11.7,1.3 -13.2,-1.3" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(58.0,69.0) rotate(-3.2)"/><polygon points="-6.1,-4.4 7.0,-4.4 7.0,4.4 -7.0,4.4 -5.9,1.3 -7.5,-1.3" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(83.8,67.0) rotate(3.5)"/><polygon points="-3.9,-4.7 4.8,-4.7 4.8,4.7 -4.8,4.7 -3.6,1.4 -5.3,-1.4" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(13.7,84.1) rotate(7.1)"/><polygon points="-6.6,-4.3 6.6,-4.3 5.3,-0.9 7.2,1.7 6.1,4.3 -6.6,4.3" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(29.2,84.1) rotate(6.1)"/><polygon points="-10.3,-3.9 10.3,-3.9 9.1,-0.8 10.9,1.6 9.9,3.9 -10.3,3.9" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(50.4,81.5) rotate(0.7)"/><polygon points="-12.1,-3.9 12.1,-3.9 10.9,-0.8 12.7,1.5 11.7,3.9 -12.1,3.9" fill="#F3E6D0" stroke="#F3E6D0" stroke-width="1.4" stroke-linejoin="round" transform="translate(77.0,82.9) rotate(-4.5)"/></g></svg>
     <div>
       <h1>brb</h1>
-      <p>Banding harga bahan kek batik antara kedai</p>
+      <p>Banding harga bahan & kira kos kek batik</p>
     </div>
   </header>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tabPrices" aria-selected="true">Harga</button>
+    <button type="button" role="tab" id="tabRecipe" aria-selected="false">Resepi &amp; Kos</button>
+  </div>
+
+  <div id="viewPrices" style="display:contents">
 
   <div class="summary" id="summary"></div>
   <p class="hint legend"><span class="pill first">PALING MURAH</span> kedai paling murah untuk jenis &amp; saiz yang sama · <span class="pill value">NILAI TERBAIK</span> saiz paling jimat per 100 g / per pcs</p>
@@ -156,7 +198,46 @@ label .opt { font-weight: 400; }
 
   <div id="status" class="status">Memuatkan senarai harga…</div>
   <div class="list" id="list"></div>
+  </div>
+
+  <div id="viewRecipe" class="list" hidden></div>
 </div>
+
+<div class="scrim" id="rscrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+    <h3 id="rTitle">Resepi</h3>
+    <form id="rform" novalidate>
+      <label>Nama resepi
+        <input id="r-name" required placeholder="Contoh: Kek batik Classic" autocomplete="off">
+      </label>
+      <div class="two">
+        <label>Masa per adunan (jam)
+          <input id="r-hours" inputmode="decimal" placeholder="1.5">
+        </label>
+        <label><span>Upah sejam (RM) <span class="opt">(pilihan)</span></span>
+          <input id="r-rate" inputmode="decimal" placeholder="0">
+        </label>
+      </div>
+      <div class="sub">BAHAN UNTUK 1 ADUNAN</div>
+      <div class="erows" id="r-ings"></div>
+      <button class="btn" type="button" id="r-addIng">+ Tambah bahan</button>
+      <div class="sub">HASIL UNTUK 1 ADUNAN</div>
+      <div class="erows" id="r-yields"></div>
+      <button class="btn" type="button" id="r-addYield">+ Tambah produk</button>
+      <label><span>Nota <span class="opt">(pilihan)</span></span>
+        <textarea id="r-note" rows="3" placeholder="Contoh: 1 tin Marigold = 3 adunan"></textarea>
+      </label>
+      <div class="formerr" id="rerr" role="alert"></div>
+      <div class="actions">
+        <button class="btn primary" type="submit" id="rsave">Simpan</button>
+        <button class="btn" type="button" id="rcancel">Batal</button>
+        <button class="btn danger" type="button" id="rdel" hidden>Padam</button>
+      </div>
+    </form>
+  </div>
+</div>
+<datalist id="dl-ritems"></datalist>
+<datalist id="dl-rvariants"></datalist>
 
 <div class="fabs">
   <button class="fab alt" id="snap" type="button" hidden>📷 Snap</button>
@@ -648,6 +729,223 @@ label .opt { font-weight: 400; }
     catch (err) { $("formerr").textContent = "Tak berjaya padam. Cuba lagi."; }
   };
 
+  // ---------- recipes & cost ----------
+  state.recipes = [];
+  state.view = "prices";
+  state.mult = {};
+  const fmt2 = (n) => Number(n).toFixed(2);
+  const num = (v) => { const n = parseFloat(String(v == null ? "" : v).replace(",", ".")); return isFinite(n) ? n : 0; };
+
+  function setView(v) {
+    state.view = v;
+    $("tabPrices").setAttribute("aria-selected", String(v === "prices"));
+    $("tabRecipe").setAttribute("aria-selected", String(v === "recipe"));
+    $("viewPrices").hidden = v !== "prices";
+    $("viewPrices").style.display = v === "prices" ? "contents" : "none";
+    $("viewRecipe").hidden = v !== "recipe";
+    document.querySelector(".fabs").style.display = v === "prices" ? "" : "none";
+    if (v === "recipe") renderRecipes();
+  }
+  $("tabPrices").onclick = () => setView("prices");
+  $("tabRecipe").onclick = () => setView("recipe");
+
+  // cheapest current price for one recipe ingredient
+  function ingCost(ing) {
+    const it = (ing.item || "").trim().toLowerCase(), v = (ing.variant || "").trim().toLowerCase();
+    const cand = state.rows.filter((r) => r.item.trim().toLowerCase() === it && (!v || vkey(r) === v));
+    if (!cand.length || !(ing.qty > 0)) return null;
+    if (ing.unit === "g") {
+      const c = cand.filter((r) => grams(r.size));
+      if (!c.length) return { missing: "tiada harga dengan saiz (g)" };
+      const best = c.reduce((a, b) => (per100(b) < per100(a) ? b : a));
+      return { cost: (per100(best) * ing.qty) / 100, row: best, basis: fmtRM(per100(best)) + " / 100 g" };
+    }
+    const perPack = (r) => { const m = measure(r.size); return m && m.kind === "pcs" ? r.price / m.qty : r.price; };
+    const best = cand.reduce((a, b) => (perPack(b) < perPack(a) ? b : a));
+    return { cost: perPack(best) * ing.qty, row: best, basis: fmtRM(perPack(best)) + " / " + (ing.unit || "pack") };
+  }
+
+  function recipeCalc(rc, n) {
+    const ings = (rc.ingredients || []).map((g) => ({ g, c: ingCost(g) }));
+    const mat1 = ings.reduce((s, x) => s + (x.c && x.c.cost ? x.c.cost : 0), 0);
+    const missing = ings.filter((x) => !x.c || !x.c.cost).length;
+    const hours1 = num(rc.hoursPerBatch), rate = num(rc.labourRate);
+    const yieldG1 = (rc.yields || []).reduce((s, y) => s + num(y.grams) * num(y.count), 0);
+    const total1 = mat1 + hours1 * rate;
+    return { ings, mat: mat1 * n, labour: hours1 * rate * n, hours: hours1 * n, yieldG: yieldG1 * n, missing,
+             per100: yieldG1 ? (total1 / yieldG1) * 100 : null, matPer100: yieldG1 ? (mat1 / yieldG1) * 100 : null };
+  }
+
+  function renderRecipes() {
+    const box = $("viewRecipe");
+    box.replaceChildren();
+    if (!state.recipes.length) {
+      const e = el("div", "empty");
+      e.append(el("strong", null, "Belum ada resepi"), "Tambah resepi untuk kira kos satu adunan dan kos setiap gulung.");
+      box.append(e);
+    }
+    for (const rc of state.recipes) {
+      const n = state.mult[rc.id] || rc.defaultBatches || 1;
+      const k = recipeCalc(rc, n);
+      const card = el("section", "rcard");
+      const h = el("h2", null, rc.name || "Resepi");
+      if (state.canWrite) { const eb = el("button", "btn", "Edit"); eb.type = "button"; eb.onclick = () => openRecipe(rc); h.append(eb); }
+      card.append(h);
+      if (rc.note) card.append(el("p", "rnote", rc.note));
+
+      const mult = el("div", "mult");
+      mult.append("Kira untuk:");
+      for (const m of [1, 2, 3, 4]) {
+        const b = el("button", "chip", m + " adunan");
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(m === n));
+        b.onclick = () => { state.mult[rc.id] = m; renderRecipes(); };
+        mult.append(b);
+      }
+      card.append(mult);
+
+      const tbl = el("table", "rtable");
+      const thead = el("thead"); const trh = el("tr");
+      trh.append(el("th", null, "BAHAN"), el("th", "num", "KUANTITI"), el("th", "num", "KOS"));
+      thead.append(trh); tbl.append(thead);
+      const tb = el("tbody");
+      for (const { g, c } of k.ings) {
+        const tr = el("tr");
+        const td1 = el("td", null, g.item + (g.variant ? " · " + g.variant : ""));
+        if (c && c.row) td1.append(el("small", null, c.row.shop + " · " + c.basis));
+        else td1.append(el("small", "miss", c && c.missing ? c.missing : "Tiada harga dalam senarai"));
+        const qty = num(g.qty) * n;
+        const td2 = el("td", "num", (Math.round(qty * 100) / 100) + " " + (g.unit || ""));
+        const td3 = el("td", "num", c && c.cost ? fmtRM(c.cost * n) : "–");
+        tr.append(td1, td2, td3); tb.append(tr);
+      }
+      tbl.append(tb);
+      const tf = el("tfoot"); const trf = el("tr");
+      trf.append(el("td", null, "Jumlah bahan"), el("td", "num", ""), el("td", "num", fmtRM(k.mat)));
+      tf.append(trf); tbl.append(tf);
+      const wrapT = el("div"); wrapT.style.overflowX = "auto"; wrapT.append(tbl);
+      card.append(wrapT);
+      if (k.missing) card.append(el("p", "rnote bad", k.missing + " bahan belum ada harga. Kos sebenar lebih tinggi."));
+
+      const kp = el("div", "kpis");
+      const kpi = (l, v) => { const d = el("div", "kpi"); d.append(el("span", null, l), el("b", null, v)); return d; };
+      kp.append(kpi("MASA", (Math.round(k.hours * 10) / 10) + " jam"));
+      kp.append(kpi("HASIL", Math.round(k.yieldG) + " g"));
+      kp.append(kpi("KOS / 100 G", k.per100 != null ? fmtRM(k.per100) : "–"));
+      if (k.labour) kp.append(kpi("UPAH", fmtRM(k.labour)));
+      card.append(kp);
+
+      for (const [yi, y] of (rc.yields || []).entries()) {
+        const p = el("div", "prod");
+        const cnt = num(y.count) * n;
+        const unitCost = k.per100 != null ? (k.per100 * num(y.grams)) / 100 : null;
+        p.append(el("span", "pname", (y.label || "Produk") + " (" + num(y.grams) + " g)"));
+        p.append(el("span", "pcost", unitCost != null ? fmtRM(unitCost) + " / unit" : "–"));
+        p.append(el("span", "pmeta", "× " + (Math.round(cnt * 10) / 10) + " unit · kos bahan" + (k.labour ? " + upah" : "")));
+        const sell = el("div", "sell");
+        const inp = el("input"); inp.inputMode = "decimal"; inp.placeholder = "0.00"; inp.id = "sell-" + rc.id + "-" + yi;
+        inp.value = y.price ? fmt2(y.price) : "";
+        inp.disabled = !state.canWrite;
+        const out = el("span");
+        const showMargin = () => {
+          const pr = num(inp.value);
+          out.className = "";
+          if (!(pr > 0) || unitCost == null) { out.textContent = "Isi harga jual untuk kira untung"; return; }
+          const prof = pr - unitCost;
+          out.className = prof >= 0 ? "good" : "bad";
+          out.textContent = "Untung " + fmtRM(prof) + " (" + Math.round((prof / pr) * 100) + "%)";
+        };
+        inp.addEventListener("input", showMargin);
+        inp.addEventListener("change", async () => {
+          const ys = (rc.yields || []).map((v, i) => (i === yi ? { ...v, price: Math.round(num(inp.value) * 100) / 100 } : v));
+          try { await state.rcol.doc(rc.id).update({ yields: ys }); } catch (e) { out.className = "bad"; out.textContent = "Tak berjaya simpan harga jual."; }
+        });
+        sell.append("Harga jual RM", inp, out);
+        showMargin();
+        p.append(sell);
+        card.append(p);
+      }
+      box.append(card);
+    }
+    if (state.canWrite && state.rcol) {
+      const add = el("button", "btn primary", "+ Tambah resepi");
+      add.type = "button"; add.onclick = () => openRecipe(null);
+      box.append(add);
+    }
+  }
+
+  // ---------- recipe editor ----------
+  function ingRow(g) {
+    const r = el("div", "erow");
+    const it = el("input"); it.placeholder = "Bahan"; it.value = g.item || ""; it.setAttribute("list", "dl-ritems"); it.className = "ri-item";
+    const va = el("input"); va.placeholder = "Jenis (pilihan)"; va.value = g.variant || ""; va.setAttribute("list", "dl-rvariants"); va.className = "ri-var";
+    const q = el("input"); q.placeholder = "Kuantiti"; q.inputMode = "decimal"; q.value = g.qty || ""; q.className = "ri-qty";
+    const u = el("select"); u.className = "ri-unit";
+    for (const o of ["g", "pack", "pcs"]) { const op = el("option", null, o); op.value = o; if ((g.unit || "g") === o) op.selected = true; u.append(op); }
+    const x = el("button", "btn x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Buang bahan"); x.onclick = () => r.remove();
+    r.append(it, va, q, u, x);
+    return r;
+  }
+  function yieldRow(y) {
+    const r = el("div", "erow yrow");
+    const l = el("input"); l.placeholder = "Produk"; l.value = y.label || ""; l.className = "ry-label";
+    const g = el("input"); g.placeholder = "Berat (g)"; g.inputMode = "decimal"; g.value = y.grams || ""; g.className = "ry-g";
+    const c = el("input"); c.placeholder = "Bil / adunan"; c.inputMode = "decimal"; c.value = y.count || ""; c.className = "ry-c";
+    const p = el("input"); p.placeholder = "Harga jual"; p.inputMode = "decimal"; p.value = y.price || ""; p.className = "ry-p";
+    const x = el("button", "btn x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Buang produk"); x.onclick = () => r.remove();
+    r.append(l, g, c, p, x);
+    return r;
+  }
+  function openRecipe(rc) {
+    state.editingRecipe = rc;
+    $("rTitle").textContent = rc ? "Edit resepi" : "Resepi baru";
+    $("r-name").value = rc ? rc.name || "" : "";
+    $("r-hours").value = rc && rc.hoursPerBatch ? rc.hoursPerBatch : "";
+    $("r-rate").value = rc && rc.labourRate ? rc.labourRate : "";
+    $("r-note").value = rc ? rc.note || "" : "";
+    $("r-ings").replaceChildren(...((rc && rc.ingredients) || [{}]).map(ingRow));
+    $("r-yields").replaceChildren(...((rc && rc.yields) || [{}]).map(yieldRow));
+    const fill = (id, vals) => { $(id).replaceChildren(...[...new Set(vals)].filter(Boolean).sort().map((v) => { const o = el("option"); o.value = v; return o; })); };
+    fill("dl-ritems", state.rows.map((r) => r.item));
+    fill("dl-rvariants", state.rows.map((r) => r.variant));
+    $("rerr").textContent = "";
+    $("rdel").hidden = !rc; $("rdel").classList.remove("armed"); $("rdel").textContent = "Padam";
+    $("rscrim").hidden = false;
+  }
+  const closeRecipe = () => { $("rscrim").hidden = true; state.editingRecipe = null; };
+  $("rcancel").onclick = closeRecipe;
+  $("rscrim").addEventListener("click", (e) => { if (e.target === $("rscrim")) closeRecipe(); });
+  $("r-addIng").onclick = () => $("r-ings").append(ingRow({}));
+  $("r-addYield").onclick = () => $("r-yields").append(yieldRow({}));
+  $("rform").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("r-name").value.trim();
+    if (!name) { $("rerr").textContent = "Isi nama resepi."; return; }
+    const ingredients = [...$("r-ings").children].map((r) => ({
+      item: r.querySelector(".ri-item").value.trim(), variant: r.querySelector(".ri-var").value.trim(),
+      qty: num(r.querySelector(".ri-qty").value), unit: r.querySelector(".ri-unit").value,
+    })).filter((g) => g.item && g.qty > 0);
+    const yields = [...$("r-yields").children].map((r) => ({
+      label: r.querySelector(".ry-label").value.trim(), grams: num(r.querySelector(".ry-g").value),
+      count: num(r.querySelector(".ry-c").value), price: num(r.querySelector(".ry-p").value),
+    })).filter((y) => y.grams > 0 && y.count > 0);
+    const prev = state.editingRecipe || {};
+    const body = { name, note: $("r-note").value.trim(), hoursPerBatch: num($("r-hours").value), labourRate: num($("r-rate").value),
+                   ingredients, yields, defaultBatches: prev.defaultBatches || 1 };
+    $("rsave").disabled = true;
+    try {
+      if (state.editingRecipe) await state.rcol.doc(state.editingRecipe.id).set(body);
+      else await state.rcol.add(body);
+      closeRecipe();
+    } catch (err) { $("rerr").textContent = "Tak berjaya simpan. Cuba lagi."; }
+    finally { $("rsave").disabled = false; }
+  });
+  $("rdel").onclick = async () => {
+    const d = $("rdel");
+    if (!d.classList.contains("armed")) { d.classList.add("armed"); d.textContent = "Tekan lagi untuk padam"; return; }
+    try { await state.rcol.doc(state.editingRecipe.id).delete(); closeRecipe(); } catch (e) { $("rerr").textContent = "Tak berjaya padam."; }
+  };
+
   // ---------- data ----------
   render();
   const status = $("status");
@@ -677,8 +975,14 @@ label .opt { font-weight: 400; }
       $("photo").accept = caps.images.mediaTypes.join(",") || "image/*";
       $("snap").hidden = false;
     });
+    state.rcol = db.collection("recipes");
+    state.rcol.onSnapshot((snap) => {
+      state.recipes = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (state.view === "recipe") renderRecipes();
+    }, () => {});
     state.col.onSnapshot((snap) => {
       state.rows = snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((r) => r.item && r.shop && typeof r.price === "number");
+      if (state.view === "recipe") renderRecipes();
       if (!snap.metadata.fromCache) { clearTimeout(timer); status.hidden = true; status.classList.remove("err"); }
       render();
     }, (err) => {
