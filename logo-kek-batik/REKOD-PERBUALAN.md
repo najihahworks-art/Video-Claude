@@ -345,7 +345,8 @@ Kos per 100 g ≈ RM1.82. Gulung 120 g ≈ **RM2.19**; gulung 200 g ≈ **RM3.65
 
 **Satu kitaran 2 adunan (3 jam):** jualan RM144, bahan RM26.27, bungkus RM25, upah RM45, untung bersih RM47.73. Tanpa kira upah: RM92.73, iaitu ≈ RM30.91 sejam.
 
-**Tambahan:** bubble wrap RM1.00 setiap unit, jadi pembungkusan sekarang RM3.50 seunit.
+**Tambahan:** bubble wrap RM1.00, **untuk pos sahaja** (disahkan 19 Nov 2026). Bubble wrap dikeluarkan dari pembungkusan setiap gulung dan dicatat sebagai kos pos, untuk dicaj bersama kos penghantaran. Pembungkusan setiap gulung kekal RM2.50.
+- _(Angka di bawah ialah anggaran lama yang memasukkan bubble wrap, dan tak terpakai lagi.)_
 - Kos penuh: 120 g RM9.44 (untung RM2.56, 21%), 200 g RM13.40 (untung RM6.60, 33%)
 - 2 adunan: untung bersih RM37.73 selepas upah, atau RM82.73 tanpa upah (≈ RM27.58 sejam)
 
