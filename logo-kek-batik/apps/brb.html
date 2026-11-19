@@ -165,6 +165,7 @@ label .opt { font-weight: 400; }
 .erow input, .erow select { padding: 9px 8px; font-size: 14px; }
 .erow .x { padding: 9px 10px; }
 .yrow { grid-template-columns: 1.4fr .8fr .9fr .9fr auto; }
+.prow { grid-template-columns: 2fr 1fr auto; }
 @media (max-width: 520px) { .erow, .yrow { grid-template-columns: 1fr 1fr; } .erow .x { grid-column: 2; justify-self: end; } }
 .sub { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .05em; margin-top: 6px; }
 .legend { margin: -8px 0 0; line-height: 1.9; }
@@ -224,6 +225,9 @@ label .opt { font-weight: 400; }
       <div class="sub">HASIL UNTUK 1 ADUNAN</div>
       <div class="erows" id="r-yields"></div>
       <button class="btn" type="button" id="r-addYield">+ Tambah produk</button>
+      <div class="sub">PEMBUNGKUSAN SETIAP UNIT</div>
+      <div class="erows" id="r-packs"></div>
+      <button class="btn" type="button" id="r-addPack">+ Tambah pembungkusan</button>
       <label><span>Nota <span class="opt">(pilihan)</span></span>
         <textarea id="r-note" rows="3" placeholder="Contoh: 1 tin Marigold = 3 adunan"></textarea>
       </label>
@@ -773,8 +777,11 @@ label .opt { font-weight: 400; }
     const missing = ings.filter((x) => !x.c || !x.c.cost).length;
     const hours1 = num(rc.hoursPerBatch), rate = num(rc.labourRate);
     const yieldG1 = (rc.yields || []).reduce((s, y) => s + num(y.grams) * num(y.count), 0);
+    const units1 = (rc.yields || []).reduce((s, y) => s + num(y.count), 0);
+    const packUnit = (rc.packaging || []).reduce((s, p) => s + num(p.price), 0);
     const total1 = mat1 + hours1 * rate;
     return { ings, mat: mat1 * n, labour: hours1 * rate * n, hours: hours1 * n, yieldG: yieldG1 * n, missing,
+             packUnit, packTotal: packUnit * units1 * n, units: units1 * n,
              per100: yieldG1 ? (total1 / yieldG1) * 100 : null, matPer100: yieldG1 ? (mat1 / yieldG1) * 100 : null };
   }
 
@@ -835,15 +842,22 @@ label .opt { font-weight: 400; }
       kp.append(kpi("HASIL", Math.round(k.yieldG) + " g"));
       kp.append(kpi("KOS / 100 G", k.per100 != null ? fmtRM(k.per100) : "–"));
       if (k.labour) kp.append(kpi("UPAH", fmtRM(k.labour)));
+      if (k.packUnit) kp.append(kpi("BUNGKUS / UNIT", fmtRM(k.packUnit)));
+      kp.append(kpi("JUMLAH KOS", fmtRM(k.mat + k.labour + k.packTotal)));
       card.append(kp);
+      if ((rc.packaging || []).length) {
+        card.append(el("p", "rnote", "Pembungkusan setiap unit: " + rc.packaging.map((p) => p.label + " " + fmtRM(num(p.price))).join(" · ")));
+      }
 
       for (const [yi, y] of (rc.yields || []).entries()) {
         const p = el("div", "prod");
         const cnt = num(y.count) * n;
-        const unitCost = k.per100 != null ? (k.per100 * num(y.grams)) / 100 : null;
+        const unitCost = k.per100 != null ? (k.per100 * num(y.grams)) / 100 + k.packUnit : null;
         p.append(el("span", "pname", (y.label || "Produk") + " (" + num(y.grams) + " g)"));
         p.append(el("span", "pcost", unitCost != null ? fmtRM(unitCost) + " / unit" : "–"));
-        p.append(el("span", "pmeta", "× " + (Math.round(cnt * 10) / 10) + " unit · kos bahan" + (k.labour ? " + upah" : "")));
+        const matU = k.per100 != null ? (k.per100 * num(y.grams)) / 100 : 0;
+        p.append(el("span", "pmeta", "× " + (Math.round(cnt * 10) / 10) + " unit · bahan" + (k.labour ? " + upah" : "") + " " + fmtRM(matU)
+          + (k.packUnit ? " + bungkus " + fmtRM(k.packUnit) : "")));
         const sell = el("div", "sell");
         const inp = el("input"); inp.inputMode = "decimal"; inp.placeholder = "0.00"; inp.id = "sell-" + rc.id + "-" + yi;
         inp.value = y.price ? fmt2(y.price) : "";
@@ -899,6 +913,14 @@ label .opt { font-weight: 400; }
     r.append(l, g, c, p, x);
     return r;
   }
+  function packRow(p) {
+    const r = el("div", "erow prow");
+    const l = el("input"); l.placeholder = "Contoh: Balang"; l.value = p.label || ""; l.className = "rp-label";
+    const v = el("input"); v.placeholder = "RM"; v.inputMode = "decimal"; v.value = p.price || ""; v.className = "rp-price";
+    const x = el("button", "btn x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Buang"); x.onclick = () => r.remove();
+    r.append(l, v, x);
+    return r;
+  }
   function openRecipe(rc) {
     state.editingRecipe = rc;
     $("rTitle").textContent = rc ? "Edit resepi" : "Resepi baru";
@@ -908,6 +930,7 @@ label .opt { font-weight: 400; }
     $("r-note").value = rc ? rc.note || "" : "";
     $("r-ings").replaceChildren(...((rc && rc.ingredients) || [{}]).map(ingRow));
     $("r-yields").replaceChildren(...((rc && rc.yields) || [{}]).map(yieldRow));
+    $("r-packs").replaceChildren(...((rc && rc.packaging) || []).map(packRow));
     const fill = (id, vals) => { $(id).replaceChildren(...[...new Set(vals)].filter(Boolean).sort().map((v) => { const o = el("option"); o.value = v; return o; })); };
     fill("dl-ritems", state.rows.map((r) => r.item));
     fill("dl-rvariants", state.rows.map((r) => r.variant));
@@ -920,6 +943,7 @@ label .opt { font-weight: 400; }
   $("rscrim").addEventListener("click", (e) => { if (e.target === $("rscrim")) closeRecipe(); });
   $("r-addIng").onclick = () => $("r-ings").append(ingRow({}));
   $("r-addYield").onclick = () => $("r-yields").append(yieldRow({}));
+  $("r-addPack").onclick = () => $("r-packs").append(packRow({}));
   $("rform").addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = $("r-name").value.trim();
@@ -933,9 +957,12 @@ label .opt { font-weight: 400; }
       label: r.querySelector(".ry-label").value.trim(), grams: num(r.querySelector(".ry-g").value),
       count: num(r.querySelector(".ry-c").value), price: num(r.querySelector(".ry-p").value),
     })).filter((y) => y.grams > 0 && y.count > 0);
+    const packaging = [...$("r-packs").children].map((r) => ({
+      label: r.querySelector(".rp-label").value.trim(), price: num(r.querySelector(".rp-price").value),
+    })).filter((p) => p.label && p.price > 0);
     const prev = state.editingRecipe || {};
     const body = { name, note: $("r-note").value.trim(), hoursPerBatch: num($("r-hours").value), labourRate: num($("r-rate").value),
-                   ingredients, yields, defaultBatches: prev.defaultBatches || 1 };
+                   ingredients, yields, packaging, defaultBatches: prev.defaultBatches || 1 };
     $("rsave").disabled = true;
     try {
       if (state.editingRecipe) await state.rcol.doc(state.editingRecipe.id).set(body);

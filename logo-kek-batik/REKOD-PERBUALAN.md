@@ -329,7 +329,23 @@ Jika Buttercup dibeli tub 227 g (RM3.39/100 g): gulung 120 g ≈ RM2.19, 200 g �
 
 Kos per 100 g ≈ RM1.82. Gulung 120 g ≈ **RM2.19**; gulung 200 g ≈ **RM3.65**.
 
-Bekas dan stiker: pemilik akan kemas kini kemudian. Saiz pack biskut Marie Hup Seng masih belum disahkan.
+**Pembungkusan setiap gulung (19 Nov 2026):** balang RM1.50, stiker RM0.50, lapik balang RM0.50, jumlah RM2.50 seunit (anggapan: 1 gulung = 1 balang). App versi 8: ruang "Pembungkusan setiap unit" dalam resepi, dengan KPI "Bungkus / unit" dan "Jumlah kos".
+
+**Tetapan yang pemilik isi dalam app:** upah RM15/jam, harga jual gulung 120 g RM12, gulung 200 g RM20.
+
+**Kos penuh setiap unit (bahan + upah + bungkus):**
+| | 120 g | 200 g |
+|---|---|---|
+| Bahan | RM2.19 | RM3.65 |
+| Upah (RM15/jam, ikut berat) | RM3.75 | RM6.25 |
+| Bungkus | RM2.50 | RM2.50 |
+| Kos penuh | RM8.44 | RM12.40 |
+| Harga jual | RM12 | RM20 |
+| Untung | RM3.56 (30%) | RM7.60 (38%) |
+
+**Satu kitaran 2 adunan (3 jam):** jualan RM144, bahan RM26.27, bungkus RM25, upah RM45, untung bersih RM47.73. Tanpa kira upah: RM92.73, iaitu ≈ RM30.91 sejam.
+
+Saiz pack biskut Marie Hup Seng masih belum disahkan.
 
 ## Tagline
 
