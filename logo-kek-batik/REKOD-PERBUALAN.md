@@ -354,6 +354,23 @@ Kos per 100 g ≈ RM1.82. Gulung 120 g ≈ **RM2.19**; gulung 200 g ≈ **RM3.65
 
 Saiz pack biskut Marie Hup Seng masih belum disahkan.
 
+## Gambar produk (20 Nov 2026)
+
+**Permintaan:** Edit 4 gambar balang kek batik jadi gambar produk.
+
+**Apa yang dibuat** (`instagram/foto-produk/`):
+- `edit-bersih/`: 4 gambar dicerahkan dengan imbangan warna putih (alas meja jadi putih hangat), kontras dan warna sedikit naik, ditajamkan, dan dipotong 4:5 (1080 × 1350) untuk IG
+- Post berjenama (1080 × 1350):
+  1. `produk-1-hero-seal.jpg`: dua balang dengan **seal brb ditampal secara digital** (mockup), logo dan "KEK BATIK GULUNG · TANPA TELUR"
+  2. `produk-2-sweet-escape.jpg`: "brb, on a sweet escape."
+  3. `produk-3-lifestyle.jpg`: "Sekali gigit, terus escape." dan @handle
+  4. `produk-4-dari-atas.jpg`: "Gulung, potong, simpan sejuk."
+- `asal/`: gambar asal
+
+**Pemerhatian:** dari gambar, tinggi penutup balang kira-kira **2 cm** (bukan 12 mm seperti andaian seal). Seal mockup guna 21 mm. Fail cetak seal perlu dikemas kini bila disahkan.
+
+**Had:** gambar asal resolusi rendah (828 × 1472) dan diambil bawah lampu malam. Latar belakang yang bersepah dilembutkan dengan pudar krim, bukan dibuang. Untuk hasil terbaik, ambil semula guna cahaya tingkap siang, latar kosong, dan resolusi penuh kamera.
+
 ## Tagline
 
 **Permintaan (15 Nov 2026):** Tambah tagline yang cliché sikit, guna "be right back" (BRB = Batik Roll Bites) untuk kaitkan makan kek batik sebagai *sweet escape*.
