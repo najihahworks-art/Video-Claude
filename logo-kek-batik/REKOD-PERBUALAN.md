@@ -386,6 +386,8 @@ Saiz pack biskut Marie Hup Seng masih belum disahkan.
 - `tanpa-teks/`: versi tanpa teks
 - `potongan-png/`: balang dengan latar telus (PNG), untuk guna di Canva
 
+**Kemas kini:** `studio-3-dari-atas-stiker.jpg` ialah pandangan atas dengan stiker penutup Ø 62 mm ditampal secara digital pada ketiga-tiga balang (20 Nov 2026).
+
 **Kemas kini:** bayang tambahan di bawah balang dibuang atas permintaan pemilik (20 Nov 2026).
 
 **Tidak digunakan:** gambar tangan pegang balang. Tangan dan balang belakang terpotong separuh oleh model. Gambar 2 pula sisi kiri balang kiri sedikit terpotong, sebab gambar asal memang terpotong di tepi.

@@ -24,8 +24,22 @@ def s2():
     o.append(P["brand_row"](W / 2, 1230, 40, col=CREAM))
     return svg("".join(o))
 
+LIDS = [(345, 590, 190), (733, 600, 195), (502, 945, 205)]  # jar centre x, y, outer radius px
+
+def lid_stickers():
+    out = []
+    for i, (cx, cy, r) in enumerate(LIDS):
+        k = (2 * r) / 65.0          # px per mm (jar Ø65 mm)
+        art = P["lid_art"](0, 0, 0)
+        out.append(f'<g transform="translate({cx+4},{cy+6}) scale({k})" opacity="0.18"><circle r="31" fill="#000"/></g>')
+        out.append(f'<g transform="translate({cx},{cy}) scale({k})">{art}</g>')
+        out.append(f'<defs><radialGradient id="gl{i}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/>'
+                   f'<stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.12"/></radialGradient></defs>'
+                   f'<circle cx="{cx}" cy="{cy}" r="{31*k}" fill="url(#gl{i})"/>')
+    return "".join(out)
+
 def s4():
-    o = [img(S(4))]
+    o = [img(S(4)), lid_stickers()]
     o.append(t("fraunces", "Gulung, potong, simpan sejuk.", 58, W / 2, 130, BROWN, anchor="middle"))
     o.append(t("dmsans", "CLASSIC  ·  TANPA TELUR  ·  SAIZ BITES", 24, W / 2, 185, MID, tracking=0.3, anchor="middle"))
     o.append(brand_row(W / 2, 1300, 34))
