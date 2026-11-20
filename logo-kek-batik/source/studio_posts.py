@@ -45,7 +45,19 @@ def s4():
     o.append(brand_row(W / 2, 1300, 34))
     return svg("".join(o))
 
+def s3():
+    o = [img(S("3-tangan"))]
+    x = 640
+    o.append(t("dmsansbold", "BRB,", 26, x, 360, MID, tracking=0.4))
+    o.append(t("fraunces", "Sekali gigit,", 66, x, 450, BROWN))
+    o.append(t("fraunces", "terus escape.", 66, x, 530, BROWN))
+    o.append(t("dmsans", "Kek batik gulung mini", 28, x, 600, MID))
+    o.append(t("dmsans", "tanpa telur, simpan sejuk.", 28, x, 642, MID))
+    o.append(brand_row(W - 230, 1290, 34))
+    o.append(t("dmsans", "@batikrollbites_brb", 24, W - 230, 1330, MID, anchor="middle"))
+    return svg("".join(o))
+
 os.makedirs(OUTDIR, exist_ok=True)
-for name, fn in [("studio-1-hero", s1), ("studio-2-sweet-escape", s2), ("studio-3-dari-atas", s4)]:
+for name, fn in [("studio-1-hero", s1), ("studio-2-sweet-escape", s2), ("studio-3-dari-atas", s4), ("studio-4-tangan", s3)]:
     open(os.path.join(OUTDIR, name + ".svg"), "w").write(fn())
 print("ok")

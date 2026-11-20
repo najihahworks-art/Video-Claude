@@ -390,7 +390,7 @@ Saiz pack biskut Marie Hup Seng masih belum disahkan.
 
 **Kemas kini:** bayang tambahan di bawah balang dibuang atas permintaan pemilik (20 Nov 2026).
 
-**Tidak digunakan:** gambar tangan pegang balang. Tangan dan balang belakang terpotong separuh oleh model. Gambar 2 pula sisi kiri balang kiri sedikit terpotong, sebab gambar asal memang terpotong di tepi.
+**Gambar tangan (20 Nov 2026):** dibaiki. Balang dipotong guna model BiRefNet, dan tangan diambil semula dari gambar asal guna pengesanan warna kulit. Dua balang di belakang dibuang. Hasil: `studio-4-tangan.jpg` (tangan masuk dari kiri, dengan teks "Sekali gigit, terus escape." di kanan), versi tanpa teks, dan `potongan-png/balang-tangan.png`. Gambar 2 pula sisi kiri balang kiri sedikit terpotong, sebab gambar asal memang terpotong di tepi.
 
 ## Tagline
 
