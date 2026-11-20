@@ -371,6 +371,23 @@ Saiz pack biskut Marie Hup Seng masih belum disahkan.
 
 **Had:** gambar asal resolusi rendah (828 × 1472) dan diambil bawah lampu malam. Latar belakang yang bersepah dilembutkan dengan pudar krim, bukan dibuang. Untuk hasil terbaik, ambil semula guna cahaya tingkap siang, latar kosong, dan resolusi penuh kamera.
 
+## Gambar produk: latar belakang tema brb (20 Nov 2026)
+
+**Permintaan:** Buang latar belakang dan ganti dengan latar tema brb.
+
+**Cara:** latar dibuang guna model AI (rembg, isnet-general-use). Penutup lutsinar dalam gambar 2 dibaiki dengan topeng manual. Kemudian balang diletak atas:
+- Gambar 1 & 2: latar krim dengan "lantai" coklat beralun
+- Gambar atas: latar krim kosong dengan bayang lembut
+
+**Fail** (`instagram/foto-produk/latar-brb/`):
+- `studio-1-hero.jpg`: logo di atas, "Sekali gigit, terus escape." dan @handle di lantai coklat
+- `studio-2-sweet-escape.jpg`: "brb, on a sweet escape."
+- `studio-3-dari-atas.jpg`: "Gulung, potong, simpan sejuk."
+- `tanpa-teks/`: versi tanpa teks
+- `potongan-png/`: balang dengan latar telus (PNG), untuk guna di Canva
+
+**Tidak digunakan:** gambar tangan pegang balang. Tangan dan balang belakang terpotong separuh oleh model. Gambar 2 pula sisi kiri balang kiri sedikit terpotong, sebab gambar asal memang terpotong di tepi.
+
 ## Tagline
 
 **Permintaan (15 Nov 2026):** Tambah tagline yang cliché sikit, guna "be right back" (BRB = Batik Roll Bites) untuk kaitkan makan kek batik sebagai *sweet escape*.
