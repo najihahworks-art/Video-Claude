@@ -6,10 +6,9 @@ cum=[0];
 for a,b in edl: cum.append(cum[-1]+b-a)
 bg=cv2.imread("bg.png").astype(np.float32)
 logo=cv2.imread("logo_badge.png",cv2.IMREAD_UNCHANGED).astype(np.float32)
-f0=cv2.imread("f0.png"); TPL=f0[132:192,266:320]
 rng=np.random.default_rng(3)
 P=[(rng.uniform(0,W),rng.uniform(0,H),rng.uniform(2,6),rng.uniform(8,25),rng.uniform(0,6.28)) for _ in range(28)]
-S0=W/478; DY=-120
+SRCW,SRCH=int(cv2.VideoCapture(f"{v}_cut.mp4").get(3)),int(cv2.VideoCapture(f"{v}_cut.mp4").get(4)); S0=W/SRCW; DY=-60
 def seg_index(t):
     for i in range(len(edl)):
         if t<cum[i+1]: return i
@@ -44,7 +43,8 @@ def build_plate():
     pl=acc/np.maximum(cnt,1)[...,None]; valid=cnt>0.12*n
     cv2.imwrite(f"plate_{v}.png",(pl*valid[...,None]).astype(np.uint8)); print("valid",valid.mean())
     return pl, valid
-PLATE,PVALID=build_plate()
+SOCK={"v1":(264,130),"v2":(239,119)}
+PLATE,PVALID=build_plate() if v in SOCK else (None,None)
 def clean(fr,m):
     global prev
     m=m.astype(np.float32)/255
@@ -52,23 +52,24 @@ def clean(fr,m):
     gscore=(Gc-np.maximum(Rc,Bc)).astype(np.float32)
     m=m*np.clip(1-(gscore-12)/18,0,1)          # kill green wall
     # socket
-    sx,sy={"v1":(264,130),"v2":(239,119)}[v]
-    x0,y0,x1,y1=sx-10,sy-8,sx+66,sy+72
-    sub=f[y0:y1,x0:x1]; capm=(sub[...,0]-sub[...,2])>9
-    m[y0:y1,x0:x1]*=cv2.erode(capm.astype(np.uint8),np.ones((3,3),np.uint8))
-    y0b,y1b=sy+40,sy+150
-    sub=fr[y0b:y1b,x0:x1].astype(np.float32); d=np.abs(sub-PLATE).max(axis=2)
-    isbg=(d<28)&PVALID&wallish(sub)
-    si=sub.astype(int); Bq,Gq,Rq=si[...,0],si[...,1],si[...,2]
-    neutral=(np.abs(Rq-Bq)<14)&(Gq>=Rq-4)&(np.maximum(np.maximum(Bq,Gq),Rq)>165)
-    isbg=isbg|neutral
-    isbg=cv2.morphologyEx(isbg.astype(np.uint8),cv2.MORPH_OPEN,np.ones((3,3),np.uint8))
-    m[y0b:y1b,x0:x1]*=(1-isbg)
+    if v in SOCK:
+        sx,sy={"v1":(264,130),"v2":(239,119)}[v]
+        x0,y0,x1,y1=sx-10,sy-8,sx+66,sy+72
+        sub=f[y0:y1,x0:x1]; capm=(sub[...,0]-sub[...,2])>9
+        m[y0:y1,x0:x1]*=cv2.erode(capm.astype(np.uint8),np.ones((3,3),np.uint8))
+        y0b,y1b=sy+40,sy+150
+        sub=fr[y0b:y1b,x0:x1].astype(np.float32); d=np.abs(sub-PLATE).max(axis=2)
+        isbg=(d<28)&PVALID&wallish(sub)
+        si=sub.astype(int); Bq,Gq,Rq=si[...,0],si[...,1],si[...,2]
+        neutral=(np.abs(Rq-Bq)<14)&(Gq>=Rq-4)&(np.maximum(np.maximum(Bq,Gq),Rq)>165)
+        isbg=isbg|neutral
+        isbg=cv2.morphologyEx(isbg.astype(np.uint8),cv2.MORPH_OPEN,np.ones((3,3),np.uint8))
+        m[y0b:y1b,x0:x1]*=(1-isbg)
     # keep big components
     bm=(m>0.5).astype(np.uint8); n,lab,st,_=cv2.connectedComponentsWithStats(bm)
     keep=np.zeros(n,bool)
     for i in range(1,n):
-        if st[i,4]>3000 or (st[i,1]+st[i,3]>=845 and st[i,4]>300): keep[i]=True
+        if st[i,4]>0.0075*SRCW*SRCH or (st[i,1]+st[i,3]>=SRCH-5 and st[i,4]>300): keep[i]=True
     km=keep[lab].astype(np.uint8)
     km=cv2.dilate(km,np.ones((5,5),np.uint8))
     m=m*km
@@ -113,8 +114,9 @@ while True:
     frf=np.clip((frf-128)*1.06+128+np.array([-4,0,6]),0,255)
     P_=cv2.warpAffine(frf,M,(W,H),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE)
     A=cv2.warpAffine(m,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)[...,None]
-    yb=M[1,1]*850+M[1,2]; yy=np.arange(H,dtype=np.float32)[:,None,None]
+    yb=M[1,1]*SRCH+M[1,2]; yy=np.arange(H,dtype=np.float32)[:,None,None]
     A=A*np.clip((yb-10-yy)/240,0,1)
+    P_=cv2.addWeighted(P_,1.45,cv2.GaussianBlur(P_,(0,0),1.6),-0.45,0)
     # despill green
     g=P_[...,1]; mx=np.maximum(P_[...,0],P_[...,2]); P_[...,1]=np.minimum(g,mx+6)
     # shadow + rim glow
@@ -122,9 +124,9 @@ while True:
     if sh.ndim==2: sh=sh[...,None]
     sh2=np.roll(sh,18,axis=0)
     B=B*(1-0.45*sh2)
-    rim=np.clip(cv2.GaussianBlur(A,(0,0),6)-A[...,0] if A.ndim==3 else 0,0,1)
+    rim=np.clip(cv2.GaussianBlur(A,(0,0),9)-A[...,0] if A.ndim==3 else 0,0,1)
     if rim.ndim==2: rim=rim[...,None]
-    B=B+np.array([150,90,230],np.float32)*rim*0.35
+    B=B+np.array([150,120,235],np.float32)*rim*0.55+np.array([111,178,217],np.float32)*np.clip(rim*3,0,1)*0.18
     C=P_*A+B*(1-A)
     # overlay
     op=f"{v}_ov/{i:05d}.png"

@@ -1,7 +1,7 @@
 import sys, os, numpy as np, cv2, time
 from rembg import remove, new_session
 sess=new_session("u2net_human_seg")
-for v in ["v1","v2"]:
+for v in ["v3","v4","v5"]:
     os.makedirs(f"{v}_mask",exist_ok=True)
     cap=cv2.VideoCapture(f"{v}_cut.mp4"); i=0; t=time.time()
     while True:
