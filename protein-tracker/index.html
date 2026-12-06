@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Protein Tracker 30 Hari</title>
-<meta name="description" content="Kira dan track protein harian ikut berat badan. Plan 30 hari. Data simpan dalam phone sendiri.">
+<title>Protein Tracker</title>
+<meta name="description" content="Kira dan track protein harian ikut berat badan. Data simpan dalam phone sendiri.">
 <meta name="theme-color" content="#0B4D3C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,7 +97,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 <div class="wrap">
  <header class="top">
   <div>
-   <h1>Protein Tracker <span style="color:var(--brown)">30 Hari</span></h1>
+   <h1>Protein <span style="color:var(--brown)">Tracker</span></h1>
    <p class="sub">Kira, catat, jadikan tabiat. Data simpan dalam phone you je.</p>
   </div>
  </header>
@@ -165,21 +165,15 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   <div id="log"></div>
  </section>
 
- <!-- PLAN 30 HARI -->
- <section class="card">
-  <div class="top"><h2>3. Plan 30 hari</h2><span class="pill" id="dayN">Hari 1/30</span></div>
-  <div class="weeks" id="weeks"></div>
-  <p class="sub" style="margin-top:10px" id="hit"></p>
- </section>
-
  <!-- 7 HARI -->
  <section class="card">
   <h2>7 hari lepas</h2>
   <div class="week7" id="w7"></div>
   <p class="sub" style="margin-top:6px">Emas = capai sasaran.</p>
+  <p class="hand" style="font-size:18px;margin:8px 0 0" id="hit"></p>
  </section>
 
- <a class="btn gold cta" href="https://www.tiktok.com/@najihah_fadzil" target="_blank" rel="noopener">Nak plan ikut badan you? Contact Jiha</a>
+ <a class="btn gold cta" href="https://wa.me/601163425770?text=igjiha" target="_blank" rel="noopener">Nak plan ikut badan you? Contact Jiha</a>
 
  <div class="foot">
   <p>Info umum, bukan nasihat perubatan. Ada masalah buah pinggang, mengandung atau menyusu? Bincang dengan doktor dulu.</p>
@@ -188,7 +182,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="undo">Undo</button></div>
-<dialog id="dlg"><p style="margin-top:0">Padam semua catatan dan plan? Tak boleh undo.</p><div class="row" style="justify-content:flex-end"><button class="btn" id="dno">Batal</button><button class="btn pri" id="dyes">Padam</button></div></dialog>
+<dialog id="dlg"><p style="margin-top:0">Padam semua catatan? Tak boleh undo.</p><div class="row" style="justify-content:flex-end"><button class="btn" id="dno">Batal</button><button class="btn pri" id="dyes">Padam</button></div></dialog>
 
 <script>
 {
@@ -197,10 +191,6 @@ const FOODS=[
  ['Tempe','1 keping',19],['Tauhu','1 keping',8],['Daging','tapak tangan',25],['Udang','10 ekor',20],
  ['Dal/kekacang','1 cawan',15],['Yogurt','1 cawan',10],['Protein shake','1 hidangan',20]];
 const MEALS=['Sarapan','Tengah hari','Malam','Snek'];
-const WEEKS=[['Minggu 1','Kira & catat','Catat protein sekurang-kurangnya 3 hari.'],
- ['Minggu 2','Sarapan ada protein','Sasar ±⅓ sasaran harian masa sarapan.'],
- ['Minggu 3','¼ pinggan protein','Setiap kali makan, suku pinggan protein.'],
- ['Minggu 4','+ Latihan kekuatan','2 kali seminggu, contoh squat, push-up dinding.']];
 const KEY='protrack-v1';
 let mem=null,ok=true;
 const load=()=>{try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){ok=false;return mem}};
@@ -242,12 +232,9 @@ function render(){
  // log
  $('log').innerHTML=L.length?MEALS.map((m,i)=>{const it=L.filter(e=>e.m===i);if(!it.length)return'';
   return `<p class="mh">${m}</p><ul class="list">${it.map(e=>`<li><span class="nm">${esc(e.n)}</span><span class="gg">${r1(e.g)} g</span><button class="del" data-id="${esc(e.id)}" aria-label="Padam ${esc(e.n)}">×</button></li>`).join('')}</ul>`}).join(''):'<p class="empty">Belum ada catatan untuk hari ni.</p>';
- // plan
- const start=S.start||today,dn=Math.min(Math.max(Math.round((parse(today)-parse(start))/864e5)+1,1),30),wk=Math.min(Math.floor((dn-1)/7),3);
- $('dayN').textContent=`Hari ${dn}/30`;
- $('weeks').innerHTML=WEEKS.map(([a,b,c],i)=>`<label class="wk${i===wk?' now':''}"><input type="checkbox" data-w="${i}" ${S.weeks[i]?'checked':''}><span><span class="pill">${a}</span><b>${b}</b><br><span class="sub">${c}</span></span></label>`).join('');
- let hit=0,logged=0;for(let i=0;i<dn;i++){const k=addD(start,i);if(S.log[k]&&S.log[k].length){logged++;if(T&&dayTot(k)>=T)hit++}}
- $('hit').textContent=S.start?`Dah catat ${logged} hari · capai sasaran ${hit} hari.`:'Plan bermula bila you catat makanan pertama.';
+ // ringkasan 30 hari
+ let hit=0,logged=0;for(let i=0;i<30;i++){const k=addD(today,-i);if(S.log[k]&&S.log[k].length){logged++;if(T&&dayTot(k)>=T)hit++}}
+ $('hit').textContent=logged?`30 hari lepas: catat ${logged} hari · capai sasaran ${hit} hari`:'';
  // 7 hari
  const days=[...Array(7)].map((_,i)=>addD(today,i-6)),mx=Math.max(T,...days.map(dayTot),1);
  $('w7').innerHTML=days.map(k=>{const g=dayTot(k);return `<div class="c"><b>${g?Math.round(g):''}</b><i class="${T&&g>=T?'ok':''}" style="height:${g/mx*90}%"></i><span>${parse(k).toLocaleDateString('ms-MY',{weekday:'narrow'})}</span></div>`}).join('');
@@ -264,7 +251,6 @@ $('lvl').onclick=e=>{const b=e.target.closest('button');if(b){S.f=+b.dataset.f;s
 $('wt').oninput=()=>{const v=parseFloat($('wt').value);S.w=v>=20&&v<=300?v:null;save();const T=target();$('tgt').textContent=T||'—';};
 $('wt').onchange=render;
 $('log').onclick=e=>{const b=e.target.closest('.del');if(!b)return;const L=S.log[view],i=L.findIndex(x=>x.id===b.dataset.id);if(i<0)return;const [x]=L.splice(i,1);save();render();toast('Dipadam: '+x.n,()=>{L.splice(i,0,x);save();render()})};
-$('weeks').onchange=e=>{const c=e.target.closest('input');if(c){S.weeks[+c.dataset.w]=c.checked;save()}};
 $('prev').onclick=()=>{view=addD(view,-1);render()};
 $('next').onclick=()=>{if(view<today){view=addD(view,1);render()}};
 $('reset').onclick=()=>{try{$('dlg').showModal()}catch(e){}};
