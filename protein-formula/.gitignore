@@ -1,0 +1,9 @@
+# Large/generated media — kept out of git
+*.mp4
+*.mov
+*.MOV
+*.wav
+*.log
+public/.hyperframes/
+public/audio/bgm.m4a
+work-*/
