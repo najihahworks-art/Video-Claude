@@ -1,0 +1,16 @@
+# Site Netlify untuk Content Studio (folder content-planner).
+[build]
+  base = "content-planner"
+  publish = "public"
+  command = ""
+
+[functions]
+  directory = "netlify/functions"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
