@@ -56,7 +56,9 @@ const kerja = {
   async senarai({ dari, hingga }) {
     tarikh(dari, hingga);
     const fields = "status,title,content,scheduledFor,platforms";
-    const dua = await Promise.all([semua({ fromDate: dari, toDate: hingga, fields }), semua({ status: "scheduled", fields })]);
+    // GET /posts mahu tarikh dengan masa. GET /metrics/posts pula mahu YYYY-MM-DD sahaja.
+    const masa = (t) => new Date(t + "T00:00:00+08:00").toISOString();
+    const dua = await Promise.all([semua({ fromDate: masa(dari), toDate: masa(hingga), fields }), semua({ status: "scheduled", fields })]);
     return [...new Map(dua.flat().map((p) => [p.id, p])).values()].map((p) => ({
       id: p.id, status: p.status, text: p.content || p.title || "", at: p.scheduledFor,
       plats: [...new Set((p.platforms || []).map((x) => x.platform))],
