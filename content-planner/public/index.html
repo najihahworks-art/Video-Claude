@@ -18,19 +18,20 @@
 :root{--em:#0B4D3C;--em2:#12715A;--bg:#F7F2E9;--card:#FFFCF6;--ink:#12291F;--mut:#5A6660;--line:#E4DACA;--tan:#A47551;--br:#7E4F2C;--gold:#E6C17A;--red:#A3261A}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%}
-body{margin:0;color-scheme:light;background:linear-gradient(90deg,var(--em) 74px,var(--bg) 74px);color:var(--ink);font:15px/1.45 'DM Sans',Arial,sans-serif;overflow:hidden}
+html{background:var(--bg) linear-gradient(90deg,var(--em) 74px,transparent 74px)}
+html,body{height:var(--h,100%)}
+body{margin:0;color-scheme:light;color:var(--ink);font:15px/1.45 'DM Sans',Arial,sans-serif;overflow:hidden}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--tan);outline-offset:2px}
-#app{display:flex;height:100vh;height:100dvh}
+#app{display:flex;height:100vh;height:var(--h,100dvh)}
 nav{flex:none;width:74px;background:var(--em);padding:calc(12px + env(safe-area-inset-top)) 6px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px;overflow-y:auto;scrollbar-width:none}
 nav button{position:relative;flex:none;min-height:52px;border:0;border-radius:14px;background:none;color:#F5EDE1;font-size:13px;font-weight:700;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 nav button[aria-current=page]{background:var(--card);color:var(--em)}
 nav .add{background:var(--gold);color:var(--ink);min-height:58px;margin-bottom:6px}
 nav i{position:absolute;top:2px;right:2px;min-width:19px;height:19px;padding:0 4px;border-radius:10px;background:var(--gold);color:var(--ink);font:700 13px/19px 'DM Sans',Arial,sans-serif}
 svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-main{flex:1;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+main{flex:1;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
 #view{max-width:860px;margin:auto;display:flex;flex-direction:column;gap:14px}
 h1{margin:0;font:800 23px/1.15 Montserrat,Arial,sans-serif;overflow-wrap:anywhere}
 h2{margin:4px 0 0;font-size:17px;line-height:1.3}
@@ -65,10 +66,10 @@ input,textarea,select{width:100%;min-height:48px;border:1px solid var(--tan);bor
 textarea{resize:vertical;min-height:110px}
 .bars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.bars i{height:7px;border-radius:4px;background:var(--line)}.bars .d{background:var(--em)}.bars .c{background:var(--tan)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stats b{display:block;font-size:20px}
-#toast{position:fixed;left:86px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:var(--ink);color:var(--card);border-radius:12px;padding:12px 14px;z-index:9;pointer-events:none}
+#toast{position:fixed;left:86px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:var(--ink);color:var(--card);border-radius:12px;padding:12px 14px;z-index:9;pointer-events:none}
 dialog{border:0;border-radius:18px;padding:18px;background:var(--card);color:var(--ink);width:min(92vw,460px);max-height:88dvh}
 dialog::backdrop{background:#12291fa6}dialog .col{gap:12px}
-@media(min-width:760px){main{padding:calc(28px + env(safe-area-inset-top)) 32px 48px}h1{font-size:30px}}
+@media(min-width:760px){main{padding:calc(28px + env(safe-area-inset-top)) 32px 96px}h1{font-size:30px}}
 </style>
 </head>
 <body>
@@ -301,6 +302,9 @@ async function boot(d){
  D.db=STUDIO.db;D.mcp=STUDIO.zernio;['jobs','posts','refs'].forEach(sub);loadZ();draw();
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D.mcp&&Date.now()-D.zat>3e5)loadZ()});
+// App di Home Screen iPhone: iOS kadang bagi tinggi skrin tolak status bar, jadi bahagian bawah tak dilukis.
+const tinggi=()=>{const g=screen.height-innerHeight,r=document.documentElement.style;if(navigator.standalone&&innerHeight>innerWidth&&g>0&&g<=70)r.setProperty('--h',screen.height+'px');else r.removeProperty('--h')};
+tinggi();addEventListener('resize',tinggi);
 boot();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 }
