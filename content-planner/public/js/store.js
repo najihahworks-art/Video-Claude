@@ -16,6 +16,11 @@ const db = { doc, collection: c => ({ doc: () => doc(c + "/" + rid()), async add
   onSnapshot(f) { (subs[c] = subs[c] || []).push(f); setTimeout(() => fire(c)); } }) };
 addEventListener("storage", e => { if (e.key === K) KINDS.forEach(fire); });
 
+/* Video dan gambar bahan: disimpan dalam telefon (IndexedDB), dimuat naik hanya bila arahan dihantar kepada Claude. */
+let idb;
+const kotak = () => idb = idb || new Promise((ok, no) => { const r = indexedDB.open("content-planner-bahan", 1); r.onupgradeneeded = () => r.result.createObjectStore("f"); r.onsuccess = () => ok(r.result); r.onerror = () => { idb = null; no(r.error); }; });
+const bahan = async (mod, f) => { const d = await kotak(); return new Promise((ok, no) => { const t = d.transaction("f", mod), r = f(t.objectStore("f")); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error || new Error("gagal simpan")); }); };
+
 async function fn(buat, isi = {}) {
   let r, j = {};
   try { r = await fetch("/api/zernio", { method: "POST", headers: { "Content-Type": "application/json", "x-kata-laluan": encodeURIComponent(localStorage.getItem(KK) || "") }, body: JSON.stringify({ buat, ...isi }) }); }
@@ -27,6 +32,7 @@ async function fn(buat, isi = {}) {
 
 window.STUDIO = {
   db,
+  bahan: { async simpan(f) { const id = rid(); await bahan("readwrite", s => s.put(f, id)); return id; }, ambil: id => bahan("readonly", s => s.get(id)), buang: id => bahan("readwrite", s => s.delete(id)) },
   get kata() { return localStorage.getItem(KK) || ""; },
   set kata(v) { v ? localStorage.setItem(KK, v) : localStorage.removeItem(KK); },
   backup: () => JSON.stringify({ app: K, tarikh: new Date().toISOString(), ...all() }),

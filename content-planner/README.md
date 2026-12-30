@@ -16,4 +16,5 @@ Tanpa langkah 2 hingga 4, app tetap jalan, cuma jadual Zernio tak kelihatan.
 ## Nota
 - Jangan letak API key dalam fail repo. Key hanya dibaca oleh `netlify/functions/zernio.mjs`.
 - Idea dan status kerja ada dalam telefon sahaja. Guna **Tetapan > Simpan backup**.
+- Video yang dilampirkan pada idea disimpan dalam telefon, dan dimuat naik ke storan media Zernio bila arahan dihantar kepada Claude. Link itu boleh dibuka sesiapa yang ada link, dan tamat selepas 7 hari.
 - Selepas ubah fail dalam `public/`, tukar nombor `C` dalam `public/sw.js`.

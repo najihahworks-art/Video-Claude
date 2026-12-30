@@ -130,9 +130,28 @@ async function create(o){
   try{await r.set(j)}catch(e){toast('Tak dapat simpan idea ni. Semak internet.')}
 }
 /* ---------- hantar kerja kepada Claude ---------- */
-function detail(j){return[`Kerja: ${name(j)}`,`Kotak: ${CATS[j.cat].n}. Hari: ${DAYS[dow(j.day)]}, ${nice(j.day)}.`,j.style>=0?`Gaya: ${STY[j.style][0]}.`:'',adjTxt(j)?`Adjustment: ${adjTxt(j)}`:''].filter(Boolean).join('\n')}
+const saiz=n=>n>=1048576?(n/1048576).toFixed(n<1e7?1:0)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+// Zernio simpan muat naik 7 hari. Lepas 6 hari, video dimuat naik semula.
+const segar=f=>f.url&&Date.now()-f.up<6*864e5;
+function detail(j){return[`Kerja: ${name(j)}`,`Kotak: ${CATS[j.cat].n}. Hari: ${DAYS[dow(j.day)]}, ${nice(j.day)}.`,j.style>=0?`Gaya: ${STY[j.style][0]}.`:'',adjTxt(j)?`Adjustment: ${adjTxt(j)}`:'',...(j.files||[]).map(f=>`Bahan: ${f.name}${segar(f)?' '+f.url:' (dihantar dalam chat)'}`)].filter(Boolean).join('\n')}
 const adjTxt=j=>[...(j.chips||[]).map(i=>ADJ[i]),j.adj].filter(Boolean).join(', ');
-function ask(j,text){patch(j.id,{sent:{step:j.step,at:Date.now(),ok:true}});draw();sheet('Hantar arahan ni kepada Claude','Salin, kemudian tampal dalam chat projek Shaklee Video Edits. Kalau ada gambar atau video, hantar sekali di situ.',text)}
+async function ask(j,teks){
+  if(D.naik)return toast('Video masih dimuat naik. Tunggu sekejap.');
+  const id=j.id;patch(id,{sent:{step:j.step,at:Date.now(),ok:true}});let gagal='';
+  const maju=t=>{D.naik={id,t};const e=$('maju');if(e)e.textContent=t;else soft()};
+  const fs=j.files||[];
+  for(let i=0;i<fs.length;i++){const f=fs[i];if(segar(f))continue;
+    const no=fs.length>1?` ${i+1}/${fs.length}`:'';
+    try{
+      if(!STUDIO.kata)throw new Error('Zernio belum disambung.');
+      maju(`Memuat naik video${no}`);const b=f.id&&await STUDIO.bahan.ambil(f.id);if(!b)throw new Error('Fail tiada dalam telefon ini.');
+      const url=await D.mcp.video(new File([b],f.name,{type:f.type||b.type}),n=>maju(`Memuat naik video${no}: ${n}%`));
+      const k=D.jobs[id];if(!k){D.naik=null;return}
+      await patch(id,{files:(k.files||[]).map(x=>x.id===f.id?{...x,url,up:Date.now()}:x)});
+    }catch(e){gagal=e.message}}
+  D.naik=null;const k=D.jobs[id];if(!k)return;
+  if(S.cur!==id||S.scr!=='job'){soft();return toast('Arahan dah sedia. Buka kerja tu dan tekan "Salin arahan semula".',7000)}
+  draw();sheet('Hantar arahan ni kepada Claude',gagal?`Video tak dapat dimuat naik. ${gagal} Salin arahan ni, dan hantar video sekali dalam chat projek Shaklee Video Edits.`:fs.length?'Salin, kemudian tampal dalam chat projek Shaklee Video Edits. Link video dah ada dalam arahan.':'Salin, kemudian tampal dalam chat projek Shaklee Video Edits. Kalau ada gambar atau video, hantar sekali di situ.',typeof teks==='function'?teks(k):teks)}
 const arah=j=>j.step===4?`Tolong buat storyboard untuk kerja ni. Jangan render lagi.\n${detail(j)}\nArahan: ${j.idea}`:`Jiha approve storyboard. Boleh render.\n${detail(j)}\nHook: ${j.hook||'ikut storyboard'}. Suara: ${VOICE[j.voice??CATS[j.cat].v]}.`;
 function sheet(t,p,x){$('dlgT').textContent=t;$('dlgP').textContent=p;$('dlgX').value=x;$('dlgB').textContent='Salin';$('dlg').showModal()}
 $('dlgC').onclick=()=>$('dlg').close();
@@ -184,11 +203,13 @@ minggu(){const w=week();if(!w.includes(S.day))S.day=S.off===0?today():w[0];const
  <h2>Seminggu sekali pandang</h2><div class="card"><div class="mx"><span></span>${DS.map(d=>`<span>${d}</span>`).join('')}${CATS.map((c,i)=>`<span>${c.s}</span>${w.map(d=>{const l=on(d).filter(x=>x.cat===i),n=l.filter(x=>x.ok).length;return n?`<i class="f">${n}</i>`:l.length?'<i class="w" title="Dalam kerja"></i>':'<i title="Kosong"></i>'}).join('')}`).join('')}</div><span class="sm mut">Hijau ada content, emas dalam kerja, putus-putus kosong.</span></div>`},
 kerja(){const a=active(),m=a.filter(turn),c=a.filter(j=>!turn(j));return B('new','Mula idea baru','pri')+(a.length?'':'<p class="mut">Tiada kerja sedang berjalan.</p>')+(m.length?`<h2>Giliran Jiha</h2>${m.map(jcard).join('')}`:'')+(c.length?`<h2>Tunggu Claude</h2>${c.map(jcard).join('')}`:'')},
 job(){const j=D.jobs[S.cur];if(!j)return'<p class="mut">Kerja ni tak dijumpai.</p>'+B('kerja','Senarai kerja');const n=j.step;
- const wait=(t,f,l)=>`<div class="card"><b>${t}</b><span class="sm mut">Arahan dihantar melalui chat projek. Bila Claude dah siap, tampal link di sini.</span>${B('resend','Salin arahan semula')}</div><label for="lk">${l}</label><input id="lk" type="url" data-l="${f}" placeholder="https://">${B('link','Simpan link','pri')}${B('skip','Dah tengok di chat, teruskan')}`;
+ const wait=(t,f,l)=>`<div class="card"><b>${t}</b><span class="sm mut">Arahan dihantar melalui chat projek. Bila Claude dah siap, tampal link di sini.</span>${D.naik&&D.naik.id===j.id?`<b class="em" id="maju" role="status">${esc(D.naik.t)}</b><span class="sm mut">Biarkan app terbuka sampai siap.</span>`:B('resend','Salin arahan semula')}</div><label for="lk">${l}</label><input id="lk" type="url" data-l="${f}" placeholder="https://">${B('link','Simpan link','pri')}${B('skip','Dah tengok di chat, teruskan')}`;
  const rev=`<label for="rev">Nak ubah apa?</label><textarea id="rev" data-f="rev" placeholder="Contoh: scene 3 terlalu laju, tukar gambar produk.">${esc(j.rev||'')}</textarea>${B('revise','Hantar ubahan','','id="bRev"')}`;
  const say=j.reply?`<div class="card"><span class="sm b em">Nota Claude</span><span style="white-space:pre-line">${esc(j.reply)}</span></div>`:'';
  const P=[()=>`<label for="idea">Idea atau arahan editing</label><textarea id="idea" data-f="idea" placeholder="Contoh: 3 tabiat pagi yang buat kita cepat lapar. Nak nada santai.">${esc(j.idea)}</textarea>
- <p class="sm mut">Gambar dan video bahan, hantar terus dalam chat projek.</p>
+ <label class="btn" for="bahan" style="border-color:var(--em);color:var(--em);font-weight:700">Lampir video atau gambar</label><input id="bahan" type="file" accept="video/*,image/jpeg,image/png" multiple style="position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0">
+ ${(j.files||[]).map((f,i)=>`<div class="card" style="flex-direction:row;align-items:center;justify-content:space-between"><span><b>${esc(f.name)}</b>${f.size?`<br><span class="sm mut">${saiz(f.size)}</span>`:''}</span><button class="btn" data-a="rmf" data-i="${i}">Buang</button></div>`).join('')}
+ ${(j.files||[]).length?`<p class="sm mut">${STUDIO.kata?'Disimpan dalam telefon ini. Dimuat naik bila Jiha minta storyboard.':'Disimpan dalam telefon ini. Sambung Zernio dalam Tetapan supaya video boleh dihantar kepada Claude.'}</p>`:''}
  <span class="lab">Kotak</span><div class="row">${CATS.map((c,i)=>`<button class="chip" data-a="cat" data-i="${i}" ${press(j.cat===i)}>${esc(c.n)}</button>`).join('')}</div>
  <label for="jday">Tarikh</label><input id="jday" type="date" data-f="day" value="${esc(j.day)}">`,
  ()=>`<p class="sm mut">Cadangan ikut kotak dah ditanda. Jiha yang pilih.</p>${STY.map((g,i)=>`<button class="opt" data-a="style" data-i="${i}" ${press(j.style===i)}><span class="row" style="justify-content:space-between;width:100%"><b>${g[0]}</b>${CATS[j.cat].g===i?'<span class="tag">Cadangan</span>':''}</span><span class="sm">${g[1]}</span></button>`).join('')}`,
@@ -216,7 +237,7 @@ kiv(){const k=jobs().filter(j=>j.kiv&&!j.done);return k.map(j=>`<div class="card
 siap(){const k=jobs().filter(j=>j.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));return k.map(j=>`<button class="card" data-a="open" data-i="${esc(j.id)}"><b>${esc(name(j))}</b><span class="sm mut">${esc(CATS[j.cat].n)} · ${nice(j.day)}</span></button>`).join('')||'<p class="mut">Kerja yang dah resolved akan muncul di sini.</p>'},
 studio(){return`<span class="lab">Untuk kotak mana?</span><div class="row">${CATS.map((c,i)=>`<button class="chip" data-a="tcat" data-i="${i}" ${press(S.tcat===i)}>${esc(c.n)}</button>`).join('')}</div><label for="topik">Topik</label><input id="topik" data-s="topic" value="${esc(S.topic)}" placeholder="Contoh: azam turun berat 2027">${B('gen','Salin arahan minta 5 hook','pri')}<p class="sm mut">Tampal dalam chat projek. Hook yang Jiha suka, masukkan sebagai idea baru.</p>${(D.hooks||[]).map((h,i)=>`<div class="card"><span class="sm b br">${esc(h.sudut)}</span><b>${esc(h.hook)}</b><span class="sm">${esc(h.isi)}</span>${B('use','Jadikan idea','',`data-i="${i}"`)}</div>`).join('')}`},
 tetapan(){return`<h2>Zernio</h2>${STUDIO.kata&&D.zst!=='err'?`<div class="card"><b>${D.busy||(D.zst==='ok'?'Dah disambung':'Menyemak')}</b>${B('putus','Putuskan di telefon ini')}</div>`:`<p class="sm mut">Isi kata laluan yang Jiha tetapkan di Netlify (KATA_LALUAN).</p>${D.zst==='err'?`<p class="sm b red">${esc(D.zerr)}</p>`:''}<label for="kata">Kata laluan</label><input id="kata" type="password" autocomplete="current-password">${B('kata',D.busy||'Sambung','pri',D.busy?'disabled':'')}`}
- <h2>Data dalam telefon ini</h2><p class="sm mut">Idea dan status kerja disimpan dalam telefon ini sahaja. Buat backup seminggu sekali, dan sebelum tukar telefon.</p>${B('backup','Simpan backup','pri')}<label class="btn" for="pulih">Pulihkan dari backup</label><input id="pulih" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0">`},
+ <h2>Data dalam telefon ini</h2><p class="sm mut">Idea dan status kerja disimpan dalam telefon ini sahaja. Buat backup seminggu sekali, dan sebelum tukar telefon. Video yang dilampirkan tak masuk dalam backup.</p>${B('backup','Simpan backup','pri')}<label class="btn" for="pulih">Pulihkan dari backup</label><input id="pulih" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0">`},
 ref(){const l=Object.values(D.refs).sort((a,b)=>(b.created||0)-(a.created||0));return`<label for="rlink">Link TikTok atau Instagram</label><input id="rlink" type="url" data-r="link" value="${esc(D.refd.link)}" placeholder="https://"><label for="rnota">Apa yang Jiha suka?</label><input id="rnota" data-r="nota" value="${esc(D.refd.nota)}" placeholder="Contoh: cara teks muncul">${B('saveref','Simpan ref','pri')}<p class="sm mut">Untuk Claude analisis, hantar screen recording video tu dalam chat projek. Claude tak boleh buka video dari link.</p>${l.map(r=>`<div class="card"><b>${esc(r.nota||r.title||'Video ref')}</b>${https(r.link)?`<a class="em sm" href="${esc(r.link)}" target="_blank" rel="noopener">Buka video</a>`:''}${r.analysis?`<span class="sm" style="white-space:pre-line">${esc(r.analysis)}</span>`:''}<div class="two">${B('refidea','Jadikan idea','',`data-i="${esc(r.id)}"`)}${B('delref',S.del===r.id?'Pasti padam?':'Padam','',`data-i="${esc(r.id)}"`)}</div></div>`).join('')}`}
 };
 const TT={utama:['Content Studio Jiha','Rancang, semak dan jadualkan content'],minggu:['Isnin hingga Ahad','Tekan hari untuk nampak bahagian kosong'],kerja:['Kerja','Yang sedang berjalan'],jadual:['Jadual setakat ini','Terus dari Zernio, waktu Malaysia'],kiv:['KIV editing','Kerja yang belum habis'],siap:['Siap','Kerja yang dah resolved'],studio:['Studio hook','Cari hook bila tiada idea'],ref:['Pustaka ref','Simpan video rujukan'],tetapan:['Tetapan','Zernio dan backup']};
@@ -234,6 +255,7 @@ function soft(){if(typing())stale=true;else draw()}
 $('view').addEventListener('focusout',()=>setTimeout(()=>{if(stale&&!typing())draw()},250));
 function go(s){S.scr=s;S.del=null;draw();$('main').scrollTop=0}
 /* ---------- tindakan ---------- */
+const buangBahan=fs=>(fs||[]).forEach(f=>f&&f.id&&STUDIO.bahan.buang(f.id).catch(()=>{}));
 const A={
  nav:i=>go(i),home:()=>go('utama'),kerja:()=>go('kerja'),box:i=>{S.box=+i;go('kotak')},
  new:()=>create({day:week().includes(S.day)&&S.day>=today()?S.day:today()}),
@@ -245,16 +267,16 @@ const A={
  cat:i=>{patch(S.cur,{cat:+i});draw()},style:i=>{patch(S.cur,{style:+i});draw()},voice:i=>{patch(S.cur,{voice:+i});draw()},hook:(i,j)=>{patch(S.cur,{hook:j.hooks[+i]});draw()},
  chip:(i,j)=>{const c=j.chips||[];patch(S.cur,{chips:c.includes(+i)?c.filter(x=>x!==+i):[...c,+i]});draw()},
  plat:(i,j)=>{const c=j.plats||[];patch(S.cur,{plats:c.includes(i)?c.filter(x=>x!==i):[...c,i]});draw()},
- rmf:(i,j)=>{patch(S.cur,{files:j.files.filter((x,k)=>k!==+i)});draw()},
+ rmf:(i,j)=>{buangBahan([j.files[+i]]);patch(S.cur,{files:j.files.filter((x,k)=>k!==+i)});draw()},
  next(i,j){const n=j.step;
   if(n===1&&!j.idea.trim())return toast('Tulis idea dulu.');if(n===2&&j.style<0)return toast('Pilih satu gaya dulu.');
   if(n===5&&j.voice===undefined)patch(j.id,{voice:CATS[j.cat].v});
   if(n===7){if(!(j.plats||[]).length)return toast('Pilih platform dulu.');if($('chk').querySelector('.red'))return toast('Betulkan caption dulu.');const bila=Date.parse(j.day+'T'+j.time+':00+08:00');if(!(bila>Date.now()+36e4))return toast('Masa tu dah lepas atau terlalu dekat. Pilih masa lain.');
    if(!STUDIO.kata)return ask(j,`Tolong jadualkan video ni di Zernio. Semak jadual sedia ada dulu.\n${detail(j)}\nMasa: ${clock(j.time)} waktu Malaysia. Platform: ${j.plats.join(', ')}.\nCaption:\n${j.cap}`);
    if(j.postId&&D.z[j.postId])return toast('Video ni dah ada dalam Zernio. Nak ubah masa atau caption, buat di Zernio.',6000);if(!j.media)return toast('Pilih video siap dulu.');S.pasti=j.id;draw();loadZ();return}
-  if(n===8){patch(j.id,{done:true,doneAt:Date.now()});toast('Kerja dah resolved.');return go('siap')}
+  if(n===8){buangBahan(j.files);patch(j.id,{done:true,doneAt:Date.now(),files:[]});toast('Kerja dah resolved.');return go('siap')}
   const o={step:n+1};if(n===6&&!j.cap)o.cap=CAP;patch(j.id,o);go('job');
-  if(n===3||n===5)ask(j,arah(j))},
+  if(n===3||n===5)ask(j,arah)},
  tidak(){S.pasti=null;draw()},
  async jadualkan(i,j){D.busy='Menjadualkan';draw();try{
    const isi={bila:j.day+'T'+j.time+':00+08:00',video:j.media,caption:j.cap.trim(),plats:j.plats};
@@ -270,14 +292,14 @@ const A={
   const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)},
  back(i,j){if(j.step===1)return go('kerja');patch(j.id,{step:j.step-1,sent:null});S.pasti=null;go('job')},
  skip(i,j){const o=j.step===7?{step:8}:{step:j.step+1};if(j.step===6&&!j.cap)o.cap=CAP;patch(j.id,o);go('job')},
- resend(i,j){ask(j,arah(j))},
- revise(i,j){const r=(j.rev||'').trim();if(!r)return toast('Tulis apa yang nak diubah dulu.');patch(j.id,{rev:'',revs:[...(j.revs||[]),{step:j.step,t:r,at:Date.now()}],[j.step===4?'story':'video']:''});ask(j,`Ubahan untuk ${j.step===4?'storyboard':'video'}: ${r}\n${detail(j)}`)},
- self(i,j){patch(j.id,{done:true,doneAt:Date.now(),self:true});toast('Ditanda siap. Jiha post sendiri.');go('siap')},
+ resend(i,j){ask(j,arah)},
+ revise(i,j){const r=(j.rev||'').trim();if(!r)return toast('Tulis apa yang nak diubah dulu.');patch(j.id,{rev:'',revs:[...(j.revs||[]),{step:j.step,t:r,at:Date.now()}],[j.step===4?'story':'video']:''});ask(j,k=>`Ubahan untuk ${k.step===4?'storyboard':'video'}: ${r}\n${detail(k)}`)},
+ self(i,j){buangBahan(j.files);patch(j.id,{done:true,doneAt:Date.now(),self:true,files:[]});toast('Ditanda siap. Jiha post sendiri.');go('siap')},
  kivit(i,j){patch(j.id,{kiv:true});go('kiv')},unkiv(i,j){patch(j.id,{kiv:false});draw()},resume:i=>{patch(i,{kiv:false});S.cur=i;go('job')},
  reopen(i,j){patch(j.id,{done:false,step:7,sent:null});draw()},
  again:(i,j)=>create({idea:j.idea,title:j.title||'',cat:j.cat,style:j.style,adj:j.adj,chips:j.chips||[],cap:j.cap,video:j.video||'',story:j.story||'',step:j.video?7:1,day:today()}),
  del(i,j){S.del=j.id;draw()},delno(){S.del=null;draw()},
- async delyes(i,j){try{clearTimeout(run['t'+j.id]);delete pend[j.id];await D.db.doc('jobs/'+j.id).delete();delete D.jobs[j.id];go('kerja');toast('Kerja dah dipadam.')}catch(e){toast('Tak dapat padam sekarang.')}},
+ async delyes(i,j){try{clearTimeout(run['t'+j.id]);delete pend[j.id];await D.db.doc('jobs/'+j.id).delete();buangBahan(j.files);delete D.jobs[j.id];go('kerja');toast('Kerja dah dipadam.')}catch(e){toast('Tak dapat padam sekarang.')}},
  tcat:i=>{S.tcat=+i;draw()},
  gen(){if(!S.topic.trim())return toast('Tulis topik dulu.');sheet('Minta 5 hook','Salin, kemudian tampal dalam chat projek.',`Tolong bagi 5 hook video pendek untuk kotak "${CATS[S.tcat].n}".\nTopik: ${S.topic.trim()}\nSudut berbeza: mitos, akibat, situasi biasa, soalan, cerita. Maksimum 8 perkataan setiap hook, tiada dakwaan merawat penyakit.`)},
  use:i=>{const h=D.hooks[+i];create({idea:h.hook+'\n'+h.isi,title:h.hook.slice(0,70),hook:h.hook,cat:S.tcat,day:today()})},
@@ -290,6 +312,7 @@ $('view').addEventListener('input',e=>{const t=e.target,f=t.dataset.f;if(f&&D.jo
 $('view').addEventListener('change',async e=>{const t=e.target;
  if(t.dataset.c==='pcat'){const id=t.dataset.i,c=+t.value;D.posts[id]={...(D.posts[id]||{}),cat:c};t.blur();draw();try{await D.db.doc('posts/'+id).set({...D.posts[id],cat:c})}catch(x){toast('Tak dapat simpan kotak.')}}
  if(t.id==='jday'){t.blur();draw()}
+ if(t.id==='bahan'&&t.files.length){const id=S.cur,fs=[...t.files];toast('Menyimpan video',60000);let n=0;for(const f of fs){try{const k=await STUDIO.bahan.simpan(f);if(!D.jobs[id]){buangBahan([{id:k}]);break}await patch(id,{files:[...(D.jobs[id].files||[]),{id:k,name:f.name,type:f.type,size:f.size}]});n++}catch(x){}}draw();toast(n===fs.length?(n>1?n+' fail dah dilampirkan.':'Dah dilampirkan.'):'Ada fail yang tak dapat disimpan. Semak ruang kosong telefon.',n===fs.length?3600:7000)}
  if(t.id==='vid'&&t.files[0]){const id=S.cur,f=t.files[0];D.busy='Memuat naik 0%';draw();try{const url=await D.mcp.video(f,n=>{D.busy='Memuat naik '+n+'%';const l=document.querySelector('label[for=vid]');if(l)l.textContent=D.busy});patch(id,{media:url,mediaName:f.name});toast('Video dah dimuat naik.')}catch(x){toast('Tak dapat muat naik. '+x.message,9000)}D.busy='';draw()}
  if(t.id==='pulih'&&t.files[0]){try{const n=STUDIO.pulih(await t.files[0].text());toast(n+' item dah dipulihkan.');go('utama')}catch(x){toast('Fail ni bukan backup Content Studio.')}}});
 /* ---------- mula ---------- */
