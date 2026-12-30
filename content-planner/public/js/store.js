@@ -16,7 +16,7 @@ const db = { doc, collection: c => ({ doc: () => doc(c + "/" + rid()), async add
   onSnapshot(f) { (subs[c] = subs[c] || []).push(f); setTimeout(() => fire(c)); } }) };
 addEventListener("storage", e => { if (e.key === K) KINDS.forEach(fire); });
 
-/* Video dan gambar bahan: disimpan dalam telefon (IndexedDB), dimuat naik hanya bila arahan dihantar kepada Claude. */
+/* Video yang pernah dilampirkan dalam versi lama. Versi ini hanya boleh membuangnya. */
 let idb;
 const kotak = () => idb = idb || new Promise((ok, no) => { const r = indexedDB.open("content-planner-bahan", 1); r.onupgradeneeded = () => r.result.createObjectStore("f"); r.onsuccess = () => ok(r.result); r.onerror = () => { idb = null; no(r.error); }; });
 const bahan = async (mod, f) => { const d = await kotak(); return new Promise((ok, no) => { const t = d.transaction("f", mod), r = f(t.objectStore("f")); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error || new Error("gagal simpan")); }); };
@@ -32,7 +32,7 @@ async function fn(buat, isi = {}) {
 
 window.STUDIO = {
   db,
-  bahan: { async simpan(f) { const id = rid(); await bahan("readwrite", s => s.put(f, id)); return id; }, ambil: id => bahan("readonly", s => s.get(id)), buang: id => bahan("readwrite", s => s.delete(id)) },
+  bahan: { buang: id => bahan("readwrite", s => s.delete(id)) },
   get kata() { return localStorage.getItem(KK) || ""; },
   set kata(v) { v ? localStorage.setItem(KK, v) : localStorage.removeItem(KK); },
   backup: () => JSON.stringify({ app: K, tarikh: new Date().toISOString(), ...all() }),
@@ -45,15 +45,7 @@ window.STUDIO = {
   },
   zernio: {
     senarai: (dari, hingga) => fn("senarai", { dari, hingga }), prestasi: (dari, hingga, mula) => fn("prestasi", { dari, hingga, mula }),
-    akaun: () => fn("akaun"), jadual: b => fn("jadual", b),
-    async video(file, maju) {
-      const jenis = file.type || (/\.mov$/i.test(file.name) ? "video/quicktime" : "video/mp4");
-      const u = await fn("muatnaik", { nama: file.name, jenis, saiz: file.size });
-      await new Promise((ok, no) => { const x = new XMLHttpRequest(); x.open("PUT", u.uploadUrl); x.setRequestHeader("Content-Type", jenis);
-        x.upload.onprogress = e => e.lengthComputable && maju(Math.round(e.loaded / e.total * 100));
-        x.onload = () => x.status < 300 ? ok() : no(new Error("Muat naik ditolak (" + x.status + ").")); x.onerror = () => no(new Error("Muat naik terputus.")); x.send(file); });
-      return (await fn("siapmuat", { id: u.id })).url;
-    }
+    akaun: () => fn("akaun")
   }
 };
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

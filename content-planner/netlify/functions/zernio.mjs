@@ -1,6 +1,6 @@
-// Jambatan antara app dan Zernio. API key kekal di Netlify, tak pernah sampai ke browser.
+// Jambatan antara app dan Zernio, untuk baca sahaja. API key kekal di Netlify, tak pernah sampai ke browser.
 // Environment variables: ZERNIO_API_KEY dan KATA_LALUAN (sekurang-kurangnya 12 aksara).
-import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
 
 const API = "https://api.zernio.com/v2";
 const env = (k) => (globalThis.Netlify?.env.get(k) ?? process.env[k] ?? "").trim();
@@ -10,16 +10,8 @@ class Ralat extends Error {
   constructor(kod, mesej, status = 400) { super(mesej); this.kod = kod; this.status = status; }
 }
 
-async function zernio(path, { method = "GET", body, key } = {}) {
-  const r = await fetch(API + path, {
-    method,
-    headers: {
-      Authorization: "Bearer " + env("ZERNIO_API_KEY"),
-      ...(body ? { "Content-Type": "application/json" } : {}),
-      ...(key ? { "Idempotency-Key": key } : {}),
-    },
-    body: body ? JSON.stringify(body) : undefined,
-  });
+async function zernio(path) {
+  const r = await fetch(API + path, { headers: { Authorization: "Bearer " + env("ZERNIO_API_KEY") } });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Ralat(j?.error?.code || "zernio_" + r.status, j?.error?.message || "Zernio tak menjawab.", 502);
   return j;
@@ -76,27 +68,6 @@ const kerja = {
       plat[x.platform] = (plat[x.platform] || 0) + (x.metrics?.views || 0);
     }
     return { jum, plat, jam: (h.data || []).map((x) => ({ hour: x.hour, n: x.postCount, e: x.metrics?.engagement || 0 })) };
-  },
-  muatnaik: ({ nama, jenis, saiz }) => zernio("/media/uploads", { method: "POST", key: randomUUID(), body: { filename: String(nama).slice(0, 180), contentType: jenis, size: saiz } }),
-  siapmuat: ({ id }) => zernio(`/media/uploads/${encodeURIComponent(id)}/complete`, { method: "POST", key: randomUUID() }),
-  async jadual({ bila, video, kunci, caption, plats }) {
-    const t = Date.parse(bila);
-    // Zernio terus post kalau masa dah lepas, jadi masa lepas ditolak di sini.
-    if (!(t > Date.now() + 5 * 60e3)) throw new Ralat("masa_lepas", "Masa mesti sekurang-kurangnya 5 minit dari sekarang.");
-    if (!/^https:\/\//.test(video || "")) throw new Ralat("tiada_video", "Video belum dimuat naik.");
-    if (!kunci || !String(caption || "").trim()) throw new Ralat("tak_lengkap", "Caption belum lengkap.");
-    const minta = [...new Set(plats || [])], ada = await akaun();
-    if (!minta.length) throw new Ralat("tiada_platform", "Pilih platform dulu.");
-    const platforms = minta.map((p) => {
-      const a = ada.filter((x) => x.platform === p);
-      if (a.length !== 1) throw new Ralat("akaun", a.length ? `Ada lebih dari satu akaun ${p} dalam Zernio.` : `Akaun ${p} belum disambung dalam Zernio.`);
-      return { platform: p, accountId: a[0].id, ...(p === "tiktok" ? { platformOptions: { privacyLevel: "PUBLIC_TO_EVERYONE", allowComment: true, allowDuet: true, allowStitch: true } } : {}) };
-    });
-    const r = await zernio("/posts", { method: "POST", key: kunci, body: {
-      content: caption, mediaItems: [{ type: "video", url: video }], platforms,
-      scheduledFor: new Date(t).toISOString(), timezone: "Asia/Kuala_Lumpur",
-    } });
-    return { id: r.id, status: r.status, amaran: r.warnings || [] };
   },
 };
 

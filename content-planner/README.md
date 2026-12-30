@@ -1,6 +1,6 @@
 # Content Studio
 
-App mingguan untuk rancang, jejak dan jadualkan content. App statik di Netlify, data disimpan dalam telefon.
+App ringan untuk semak 6 content sehari, simpan idea dan KIV, dan tengok jadual Zernio. Editing dan schedule dibuat dalam chat projek. App statik di Netlify, data disimpan dalam telefon.
 
 ## Pasang di Netlify
 1. Netlify > **Add new project** > **Import an existing project** > GitHub > repo ini > **Deploy**. Tetapan build diambil dari `netlify.toml`.
@@ -15,6 +15,7 @@ Tanpa langkah 2 hingga 4, app tetap jalan, cuma jadual Zernio tak kelihatan.
 
 ## Nota
 - Jangan letak API key dalam fail repo. Key hanya dibaca oleh `netlify/functions/zernio.mjs`.
-- Idea dan status kerja ada dalam telefon sahaja. Guna **Tetapan > Simpan backup**.
-- Video yang dilampirkan pada idea disimpan dalam telefon, dan dimuat naik ke storan media Zernio bila arahan dihantar kepada Claude. Link itu boleh dibuka sesiapa yang ada link, dan tamat selepas 7 hari.
+- Idea ada dalam telefon sahaja. Guna **Tetapan > Simpan backup**.
+- App hanya membaca Zernio. Kotak untuk setiap post diteka dari caption (`TEKA` dalam `index.html`), dan boleh ditukar dalam app.
+- Idea yang tajuknya ada dalam caption post Zernio ditanda siap sendiri.
 - Selepas ubah fail dalam `public/`, tukar nombor `C` dalam `public/sw.js`.
