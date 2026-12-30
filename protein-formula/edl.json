@@ -1,0 +1,149 @@
+[
+ {
+  "label": "hook-a",
+  "src_start": 94.36666666666666,
+  "src_end": 95.93333333333334,
+  "out_start": 0,
+  "frames": 47
+ },
+ {
+  "label": "hook-b",
+  "src_start": 96.26666666666667,
+  "src_end": 97.63333333333334,
+  "out_start": 1.5667,
+  "frames": 41
+ },
+ {
+  "label": "hook-c",
+  "src_start": 101.53333333333333,
+  "src_end": 104.4,
+  "out_start": 2.9333,
+  "frames": 86
+ },
+ {
+  "label": "formula",
+  "src_start": 9.0,
+  "src_end": 12.766666666666667,
+  "out_start": 5.8,
+  "frames": 113
+ },
+ {
+  "label": "berat",
+  "src_start": 12.866666666666667,
+  "src_end": 17.3,
+  "out_start": 9.5667,
+  "frames": 133
+ },
+ {
+  "label": "berat",
+  "src_start": 17.666666666666668,
+  "src_end": 18.6,
+  "out_start": 14.0,
+  "frames": 28
+ },
+ {
+  "label": "tak-ex",
+  "src_start": 18.633333333333333,
+  "src_end": 21.5,
+  "out_start": 14.9333,
+  "frames": 86
+ },
+ {
+  "label": "ada-ex",
+  "src_start": 21.533333333333335,
+  "src_end": 28.7,
+  "out_start": 17.8,
+  "frames": 215
+ },
+ {
+  "label": "aktif",
+  "src_start": 31.133333333333333,
+  "src_end": 33.56666666666667,
+  "out_start": 24.9667,
+  "frames": 73
+ },
+ {
+  "label": "contoh",
+  "src_start": 43.8,
+  "src_end": 44.56666666666667,
+  "out_start": 27.4,
+  "frames": 23
+ },
+ {
+  "label": "60kg",
+  "src_start": 47.266666666666666,
+  "src_end": 49.7,
+  "out_start": 28.1667,
+  "frames": 73
+ },
+ {
+  "label": "range",
+  "src_start": 49.96666666666667,
+  "src_end": 53.6,
+  "out_start": 30.6,
+  "frames": 109
+ },
+ {
+  "label": "84g",
+  "src_start": 53.6,
+  "src_end": 57.56666666666667,
+  "out_start": 34.2333,
+  "frames": 119
+ },
+ {
+  "label": "penting",
+  "src_start": 67.86666666666666,
+  "src_end": 72.43333333333334,
+  "out_start": 38.2,
+  "frames": 137
+ },
+ {
+  "label": "kenyang",
+  "src_start": 76.66666666666667,
+  "src_end": 79.3,
+  "out_start": 42.7667,
+  "frames": 79
+ },
+ {
+  "label": "kenyang",
+  "src_start": 79.66666666666667,
+  "src_end": 81.3,
+  "out_start": 45.4,
+  "frames": 49
+ },
+ {
+  "label": "kenyang",
+  "src_start": 81.56666666666666,
+  "src_end": 82.4,
+  "out_start": 47.0333,
+  "frames": 25
+ },
+ {
+  "label": "kenyang",
+  "src_start": 82.6,
+  "src_end": 84.83333333333333,
+  "out_start": 47.8667,
+  "frames": 67
+ },
+ {
+  "label": "energy",
+  "src_start": 85.6,
+  "src_end": 87.33333333333333,
+  "out_start": 50.1,
+  "frames": 52
+ },
+ {
+  "label": "meal",
+  "src_start": 87.33333333333333,
+  "src_end": 93.0,
+  "out_start": 51.8333,
+  "frames": 170
+ },
+ {
+  "label": "outro",
+  "src_start": 106.26666666666667,
+  "src_end": 108.16666666666667,
+  "out_start": 57.5,
+  "frames": 57
+ }
+]
