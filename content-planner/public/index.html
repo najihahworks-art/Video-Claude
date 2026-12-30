@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Content Studio Jiha</title>
-<meta name="description" content="Rancang dan jejak content mingguan.">
+<meta name="description" content="Semak 6 content sehari, simpan idea dan tengok jadual.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B4D3C">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -46,25 +46,22 @@ p{margin:0}.mut{color:var(--mut)}.sm{font-size:14px}.b{font-weight:700}.br{color
 .kiv{border-color:var(--br);color:var(--br);font-weight:700}
 .btn:disabled{opacity:.55;cursor:default}
 .chip{min-height:44px;padding:6px 13px;border-radius:22px;border:1px solid var(--em);background:var(--card);font-size:14px}
-.chip[aria-pressed=true],.opt[aria-pressed=true],.day[aria-pressed=true]{background:var(--em);color:var(--card);border-color:var(--em)}
-.opt{width:100%;min-height:50px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--em);background:var(--card);text-align:left;display:flex;flex-direction:column;gap:2px;font-size:15px;overflow-wrap:anywhere}
+.chip[aria-pressed=true],.day[aria-pressed=true]{background:var(--em);color:var(--card);border-color:var(--em)}
 .tag{font-size:13px;font-weight:700;padding:2px 9px;border-radius:10px;background:var(--gold);color:var(--ink);white-space:nowrap}.tag.off{background:var(--line)}
-.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr));gap:10px}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(118px,100%),1fr));gap:10px}
 .box{min-height:138px;padding:12px;border-radius:16px;border:1.5px solid var(--em);background:var(--card);text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-size:15px}
 .box.nil{border:1.5px dashed var(--tan);background:none}
-.box .n{font:800 20px/1 Montserrat,Arial,sans-serif}
+.pot{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .day{min-height:66px;padding:4px 0;border-radius:12px;border:1.5px solid var(--em);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;line-height:1.2}
 .day.nil:not([aria-pressed=true]){border:1.5px dashed var(--tan);background:none}.day b{font-size:17px}
-.slot{width:100%;min-height:54px;border:1.5px dashed var(--tan);border-radius:14px;background:none;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
-.mx{display:grid;grid-template-columns:60px repeat(7,minmax(0,1fr));gap:4px;align-items:center;font-size:13px;text-align:center}
+.mx span{white-space:nowrap}.mx{display:grid;grid-template-columns:60px repeat(7,minmax(0,1fr));gap:3px;align-items:center;font-size:12.5px;text-align:center}
 .mx>:nth-child(8n+1){text-align:left;font-weight:700}
 .mx i{height:26px;border-radius:7px;border:1px dashed var(--tan);font:700 13px/24px 'DM Sans',Arial,sans-serif}
 .mx i.f{background:var(--em);border-color:var(--em);color:var(--card)}.mx i.w{background:var(--gold);border:1px solid var(--gold)}
 label,.lab{font-weight:700}
 input,textarea,select{width:100%;min-height:48px;border:1px solid var(--tan);border-radius:12px;background:var(--card);padding:10px 12px;font-size:16px}
 textarea{resize:vertical;min-height:110px}
-.bars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.bars i{height:7px;border-radius:4px;background:var(--line)}.bars .d{background:var(--em)}.bars .c{background:var(--tan)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stats b{display:block;font-size:20px}
 #toast{position:fixed;left:86px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:var(--ink);color:var(--card);border-radius:12px;padding:12px 14px;z-index:9;pointer-events:none}
 dialog{border:0;border-radius:18px;padding:18px;background:var(--card);color:var(--ink);width:min(92vw,460px);max-height:88dvh}
@@ -75,7 +72,7 @@ dialog::backdrop{background:#12291fa6}dialog .col{gap:12px}
 <body>
 <div id="app"><nav aria-label="Menu" id="nav"></nav><main id="main"><div id="view"></div></main></div>
 <div id="toast" role="status" hidden></div>
-<dialog id="dlg" aria-label="Arahan untuk Claude"><div class="col"><h2 id="dlgT"></h2><p class="sm" id="dlgP"></p><textarea id="dlgX" readonly aria-label="Teks arahan" style="min-height:190px"></textarea><div class="two"><button class="btn" id="dlgC">Tutup</button><button class="btn pri" id="dlgB">Salin</button></div></div></dialog>
+<dialog id="dlg" aria-label="Salin idea"><div class="col"><h2 id="dlgT"></h2><p class="sm" id="dlgP"></p><textarea id="dlgX" readonly aria-label="Teks idea" style="min-height:190px"></textarea><div class="two"><button class="btn" id="dlgC">Tutup</button><button class="btn pri" id="dlgB">Salin</button></div></div></dialog>
 <script src="js/store.js"></script>
 <script>
 {
@@ -92,13 +89,12 @@ const CATS=[
  {n:'Review / santai',s:'Santai',g:3,v:1,d:'M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 9h2a2 2 0 0 1 0 5h-2M8 3v2M12 3v2'}];
 const DAYS=['Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu','Ahad'],DS=['Isn','Sel','Rab','Kha','Jum','Sab','Aha'];
 const MON=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
-const STEPS=['Idea dan arahan','Pilih gaya edit','Adjustment gaya','Semak storyboard','Approve','Render, suara 1 take','Schedule Zernio','Resolved'];
 const STY=[['Jun','Bersih dan laju. Caption satu perkataan.'],['Pikah','Visual explainer dengan diagram dan anak panah.'],['Adlin','Kad kecil timbul di sebelah, tenang.'],['Ismatul','Teks outline, situasi sebenar dan testimoni.'],['Doodle Explainer','Animasi atas kertas grid, tanpa muka.'],['Jiha Signature','Talking head premium, animasi ikut badan.']];
 const ADJ=['Caption lebih besar','Kurangkan teks','Hook lebih kuat','Guna gambar produk sebenar','Rentak lebih laju','SFX lebih lembut'];
-const VOICE=['ElevenLabs, 1 take','Suara Jiha dari footage','Tanpa suara'];
 const PLAT=[['tiktok','TikTok'],['instagram','Instagram'],['facebook','Facebook']];
-const MENU=[['utama','Utama','M4 11l8-7 8 7v9H4zM10 20v-6h4v6'],['minggu','Minggu','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['kerja','Kerja','M5 6h2M5 12h2M5 18h2M11 6h8M11 12h8M11 18h8'],['jadual','Jadual','M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16zM12 8v4l3 2'],['kiv','KIV','M8 5v14M16 5v14'],['siap','Siap','M4 12l5 5L20 6'],['studio','Studio','M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3'],['ref','Ref','M4 6h16v12H4zM10 9v6l5-3z'],['tetapan','Tetapan','M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4']];
-const CAP='\n\nContact Jiha untuk tahu lebih lanjut.\n\n#shakleeperlis #codshaklee #shaklee #hidupsihat #wanitasihat';
+const MENU=[['utama','Utama','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['idea','Idea','M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.5.9 1.100 1 2.100h5c.1-1 .4-1.600 1-2.100A6 6 0 0 0 12 3z'],['jadual','Jadual','M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16zM12 8v4l3 2'],['kiv','KIV','M8 5v14M16 5v14'],['siap','Siap','M4 12l5 5L20 6'],['tetapan','Tetapan','M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4']];
+/* Post Zernio tiada maklumat kotak, jadi app teka dari caption. Jiha boleh tukar, dan pilihan Jiha sentiasa menang. */
+const TEKA=[[4,/re-?ignite|\b(join team|recruit|bisnes|business|distributor|peluang|pendapatan|income|side hustle)\b/],[3,/\b(promo\w*|diskaun|harga|repeat|stok|order|pack|resv|vivix|prepro|ostematrix|glow up kit)\b/],[0,/\b(doa|quote|ya allah|amin|aamiin|semoga|jangkaan|realiti)\b/],[5,/team mana|testimoni|\b(review|feedback|vlog|jalan-jalan|shopping|travel)\b|[🤣😂]/u],[1,/\b(badan|perut|makan|lapar|kalori|protein|gula|nutrisi|berat|usus|sel|diet|puasa|tidur|kurus|hormon|vitamin|sarapan|kolesterol|buncit)\b/]];
 /* ---------- tarikh, waktu Malaysia ---------- */
 const H8=288e5,iso=t=>new Date(t+H8).toISOString();
 const today=()=>iso(Date.now()).slice(0,10);
@@ -107,14 +103,13 @@ const dow=d=>(new Date(d+'T00:00:00Z').getUTCDay()+6)%7;
 const nice=d=>+d.slice(8)+' '+MON[+d.slice(5,7)-1];
 const clock=hm=>{const[h,m]=hm.split(':').map(Number),p=h<12?'pagi':h<14?'tengah hari':h<19?'petang':'malam';return(h%12||12)+':'+String(m).padStart(2,'0')+' '+p};
 /* ---------- keadaan ---------- */
-const S={scr:'utama',box:0,off:0,day:today(),cur:null,topic:'',tcat:1};
-const D={jobs:{},posts:{},refs:{},z:{},ready:false,db:null,dberr:'',mcp:null,zst:'wait',zerr:'',zat:0,cm:null,can:'off',smp:null,ast:null,perf:null,best:null,hooks:null,busy:'',refd:{link:'',nota:''}};
+const S={scr:'utama',box:0,off:0,day:today(),cur:null};
+const D={jobs:{},posts:{},refs:{},z:{},ready:false,db:null,dberr:'',mcp:null,zst:'wait',zerr:'',zat:0,perf:null,best:null,busy:'',refd:{link:'',nota:''}};
 const monday=()=>addD(today(),-dow(today())+7*S.off), week=()=>DAYS.map((x,i)=>addD(monday(),i));
 const jobs=()=>Object.values(D.jobs).sort((a,b)=>(a.day||'').localeCompare(b.day||'')||(a.created||0)-(b.created||0));
-const active=()=>jobs().filter(j=>!j.kiv&&!j.done);
+const ada=j=>!!((j.idea||'').trim()||j.title||j.files?.length);
+const active=()=>jobs().filter(j=>!j.kiv&&!j.done&&ada(j));
 const name=j=>(j.title||(j.idea||'').split(/[.\n]/)[0]||'Idea baru').slice(0,70);
-const sentAt=(j,n)=>j.sent&&j.sent.step===n;
-const turn=j=>j.step===4?!!j.story:j.step===6?!!j.video:true;
 /* ---------- simpan ---------- */
 const pend={},run={};let hush=0;
 function toast(t,ms=3600){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(hush);hush=setTimeout(()=>$('toast').hidden=true,ms)}
@@ -129,36 +124,15 @@ async function create(o){
   D.jobs[r.id]={...j,id:r.id};S.cur=r.id;go('job');
   try{await r.set(j)}catch(e){toast('Tak dapat simpan idea ni. Semak internet.')}
 }
-/* ---------- hantar kerja kepada Claude ---------- */
+/* ---------- idea ---------- */
 const saiz=n=>n>=1048576?(n/1048576).toFixed(n<1e7?1:0)+' MB':Math.max(1,Math.round(n/1024))+' KB';
-// Zernio simpan muat naik 7 hari. Lepas 6 hari, video dimuat naik semula.
-const segar=f=>f.url&&Date.now()-f.up<6*864e5;
-function detail(j){return[`Kerja: ${name(j)}`,`Kotak: ${CATS[j.cat].n}. Hari: ${DAYS[dow(j.day)]}, ${nice(j.day)}.`,j.style>=0?`Gaya: ${STY[j.style][0]}.`:'',adjTxt(j)?`Adjustment: ${adjTxt(j)}`:'',...(j.files||[]).map(f=>`Bahan: ${f.name}${segar(f)?' '+f.url:' (dihantar dalam chat)'}`)].filter(Boolean).join('\n')}
 const adjTxt=j=>[...(j.chips||[]).map(i=>ADJ[i]),j.adj].filter(Boolean).join(', ');
-async function ask(j,teks){
-  if(D.naik)return toast('Video masih dimuat naik. Tunggu sekejap.');
-  const id=j.id;patch(id,{sent:{step:j.step,at:Date.now(),ok:true}});let gagal='';
-  const maju=t=>{D.naik={id,t};const e=$('maju');if(e)e.textContent=t;else soft()};
-  const fs=j.files||[];
-  for(let i=0;i<fs.length;i++){const f=fs[i];if(segar(f))continue;
-    const no=fs.length>1?` ${i+1}/${fs.length}`:'';
-    try{
-      if(!STUDIO.kata)throw new Error('Zernio belum disambung.');
-      maju(`Memuat naik video${no}`);const b=f.id&&await STUDIO.bahan.ambil(f.id);if(!b)throw new Error('Fail tiada dalam telefon ini.');
-      const url=await D.mcp.video(new File([b],f.name,{type:f.type||b.type}),n=>maju(`Memuat naik video${no}: ${n}%`));
-      const k=D.jobs[id];if(!k){D.naik=null;return}
-      await patch(id,{files:(k.files||[]).map(x=>x.id===f.id?{...x,url,up:Date.now()}:x)});
-    }catch(e){gagal=e.message}}
-  D.naik=null;const k=D.jobs[id];if(!k)return;
-  if(S.cur!==id||S.scr!=='job'){soft();return toast('Arahan dah sedia. Buka kerja tu dan tekan "Salin arahan semula".',7000)}
-  draw();sheet('Hantar arahan ni kepada Claude',gagal?`Video tak dapat dimuat naik. ${gagal} Salin arahan ni, dan hantar video sekali dalam chat projek Shaklee Video Edits.`:fs.length?'Salin, kemudian tampal dalam chat projek Shaklee Video Edits. Link video dah ada dalam arahan.':'Salin, kemudian tampal dalam chat projek Shaklee Video Edits. Kalau ada gambar atau video, hantar sekali di situ.',typeof teks==='function'?teks(k):teks)}
-const arah=j=>j.step===4?`Tolong buat storyboard untuk kerja ni. Jangan render lagi.\n${detail(j)}\nArahan: ${j.idea}`:`Jiha approve storyboard. Boleh render.\n${detail(j)}\nHook: ${j.hook||'ikut storyboard'}. Suara: ${VOICE[j.voice??CATS[j.cat].v]}.`;
+const teks=j=>`${CATS[j.cat].n}, ${DAYS[dow(j.day)]} ${nice(j.day)}\n${(j.idea||'').trim()||name(j)}`;
 function sheet(t,p,x){$('dlgT').textContent=t;$('dlgP').textContent=p;$('dlgX').value=x;$('dlgB').textContent='Salin';$('dlg').showModal()}
 $('dlgC').onclick=()=>$('dlg').close();
 $('dlgB').onclick=async()=>{try{await navigator.clipboard.writeText($('dlgX').value);$('dlgB').textContent='Dah disalin'}catch(e){$('dlgX').focus();$('dlgX').select();$('dlgP').textContent='Tekan lama pada teks, kemudian pilih Copy.'}};
 /* ---------- Zernio ---------- */
 const LS='content-planner-z';try{D.z=JSON.parse(localStorage.getItem(LS))||{}}catch(e){}
-async function zc(tool,args){const r=await D.mcp.callTool('Zernio',tool,args);let p=r.payload;if(typeof p==='string')try{p=JSON.parse(p)}catch(e){}const t=p&&typeof p==='object'&&'result'in p?p.result:p;return typeof t==='string'?t:JSON.stringify(t??'')}
 let zrun=null;
 function loadZ(){if(!D.mcp)return;if(!STUDIO.kata){D.zst='off';return}if(zrun)return zrun;D.zst=D.zat?'again':'load';return zrun=(async()=>{try{
   const m=monday(),z={};
@@ -167,86 +141,86 @@ function loadZ(){if(!D.mcp)return;if(!STUDIO.kata){D.zst='off';return}if(zrun)re
   D.z=z;if(!D.ak)D.ak=(await D.mcp.akaun()).map(a=>a.platform);
   D.zst='ok';D.zat=Date.now();D.zerr='';try{localStorage.setItem(LS,JSON.stringify(D.z))}catch(e){}
  }catch(e){D.zst='err';D.zerr=e.message}
- zrun=null;soft()})()}
+ zrun=null;if(D.zst==='ok')padan();soft()})()}
 async function loadPerf(){if(!D.mcp||!STUDIO.kata||D.perf)return;D.perf='load';try{
   const r=await D.mcp.prestasi(addD(today(),-6),today(),addD(today(),-89)),h={};D.perf=r.jum;D.pb=Object.entries(r.plat).map(([platform,views])=>({platform,views}));
   for(const s of r.jam){const k=(s.hour+8)%24;h[k]=h[k]||[0,0];h[k][0]+=s.e;h[k][1]+=s.n}
   D.best=Object.entries(h).filter(x=>x[1][1]>=8).map(x=>[+x[0],x[1][0]/x[1][1]]).sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>x[0]);
  }catch(e){D.perf='none'}soft()}
 const ptitle=p=>(D.posts[p.id]?.title||p.text.split('\n')[0].replace(/#\S+/g,'').trim()||'Post tanpa caption').slice(0,80);
-const pcat=p=>{const l=D.posts[p.id];if(l&&l.cat>=0)return l.cat;const j=Object.values(D.jobs).find(j=>j.postId===p.id);return j?j.cat:-1};
+const isi=p=>(p.text||'').replace(/#\S+/g,'').toLowerCase();
+const teka=p=>(TEKA.find(t=>t[1].test(isi(p)))||[-1])[0];
+const pilih=p=>{const l=D.posts[p.id];if(l&&l.cat>=0)return l.cat;const j=Object.values(D.jobs).find(j=>j.postId===p.id);return j?j.cat:-1};
+const pcat=p=>{const c=pilih(p);return c>=0?c:teka(p)};
+// Idea yang tajuknya ada dalam caption post Zernio ditanda siap sendiri. Jiha boleh buka semula.
+const BIASA=new Set('untuk yang dengan dalam kalau macam video remake tentang shaklee jiha idea buat boleh lebih sebab kita pada dari atau bila'.split(' '));
+const kata=t=>[...new Set((t.toLowerCase().replace(/https?:\S+/g,'').match(/[\p{L}\p{N}]{4,}/gu)||[]).filter(w=>!BIASA.has(w)))];
+function padan(){if(!D.ready)return;let n=0;
+ for(const j of active()){if(j.noauto||j.postId)continue;const w=kata(name(j));if(w.length<2)continue;
+  const p=Object.values(D.z).find(p=>['scheduled','published','partial','publishing'].includes(p.status)&&Math.abs(Date.parse(p.at.slice(0,10))-Date.parse(j.day))<=3*864e5&&p.at.slice(0,10)>=iso(j.created||0).slice(0,10)&&!Object.values(D.jobs).some(x=>x.postId===p.id)&&(()=>{const c=new Set(kata(isi(p))),k=w.filter(x=>c.has(x)).length;return w.length<3?k===w.length:k/w.length>=.75})());
+  if(p){n++;patch(j.id,{done:true,doneAt:Date.now(),postId:p.id,auto:true})}}
+ if(n)toast(n+' idea dah ada dalam Zernio, jadi app tanda siap.',6000)}
 const PST={published:'Dah post',scheduled:'Dijadualkan',failed:'Gagal post',draft:'Draf',partial:'Post sebahagian',publishing:'Sedang post'};
-function on(d){const r=Object.values(D.z).filter(p=>(p.at||'').slice(0,10)===d).map(p=>({k:'p',id:p.id,cat:pcat(p),t:ptitle(p),time:p.at.slice(11),st:PST[p.status]||p.status,ok:['published','scheduled','partial','publishing'].includes(p.status)}));
-  for(const j of Object.values(D.jobs)){if(j.day!==d||j.kiv||j.postId&&D.z[j.postId])continue;if(j.done)r.push({k:'j',id:j.id,cat:j.cat,t:name(j),time:'',st:'Siap',ok:true});else r.push({k:'j',id:j.id,cat:j.cat,t:name(j),time:'',st:`Langkah ${j.step}/8`,ok:false})}
-  return r.sort((a,b)=>a.time.localeCompare(b.time))}
-const fill=d=>new Set(on(d).filter(x=>x.ok&&x.cat>=0).map(x=>x.cat)).size;
+const OK=['published','scheduled','partial','publishing'];
+function on(d){const g={};
+  // TikTok dan Instagram yang dijadualkan berasingan dengan caption sama dikira satu content.
+  for(const p of Object.values(D.z)){if((p.at||'').slice(0,10)!==d)continue;const k=isi(p).trim().slice(0,80)||p.id,ok=OK.includes(p.status),x=g[k]=g[k]||{k:'p',id:p.id,ids:[],cat:-1,t:ptitle(p),time:p.at.slice(11),st:PST[p.status]||p.status,ok:false};
+    x.ids.push(p.id);if(ok&&!x.ok)Object.assign(x,{ok,id:p.id,time:p.at.slice(11),st:PST[p.status]||p.status,t:ptitle(p)});const c=pilih(p);if(c>=0)x.cat=c;else if(x.cat<0){x.cat=teka(p);x.teka=x.cat>=0}if(c>=0)x.teka=false}
+  const r=Object.values(g);
+  for(const j of Object.values(D.jobs)){if(j.day!==d||j.kiv||!ada(j)||j.postId&&D.z[j.postId])continue;
+    if(j.done){if(!r.some(x=>x.k==='p'&&x.ok&&x.cat===j.cat))r.push({k:'j',id:j.id,cat:j.cat,t:name(j),time:'',st:'Siap',ok:true})}
+    else r.push({k:'j',id:j.id,cat:j.cat,t:name(j),time:'',st:'Idea',ok:false})}
+  return r.sort((a,b)=>b.ok-a.ok||a.time.localeCompare(b.time))}
+const fill=d=>Math.min(6,on(d).filter(x=>x.ok).length);
+const kosong=d=>CATS.filter((c,i)=>!on(d).some(x=>x.ok&&x.cat===i));
 /* ---------- skrin ---------- */
 const ic=(d,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const press=b=>`aria-pressed="${!!b}"`;
 const B=(a,t,c='',x='')=>`<button class="btn ${c}" data-a="${a}" ${x}>${t}</button>`;
-const jcard=j=>`<button class="card" data-a="open" data-i="${esc(j.id)}"><span class="b">${esc(name(j))}</span><span class="sm mut">${esc(CATS[j.cat].n)} · ${DAYS[dow(j.day)]}, ${nice(j.day)}</span><span class="sm b ${turn(j)?'br':'em'}">Langkah ${j.step}/8: ${STEPS[j.step-1]}${turn(j)?'':' (tunggu Claude)'}</span></button>`;
-const zbar=()=>D.zst==='off'?`<div class="card"><span class="b">Zernio belum disambung</span><span class="sm mut">Sambung untuk nampak jadual dan schedule terus dari app.</span>${B('tetapan','Sambung Zernio')}</div>`:D.zst==='err'?`<div class="card"><span class="sm">${esc(D.zerr)}</span><div class="two">${B('zern','Muat semula')}${B('tetapan','Tetapan')}</div></div>`:D.zst==='load'?'<p class="sm mut">Membaca jadual Zernio</p>':'';
+const jcard=j=>`<button class="card" data-a="open" data-i="${esc(j.id)}"><span class="b">${esc(name(j))}</span><span class="sm mut">${esc(CATS[j.cat].n)} · ${DAYS[dow(j.day)]}, ${nice(j.day)}</span></button>`;
+const zbar=()=>D.zst==='off'?`<div class="card"><span class="b">Zernio belum disambung</span><span class="sm mut">Sambung supaya kotak terisi sendiri ikut jadual.</span>${B('tetapan','Sambung Zernio')}</div>`:D.zst==='err'?`<div class="card"><span class="sm">${esc(D.zerr)}</span><div class="two">${B('zern','Muat semula')}${B('tetapan','Tetapan')}</div></div>`:D.zst==='load'?'<p class="sm mut">Membaca jadual Zernio</p>':'';
 const wnav=()=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><button class="btn" data-a="wk" data-i="-1" aria-label="Minggu sebelum">${ic('M15 5l-7 7 7 7')}</button><span class="b">${nice(week()[0])} hingga ${nice(week()[6])}</span><button class="btn" data-a="wk" data-i="1" aria-label="Minggu depan">${ic('M9 5l7 7-7 7')}</button></div>`;
-const sel=(p)=>`<select data-c="pcat" data-i="${esc(p.id)}" aria-label="Pilih kotak untuk post ini"><option value="-1">Pilih kotak</option>${CATS.map((c,i)=>`<option value="${i}" ${pcat(p)===i?'selected':''}>${esc(c.n)}</option>`).join('')}</select>`;
+const sel=(ids,c)=>`<select data-c="pcat" data-i="${esc(ids.join(' '))}" aria-label="Pilih kotak untuk post ini"><option value="-1">Pilih kotak</option>${CATS.map((x,i)=>`<option value="${i}" ${c===i?'selected':''}>${esc(x.n)}</option>`).join('')}</select>`;
 const V={
-utama(){const w=week(),tot=w.reduce((a,d)=>a+fill(d),0),mine=active().filter(turn),cl=active().filter(j=>!turn(j));
- return wnav()+`<div class="card hero"><span class="b" style="font-size:17px">${tot}/42 bahagian dah terisi</span><span class="sm">Sasaran 6 content sehari, satu untuk setiap kotak.</span>${B('gap','Tengok hari kosong','lite','style="align-self:flex-start"')}</div>`+zbar()+
- `<div class="boxes">${CATS.map((c,i)=>{const n=w.filter(d=>on(d).some(x=>x.ok&&x.cat===i)).length,p=active().filter(j=>j.cat===i&&w.includes(j.day)).length;return`<button class="box ${n?'':'nil'}" data-a="box" data-i="${i}"><span class="head" style="width:100%"><span class="em">${ic(c.d,26)}</span><span class="n">${n}/7</span></span><span><b>${esc(c.n)}</b><br><span class="sm ${n?'em':'br'}">${n===7?'Penuh':n?(7-n)+' hari lagi':'Belum ada'}${p?`, ${p} dalam kerja`:''}</span></span></button>`}).join('')}</div>`+
- (mine.length?`<h2>Giliran Jiha</h2>${mine.map(jcard).join('')}`:'')+(cl.length?`<h2>Tunggu Claude</h2>${cl.map(jcard).join('')}`:'')},
-kotak(){const w=week(),l=w.flatMap(d=>on(d).filter(x=>x.cat===S.box).map(x=>({...x,d})));
- return B('home','Semua kotak','','style="align-self:flex-start"')+B('newbox','Tambah idea dalam kotak ni','pri')+(l.map(x=>`<button class="card" data-a="${x.k==='j'?'open':'gday'}" data-i="${esc(x.k==='j'?x.id:x.d)}"><span class="b">${esc(x.t)}</span><span class="sm mut">${DAYS[dow(x.d)]}, ${nice(x.d)}${x.time?', '+clock(x.time):''}</span><span class="sm b ${x.ok?'em':'br'}">${esc(x.st)}</span></button>`).join('')||'<p class="mut">Belum ada content dalam kotak ni untuk minggu ini.</p>')},
-minggu(){const w=week();if(!w.includes(S.day))S.day=S.off===0?today():w[0];const its=on(S.day),un=its.filter(x=>x.cat<0),f=fill(S.day);
- return wnav()+zbar()+`<div class="days" role="group" aria-label="Pilih hari">${w.map((d,i)=>`<button class="day ${fill(d)?'':'nil'}" data-a="day" data-i="${d}" ${press(d===S.day)}><span>${DS[i]}</span><b>${+d.slice(8)}</b><span class="b">${fill(d)}/6</span></button>`).join('')}</div>
- <h2>${DAYS[dow(S.day)]}: ${f===6?'semua kotak penuh':(6-f)+' bahagian belum terisi'}</h2>`+
- un.map(x=>`<div class="card"><span class="b">${esc(x.t)}</span><span class="sm mut">${clock(x.time)} · ${esc(x.st)}. Post ni masuk kotak mana?</span>${sel(D.z[x.id])}</div>`).join('')+
- `<div class="col">${CATS.map((c,i)=>{const l=its.filter(x=>x.cat===i);return(l.length?`<div class="card" style="border-color:${l.some(x=>x.ok)?'var(--em)':'var(--tan)'}"><span class="sm b em">${esc(c.n)}</span>${l.map(x=>x.k==='j'?`<button class="btn" style="justify-content:flex-start;text-align:left" data-a="open" data-i="${esc(x.id)}"><span><b>${esc(x.t)}</b><br><span class="sm ${x.ok?'em':'br'}">${esc(x.st)}</span></span></button>`:`<div><b>${esc(x.t)}</b><br><span class="sm mut">${clock(x.time)} · ${esc(x.st)}</span></div><details><summary class="sm mut">Tukar kotak</summary>${sel(D.z[x.id])}</details>`).join('')}</div>`:`<button class="slot" data-a="fill" data-i="${i}"><span>${esc(c.n)}</span><span class="b br" style="white-space:nowrap">+ Isi</span></button>`)}).join('')}</div>
- <h2>Seminggu sekali pandang</h2><div class="card"><div class="mx"><span></span>${DS.map(d=>`<span>${d}</span>`).join('')}${CATS.map((c,i)=>`<span>${c.s}</span>${w.map(d=>{const l=on(d).filter(x=>x.cat===i),n=l.filter(x=>x.ok).length;return n?`<i class="f">${n}</i>`:l.length?'<i class="w" title="Dalam kerja"></i>':'<i title="Kosong"></i>'}).join('')}`).join('')}</div><span class="sm mut">Hijau ada content, emas dalam kerja, putus-putus kosong.</span></div>`},
-kerja(){const a=active(),m=a.filter(turn),c=a.filter(j=>!turn(j));return B('new','Mula idea baru','pri')+(a.length?'':'<p class="mut">Tiada kerja sedang berjalan.</p>')+(m.length?`<h2>Giliran Jiha</h2>${m.map(jcard).join('')}`:'')+(c.length?`<h2>Tunggu Claude</h2>${c.map(jcard).join('')}`:'')},
-job(){const j=D.jobs[S.cur];if(!j)return'<p class="mut">Kerja ni tak dijumpai.</p>'+B('kerja','Senarai kerja');const n=j.step;
- const wait=(t,f,l)=>`<div class="card"><b>${t}</b><span class="sm mut">Arahan dihantar melalui chat projek. Bila Claude dah siap, tampal link di sini.</span>${D.naik&&D.naik.id===j.id?`<b class="em" id="maju" role="status">${esc(D.naik.t)}</b><span class="sm mut">Biarkan app terbuka sampai siap.</span>`:B('resend','Salin arahan semula')}</div><label for="lk">${l}</label><input id="lk" type="url" data-l="${f}" placeholder="https://">${B('link','Simpan link','pri')}${B('skip','Dah tengok di chat, teruskan')}`;
- const rev=`<label for="rev">Nak ubah apa?</label><textarea id="rev" data-f="rev" placeholder="Contoh: scene 3 terlalu laju, tukar gambar produk.">${esc(j.rev||'')}</textarea>${B('revise','Hantar ubahan','','id="bRev"')}`;
- const say=j.reply?`<div class="card"><span class="sm b em">Nota Claude</span><span style="white-space:pre-line">${esc(j.reply)}</span></div>`:'';
- const P=[()=>`<label for="idea">Idea atau arahan editing</label><textarea id="idea" data-f="idea" placeholder="Contoh: 3 tabiat pagi yang buat kita cepat lapar. Nak nada santai.">${esc(j.idea)}</textarea>
- <label class="btn" for="bahan" style="border-color:var(--em);color:var(--em);font-weight:700">Lampir video atau gambar</label><input id="bahan" type="file" accept="video/*,image/jpeg,image/png" multiple style="position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0">
- ${(j.files||[]).map((f,i)=>`<div class="card" style="flex-direction:row;align-items:center;justify-content:space-between"><span><b>${esc(f.name)}</b>${f.size?`<br><span class="sm mut">${saiz(f.size)}</span>`:''}</span><button class="btn" data-a="rmf" data-i="${i}">Buang</button></div>`).join('')}
- ${(j.files||[]).length?`<p class="sm mut">${STUDIO.kata?'Disimpan dalam telefon ini. Dimuat naik bila Jiha minta storyboard.':'Disimpan dalam telefon ini. Sambung Zernio dalam Tetapan supaya video boleh dihantar kepada Claude.'}</p>`:''}
+utama(){const w=week();if(!w.includes(S.day))S.day=S.off===0?today():w[0];const d=S.day,its=on(d),f=fill(d),k=kosong(d),un=its.filter(x=>x.k==='p'&&x.cat<0),tot=w.reduce((a,x)=>a+fill(x),0),l=d===today()?'Hari ini':DAYS[dow(d)]+', '+nice(d);
+ return wnav()+zbar()+`<div class="days" role="group" aria-label="Pilih hari">${w.map((x,i)=>`<button class="day ${fill(x)?'':'nil'}" data-a="day" data-i="${x}" ${press(x===d)}><span>${DS[i]}</span><b>${+x.slice(8)}</b><span class="b">${fill(x)}/6</span></button>`).join('')}</div>
+ <div class="card hero"><span class="b" style="font-size:19px">${l}: ${f}/6 content</span><span class="sm">${f>=6?(k.length?'Dah cukup 6. Kotak yang tiada content: '+k.map(c=>c.s).join(', ')+'.':'Dah cukup 6, semua kotak penuh.'):`Kurang ${6-f} lagi. Kosong: ${k.map(c=>c.s).join(', ')}.`}</span><span class="sm">Minggu ini ${tot}/42.</span></div>`+
+ un.map(x=>`<div class="card"><span class="b">${esc(x.t)}</span><span class="sm mut">${clock(x.time)}. Post ni masuk kotak mana?</span>${sel(x.ids,-1)}</div>`).join('')+
+ `<div class="boxes">${CATS.map((c,i)=>{const a=its.filter(x=>x.cat===i),x=a[0],ok=x&&x.ok;return`<button class="box ${ok?'':'nil'}" data-a="${x?'box':'fill'}" data-i="${i}"><span class="head" style="width:100%"><span class="em">${ic(c.d,24)}</span>${ok?`<span class="tag">${a.filter(y=>y.ok).length>1?a.filter(y=>y.ok).length+' content':'Ada'}</span>`:x?`<span class="tag off">${x.k==='p'?esc(x.st):'Idea'}</span>`:''}</span><span><b>${esc(c.n)}</b><br><span class="sm ${ok?'em':'br'}">${x?`<span class="pot">${esc(x.t)}</span>${x.time?clock(x.time):''}`:'Kosong. Tambah idea'}</span></span></button>`}).join('')}</div>
+ <h2>Seminggu sekali pandang</h2><div class="card"><div class="mx"><span></span>${DS.map(d=>`<span>${d}</span>`).join('')}${CATS.map((c,i)=>`<span>${c.s}</span>${w.map(d=>{const l=on(d).filter(x=>x.cat===i),n=l.filter(x=>x.ok).length;return n?`<i class="f">${n}</i>`:l.length?'<i class="w" title="Ada idea"></i>':'<i title="Kosong"></i>'}).join('')}`).join('')}</div><span class="sm mut">Hijau ada content, emas baru idea, putus-putus kosong.</span></div>`},
+kotak(){const l=on(S.day).filter(x=>x.cat===S.box);
+ return B('home','Kembali','','style="align-self:flex-start"')+(l.map(x=>x.k==='j'?`<button class="card" data-a="open" data-i="${esc(x.id)}"><span class="b">${esc(x.t)}</span><span class="sm b ${x.ok?'em':'br'}">${esc(x.st)}</span></button>`:`<div class="card"><span class="b">${esc(x.t)}</span><span class="sm mut">${clock(x.time)} · ${esc(x.st)}</span>${x.teka?'<span class="sm br b">Kotak ni app teka dari caption. Tukar kalau salah.</span>':''}${sel(x.ids,x.cat)}</div>`).join('')||'<p class="mut">Tiada content dalam kotak ni.</p>')+B('newbox','Tambah idea dalam kotak ni','pri')},
+idea(){const a=active(),t=today(),n=a.filter(j=>j.day>=t),o=a.filter(j=>j.day<t);return B('new','Tulis idea baru','pri')+(a.length?'':'<p class="mut">Belum ada idea disimpan.</p>')+n.map(jcard).join('')+(o.length?`<h2>Tarikh dah lepas</h2>${o.map(jcard).join('')}`:'')+B('refs',`Video ref${Object.keys(D.refs).length?' ('+Object.keys(D.refs).length+')':''}`)},
+job(){const j=D.jobs[S.cur];if(!j)return'<p class="mut">Idea ni tak dijumpai.</p>'+B('idea','Senarai idea');
+ const lk=(https(j.story)?`<a class="btn" href="${esc(j.story)}" target="_blank" rel="noopener">Buka storyboard</a>`:'')+(https(j.video)?`<a class="btn" href="${esc(j.video)}" target="_blank" rel="noopener">Tengok video</a>`:'');
+ const old=[['Gaya edit',j.style>=0&&STY[j.style]?STY[j.style][0]:''],['Adjustment',adjTxt(j)],['Hook',j.hook],['Nota',j.reply],['Caption',j.cap]].filter(x=>x[1]);
+ const lama=lk+(old.length?`<details class="card"><summary class="b">Butiran yang dah disimpan</summary><div class="col" style="margin-top:8px">${old.map(x=>`<span><span class="sm mut">${x[0]}</span><br><span style="white-space:pre-line">${esc(x[1])}</span></span>`).join('')}</div></details>`:'')+(j.files||[]).map((f,i)=>`<div class="card" style="flex-direction:row;align-items:center;justify-content:space-between"><span><b>${esc(f.name)}</b><br><span class="sm mut">${f.size?saiz(f.size)+'. ':''}Hantar video ni terus dalam chat.</span></span>${B('rmf','Buang','',`data-i="${i}" style="flex:none"`)}</div>`).join('');
+ const padam=S.del===j.id?`<div class="card"><span class="b">Padam idea ni terus?</span><div class="two">${B('delno','Tak jadi')}${B('delyes','Ya, padam','kiv')}</div></div>`:B('del','Padam');
+ if(j.done)return`<div class="card hero"><b>${j.auto?'Dah ada dalam Zernio':'Dah siap'}</b><span class="sm">${j.auto?'App tanda siap sebab tajuknya sama dengan post dalam jadual. Kalau silap, buka semula.':DAYS[dow(j.day)]+', '+nice(j.day)}</span></div><p style="white-space:pre-line">${esc(j.idea)}</p>${lama}${B('reopen','Buka semula')}${B('again','Ulang idea ni')}${padam}`;
+ return`<label for="idea">Idea</label><textarea id="idea" data-f="idea" placeholder="Contoh: 3 tabiat pagi yang buat kita cepat lapar.">${esc(j.idea)}</textarea>
  <span class="lab">Kotak</span><div class="row">${CATS.map((c,i)=>`<button class="chip" data-a="cat" data-i="${i}" ${press(j.cat===i)}>${esc(c.n)}</button>`).join('')}</div>
- <label for="jday">Tarikh</label><input id="jday" type="date" data-f="day" value="${esc(j.day)}">`,
- ()=>`<p class="sm mut">Cadangan ikut kotak dah ditanda. Jiha yang pilih.</p>${STY.map((g,i)=>`<button class="opt" data-a="style" data-i="${i}" ${press(j.style===i)}><span class="row" style="justify-content:space-between;width:100%"><b>${g[0]}</b>${CATS[j.cat].g===i?'<span class="tag">Cadangan</span>':''}</span><span class="sm">${g[1]}</span></button>`).join('')}`,
- ()=>`<div class="card"><span class="sm mut">Gaya dipilih</span><b>${j.style>=0?STY[j.style][0]:'Belum pilih'}</b></div><label for="adj">Apa nak ubah dari gaya ni?</label><textarea id="adj" data-f="adj" placeholder="Contoh: caption besar sikit, tak nak kad.">${esc(j.adj)}</textarea><div class="row">${ADJ.map((a,i)=>`<button class="chip" data-a="chip" data-i="${i}" ${press((j.chips||[]).includes(i))}>${a}</button>`).join('')}</div><p class="sm mut">Boleh dibiarkan kosong kalau gaya asal dah ok.</p>`,
- ()=>(j.story?`<a class="btn pri" href="${esc(https(j.story))}" target="_blank" rel="noopener">Buka storyboard</a>${say}`:wait('Tunggu storyboard dari Claude','story','Link storyboard'))+`${(j.hooks||[]).length?`<span class="lab">Pilih hook</span>${j.hooks.map((h,i)=>`<button class="opt" data-a="hook" data-i="${i}" ${press(j.hook===h)}>${esc(h)}</button>`).join('')}`:''}${j.story?`<label for="hook">${(j.hooks||[]).length?'Atau tulis hook sendiri':'Hook pilihan Jiha'}</label><input id="hook" data-f="hook" value="${esc(j.hook)}">${rev}`:''}`,
- ()=>`<div class="card" style="gap:10px">${[['Kotak dan hari',CATS[j.cat].n+', '+DAYS[dow(j.day)]+' '+nice(j.day)],['Gaya edit',j.style>=0?STY[j.style][0]:'Belum pilih'],['Adjustment',adjTxt(j)||'Tiada'],['Hook',j.hook||'Ikut storyboard']].map(r=>`<span><span class="sm mut">${r[0]}</span><br><b>${esc(r[1])}</b></span>`).join('')}</div><span class="lab">Suara</span>${VOICE.map((v,i)=>`<button class="opt" data-a="voice" data-i="${i}" ${press((j.voice??CATS[j.cat].v)===i)}>${v}</button>`).join('')}<p class="sm mut">Suara dan render hanya bermula lepas Jiha tekan approve. Tiada muzik latar.</p>`,
- ()=>j.video?`<a class="btn pri" href="${esc(https(j.video))}" target="_blank" rel="noopener">Tengok video</a>${say}${rev}`:wait('Tunggu video dari Claude','video','Link video')+say,
- ()=>{const same=on(j.day).filter(x=>x.k==='p'),t=(j.cap.match(/#[\p{L}\p{N}_]+/gu)||[]).map(x=>x.toLowerCase()),c=(ok,a,b)=>`<span class="sm b ${ok?'em':'red'}">${ok?'✓ '+a:'Betulkan: '+b}</span>`;
-  return say+`<div class="card"><b>Dah ada pada ${DAYS[dow(j.day)]}, ${nice(j.day)}</b>${same.map(x=>`<span class="sm">${clock(x.time)} · ${esc(x.t)}</span>`).join('')||'<span class="sm mut">Belum ada post hari tu.</span>'}</div>
-  <div class="two"><div><label for="jday">Tarikh</label><input id="jday" type="date" data-f="day" value="${esc(j.day)}"></div><div><label for="jtime">Masa</label><input id="jtime" type="time" data-f="time" value="${esc(j.time)}"></div></div>
-  <div class="row">${PLAT.filter(p=>D.ak?D.ak.includes(p[0]):p[0]!=='facebook').map(p=>`<button class="chip" data-a="plat" data-i="${p[0]}" ${press((j.plats||[]).includes(p[0]))}>${p[1]}</button>`).join('')}</div>
-  <label for="cap">Caption</label><textarea id="cap" data-f="cap" style="min-height:230px">${esc(j.cap)}</textarea><div id="chk" class="col" style="gap:2px">${c(t.length===5,'5 hashtag','mesti 5 hashtag, sekarang '+t.length)}${c(t.includes('#shakleeperlis')&&t.includes('#codshaklee'),'#shakleeperlis dan #codshaklee ada','tambah #shakleeperlis dan #codshaklee')}${c(/contact jiha/i.test(j.cap)&&!/whatsapp/i.test(j.cap),'CTA "Contact Jiha"','guna "Contact Jiha", bukan WhatsApp')}</div>${STUDIO.kata?`<label class="btn ${j.media?'':'kiv'}" for="vid">${D.busy||(j.media?'Tukar video: '+esc(j.mediaName||'dah dimuat naik'):'Pilih video siap untuk dipost')}</label><input id="vid" type="file" accept="video/*" ${D.busy?'disabled':''} style="position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0">`:zbar()}${S.pasti===j.id?`<div class="card" style="border-color:var(--em)"><b>Jadualkan sekarang?</b><span>${DAYS[dow(j.day)]}, ${nice(j.day)}, ${clock(j.time)}<br>${j.plats.map(x=>PLAT.find(q=>q[0]===x)[1]).join(' + ')}</span><div class="two">${B('tidak','Tak jadi')}${B('jadualkan',D.busy||'Ya, jadualkan','pri',D.busy?'disabled':'')}</div></div>`:''}${B('self','Dah dijadualkan atau post sendiri')}`},
- ()=>`<div class="card hero"><b style="font-size:17px">Dah masuk jadual</b><span>${DAYS[dow(j.day)]}, ${nice(j.day)}, ${clock(j.time)}</span></div>${say}<p class="sm mut">Tekan resolved bila semua dah selesai. Kerja ni pindah ke tab Siap.</p>`][n-1]();
- const lab=['Seterusnya: pilih gaya','Seterusnya: adjustment','Minta storyboard dari Claude','Seterusnya: approve','Approve, boleh render','Video ok, pergi schedule',STUDIO.kata?'Jadualkan dalam Zernio':'Salin arahan schedule untuk Claude','Tanda resolved'][n-1];
- const hide=S.pasti===j.id&&n===7||n===4&&!j.story||n===6&&!j.video;
- if(j.done)return`<div class="card hero"><b>Kerja ni dah resolved</b><span class="sm">${DAYS[dow(j.day)]}, ${nice(j.day)}</span></div>${https(j.video)?`<a class="btn" href="${esc(j.video)}" target="_blank" rel="noopener">Tengok video</a>`:''}${B('again','Ulang content ni')}${B('reopen','Buka semula kerja')}`;
- return`<div class="col" style="gap:6px"><div class="bars">${STEPS.map((s,i)=>`<i class="${i<n-1?'d':i===n-1?'c':''}"></i>`).join('')}</div><span class="sm b br">Langkah ${n}/8: ${STEPS[n-1]}</span></div>${P}${hide?'':B('next',D.busy||lab,'pri',D.busy?'disabled':'')}
- <div class="two">${B('back',n===1?'Senarai kerja':'Kembali')}${j.kiv?B('unkiv','Keluar dari KIV','kiv'):B('kivit','KIV dulu','kiv')}</div>${S.del===j.id?`<div class="card"><span class="b">Padam kerja ni terus?</span><div class="two">${B('delno','Tak jadi')}${B('delyes','Ya, padam','kiv')}</div></div>`:B('del','Padam kerja ni')}`},
+ <label for="jday">Untuk hari</label><input id="jday" type="date" data-f="day" value="${esc(j.day)}">
+ <div class="two">${B('simpan','Simpan','pri')}${j.kiv?B('unkiv','Keluar dari KIV','kiv'):B('kivit','KIV dulu','kiv')}</div>${lama}
+ <p class="sm mut">Bila nak edit, hantar video terus dalam chat projek. Tak perlu isi apa-apa lagi di sini.</p>
+ <div class="two">${B('salin','Salin untuk chat')}${B('self','Tanda dah post')}</div>${padam}`},
 jadual(){loadPerf();const l=Object.values(D.z).filter(p=>p.at),w=week(),up=l.filter(p=>p.status==='scheduled'||w.includes(p.at.slice(0,10))).sort((a,b)=>a.at.localeCompare(b.at)),g={};for(const p of up)(g[p.at.slice(0,10)]=g[p.at.slice(0,10)]||[]).push(p);
- return wnav()+zbar()+(D.zst==='ok'&&!up.length?'<p class="mut">Belum ada post dalam Zernio untuk minggu ini.</p>':'')+Object.entries(g).map(([d,ps])=>`<h2>${DAYS[dow(d)]}, ${nice(d)}</h2>${ps.map(p=>`<div class="card"><span class="row" style="justify-content:space-between"><b>${clock(p.at.slice(11))}</b><span class="tag ${p.status==='scheduled'?'':'off'}">${esc(PST[p.status]||p.status)}</span></span><b>${esc(ptitle(p))}</b><span class="sm mut">${esc(p.plats.map(x=>(PLAT.find(q=>q[0]===x)||[0,x])[1]).join(' + '))}</span>${sel(p)}</div>`).join('')}`).join('')+
+ return wnav()+zbar()+(D.zst==='ok'&&!up.length?'<p class="mut">Belum ada post dalam Zernio untuk minggu ini.</p>':'')+Object.entries(g).map(([d,ps])=>`<h2>${DAYS[dow(d)]}, ${nice(d)}</h2>${ps.map(p=>`<div class="card"><span class="row" style="justify-content:space-between"><b>${clock(p.at.slice(11))}</b><span class="tag ${p.status==='scheduled'?'':'off'}">${esc(PST[p.status]||p.status)}</span></span><b>${esc(ptitle(p))}</b><span class="sm mut">${esc(p.plats.map(x=>(PLAT.find(q=>q[0]===x)||[0,x])[1]).join(' + '))}</span>${pcat(p)>=0?`<span class="sm b em">${esc(CATS[pcat(p)].n)}</span>`:sel([p.id],-1)}</div>`).join('')}`).join('')+
  (D.zst==='ok'||D.zst==='again'?B('zern',D.zst==='again'?'Membaca Zernio':'Muat semula dari Zernio'):'')+
  (D.perf&&D.perf.views!==undefined?`<div class="card"><h2 style="margin:0">Post 7 hari lepas</h2><div class="stats">${[['Views',D.perf.views],['Likes',D.perf.likes],['Saves',D.perf.saves]].map(x=>`<span class="sm mut">${x[0]}<b style="color:var(--ink)">${Number(x[1]||0).toLocaleString('en-MY')}</b></span>`).join('')}</div><span class="sm">${D.pb.map(x=>`${esc((PLAT.find(q=>q[0]===x.platform)||[0,x.platform])[1])} ${Number(x.views||0).toLocaleString('en-MY')} views`).join(', ')}</span></div>`:'')+
  (D.best?.length?`<div class="card"><h2 style="margin:0">Masa terbaik</h2><span>${D.best.map(h=>clock(String(h).padStart(2,'0')+':00')).join(', kemudian ')}</span><span class="sm mut">Ikut purata engagement post 90 hari lepas.</span></div>`:'')},
-kiv(){const k=jobs().filter(j=>j.kiv&&!j.done);return k.map(j=>`<div class="card"><b>${esc(name(j))}</b><span class="sm mut">${esc(CATS[j.cat].n)}</span><span class="sm b br">Berhenti di langkah ${j.step}/8: ${STEPS[j.step-1]}</span>${j.reply?`<span class="sm" style="white-space:pre-line">${esc(j.reply)}</span>`:''}${B('resume','Sambung','pri',`data-i="${esc(j.id)}"`)}</div>`).join('')||'<p class="mut">Tiada kerja KIV sekarang.</p>'},
-siap(){const k=jobs().filter(j=>j.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));return k.map(j=>`<button class="card" data-a="open" data-i="${esc(j.id)}"><b>${esc(name(j))}</b><span class="sm mut">${esc(CATS[j.cat].n)} · ${nice(j.day)}</span></button>`).join('')||'<p class="mut">Kerja yang dah resolved akan muncul di sini.</p>'},
-studio(){return`<span class="lab">Untuk kotak mana?</span><div class="row">${CATS.map((c,i)=>`<button class="chip" data-a="tcat" data-i="${i}" ${press(S.tcat===i)}>${esc(c.n)}</button>`).join('')}</div><label for="topik">Topik</label><input id="topik" data-s="topic" value="${esc(S.topic)}" placeholder="Contoh: azam turun berat 2027">${B('gen','Salin arahan minta 5 hook','pri')}<p class="sm mut">Tampal dalam chat projek. Hook yang Jiha suka, masukkan sebagai idea baru.</p>${(D.hooks||[]).map((h,i)=>`<div class="card"><span class="sm b br">${esc(h.sudut)}</span><b>${esc(h.hook)}</b><span class="sm">${esc(h.isi)}</span>${B('use','Jadikan idea','',`data-i="${i}"`)}</div>`).join('')}`},
+kiv(){const k=jobs().filter(j=>j.kiv&&!j.done);return k.map(j=>`<div class="card"><b>${esc(name(j))}</b><span class="sm mut">${esc(CATS[j.cat].n)}</span>${j.reply?`<span class="sm" style="white-space:pre-line">${esc(j.reply)}</span>`:''}<div class="two">${B('open','Buka','',`data-i="${esc(j.id)}"`)}${B('resume','Sambung','pri',`data-i="${esc(j.id)}"`)}</div></div>`).join('')||'<p class="mut">Tiada KIV sekarang.</p>'},
+siap(){const k=jobs().filter(j=>j.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));return k.map(j=>`<button class="card" data-a="open" data-i="${esc(j.id)}"><b>${esc(name(j))}</b><span class="sm mut">${esc(CATS[j.cat].n)} · ${nice(j.day)}</span></button>`).join('')||'<p class="mut">Idea yang dah post akan muncul di sini.</p>'},
 tetapan(){return`<h2>Zernio</h2>${STUDIO.kata&&D.zst!=='err'?`<div class="card"><b>${D.busy||(D.zst==='ok'?'Dah disambung':'Menyemak')}</b>${B('putus','Putuskan di telefon ini')}</div>`:`<p class="sm mut">Isi kata laluan yang Jiha tetapkan di Netlify (KATA_LALUAN).</p>${D.zst==='err'?`<p class="sm b red">${esc(D.zerr)}</p>`:''}<label for="kata">Kata laluan</label><input id="kata" type="password" autocomplete="current-password">${B('kata',D.busy||'Sambung','pri',D.busy?'disabled':'')}`}
- <h2>Data dalam telefon ini</h2><p class="sm mut">Idea dan status kerja disimpan dalam telefon ini sahaja. Buat backup seminggu sekali, dan sebelum tukar telefon. Video yang dilampirkan tak masuk dalam backup.</p>${B('backup','Simpan backup','pri')}<label class="btn" for="pulih">Pulihkan dari backup</label><input id="pulih" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0">`},
-ref(){const l=Object.values(D.refs).sort((a,b)=>(b.created||0)-(a.created||0));return`<label for="rlink">Link TikTok atau Instagram</label><input id="rlink" type="url" data-r="link" value="${esc(D.refd.link)}" placeholder="https://"><label for="rnota">Apa yang Jiha suka?</label><input id="rnota" data-r="nota" value="${esc(D.refd.nota)}" placeholder="Contoh: cara teks muncul">${B('saveref','Simpan ref','pri')}<p class="sm mut">Untuk Claude analisis, hantar screen recording video tu dalam chat projek. Claude tak boleh buka video dari link.</p>${l.map(r=>`<div class="card"><b>${esc(r.nota||r.title||'Video ref')}</b>${https(r.link)?`<a class="em sm" href="${esc(r.link)}" target="_blank" rel="noopener">Buka video</a>`:''}${r.analysis?`<span class="sm" style="white-space:pre-line">${esc(r.analysis)}</span>`:''}<div class="two">${B('refidea','Jadikan idea','',`data-i="${esc(r.id)}"`)}${B('delref',S.del===r.id?'Pasti padam?':'Padam','',`data-i="${esc(r.id)}"`)}</div></div>`).join('')}`}
+ <h2>Data dalam telefon ini</h2><p class="sm mut">Idea disimpan dalam telefon ini sahaja. Buat backup seminggu sekali, dan sebelum tukar telefon.</p>${B('backup','Simpan backup','pri')}<label class="btn" for="pulih">Pulihkan dari backup</label><input id="pulih" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0">`},
+ref(){const l=Object.values(D.refs).sort((a,b)=>(b.created||0)-(a.created||0));return B('idea','Kembali','','style="align-self:flex-start"')+`<label for="rlink">Link TikTok atau Instagram</label><input id="rlink" type="url" data-r="link" value="${esc(D.refd.link)}" placeholder="https://"><label for="rnota">Apa yang Jiha suka?</label><input id="rnota" data-r="nota" value="${esc(D.refd.nota)}" placeholder="Contoh: cara teks muncul">${B('saveref','Simpan ref','pri')}<p class="sm mut">Untuk Claude analisis, hantar screen recording video tu dalam chat projek. Claude tak boleh buka video dari link.</p>${l.map(r=>`<div class="card"><b>${esc(r.nota||r.title||'Video ref')}</b>${https(r.link)?`<a class="em sm" href="${esc(r.link)}" target="_blank" rel="noopener">Buka video</a>`:''}${r.analysis?`<span class="sm" style="white-space:pre-line">${esc(r.analysis)}</span>`:''}<div class="two">${B('refidea','Jadikan idea','',`data-i="${esc(r.id)}"`)}${B('delref',S.del===r.id?'Pasti padam?':'Padam','',`data-i="${esc(r.id)}"`)}</div></div>`).join('')}`}
 };
-const TT={utama:['Content Studio Jiha','Rancang, semak dan jadualkan content'],minggu:['Isnin hingga Ahad','Tekan hari untuk nampak bahagian kosong'],kerja:['Kerja','Yang sedang berjalan'],jadual:['Jadual setakat ini','Terus dari Zernio, waktu Malaysia'],kiv:['KIV editing','Kerja yang belum habis'],siap:['Siap','Kerja yang dah resolved'],studio:['Studio hook','Cari hook bila tiada idea'],ref:['Pustaka ref','Simpan video rujukan'],tetapan:['Tetapan','Zernio dan backup']};
+const TT={utama:['Content Studio Jiha','6 content sehari, satu setiap kotak'],idea:['Idea','Simpan dulu, edit dalam chat'],jadual:['Jadual setakat ini','Terus dari Zernio, waktu Malaysia'],kiv:['KIV','Idea yang ditangguh'],siap:['Siap','Yang dah post'],ref:['Video ref','Simpan video rujukan'],tetapan:['Tetapan','Zernio dan backup']};
 let stale=false,last='';
 function draw(){
-  const root={kotak:'utama',job:'kerja'}[S.scr]||S.scr,nb={kerja:active().filter(turn).length,kiv:jobs().filter(j=>j.kiv&&!j.done).length};
+  const root={kotak:'utama',job:'idea',ref:'idea'}[S.scr]||S.scr,nb={idea:active().length,kiv:jobs().filter(j=>j.kiv&&!j.done).length};
   $('nav').innerHTML=`<button class="add" data-a="new">${ic('M12 5v14M5 12h14')}Idea</button>`+MENU.map(m=>`<button data-a="nav" data-i="${m[0]}" ${root===m[0]?'aria-current="page"':''}>${ic(m[2])}${m[1]}${nb[m[0]]?`<i>${nb[m[0]]}</i>`:''}</button>`).join('');
-  const j=D.jobs[S.cur],t=S.scr==='job'?[j?name(j):'Kerja',j?CATS[j.cat].n+' · '+DAYS[dow(j.day)]+', '+nice(j.day):'']:S.scr==='kotak'?[CATS[S.box].n,'Content minggu ini']:TT[S.scr];
-  const h=`<div class="head"><div><h1>${esc(t[0])}</h1><p class="sm mut">${esc(t[1])}</p></div></div>`+(D.dberr?`<div class="card"><span class="sm red b">${esc(D.dberr)}</span></div>`:'')+(!D.ready&&!D.dberr&&!['studio','jadual'].includes(S.scr)?'<p class="mut">Membuka data Jiha</p>':'')+V[S.scr]();
+  const j=D.jobs[S.cur],t=S.scr==='job'?[j?(ada(j)?name(j):'Idea baru'):'Idea',j?CATS[j.cat].n+' · '+DAYS[dow(j.day)]+', '+nice(j.day):'']:S.scr==='kotak'?[CATS[S.box].n,DAYS[dow(S.day)]+', '+nice(S.day)]:TT[S.scr];
+  const h=`<div class="head"><div><h1>${esc(t[0])}</h1><p class="sm mut">${esc(t[1])}</p></div></div>`+(D.dberr?`<div class="card"><span class="sm red b">${esc(D.dberr)}</span></div>`:'')+(!D.ready&&!D.dberr&&S.scr!=='jadual'?'<p class="mut">Membuka data Jiha</p>':'')+V[S.scr]();
   if(h!==last){const a=document.activeElement,id=a&&$('view').contains(a)&&a.id,p=id&&'selectionStart'in a?a.selectionStart:null;$('view').innerHTML=last=h;if(id&&$(id)){$(id).focus({preventScroll:true});if(p!==null)try{$(id).setSelectionRange(p,p)}catch(e){}}}
   stale=false;
 }
@@ -257,72 +231,43 @@ function go(s){S.scr=s;S.del=null;draw();$('main').scrollTop=0}
 /* ---------- tindakan ---------- */
 const buangBahan=fs=>(fs||[]).forEach(f=>f&&f.id&&STUDIO.bahan.buang(f.id).catch(()=>{}));
 const A={
- nav:i=>go(i),home:()=>go('utama'),kerja:()=>go('kerja'),box:i=>{S.box=+i;go('kotak')},
+ nav:i=>{if(i==='utama'){S.off=0;S.day=today()}go(i)},home:()=>go('utama'),idea:()=>go('idea'),refs:()=>go('ref'),box:i=>{S.box=+i;go('kotak')},
  new:()=>create({day:week().includes(S.day)&&S.day>=today()?S.day:today()}),
- newbox:()=>create({cat:S.box,day:week().find(d=>d>=today()&&!on(d).some(x=>x.cat===S.box))||today()}),
- fill:i=>create({cat:+i}),open:i=>{S.cur=i;go('job')},day:i=>{S.day=i;draw()},gday:i=>{S.day=i;go('minggu')},
+ newbox:()=>create({cat:S.box,day:S.day}),fill:i=>create({cat:+i,day:S.day}),open:i=>{S.cur=i;go('job')},day:i=>{S.day=i;draw()},
  wk:i=>{S.off+=+i;S.day=S.off===0?today():monday();draw();loadZ()},
- gap:()=>{const w=week();S.day=w.find(d=>d>=today()&&fill(d)<6)||w.find(d=>fill(d)<6)||w[0];go('minggu')},
  zern:()=>{D.perf=null;loadZ();draw()},
- cat:i=>{patch(S.cur,{cat:+i});draw()},style:i=>{patch(S.cur,{style:+i});draw()},voice:i=>{patch(S.cur,{voice:+i});draw()},hook:(i,j)=>{patch(S.cur,{hook:j.hooks[+i]});draw()},
- chip:(i,j)=>{const c=j.chips||[];patch(S.cur,{chips:c.includes(+i)?c.filter(x=>x!==+i):[...c,+i]});draw()},
- plat:(i,j)=>{const c=j.plats||[];patch(S.cur,{plats:c.includes(i)?c.filter(x=>x!==i):[...c,i]});draw()},
+ simpan(i,j){if(!ada(j))return toast('Tulis idea dulu.');toast('Idea dah disimpan.');go(j.kiv?'kiv':'idea')},
+ salin(i,j){if(!ada(j))return toast('Tulis idea dulu.');sheet('Salin untuk chat','Tampal dalam chat projek, dan hantar video sekali kalau ada.',teks(j))},
+ cat:i=>{patch(S.cur,{cat:+i});draw()},
  rmf:(i,j)=>{buangBahan([j.files[+i]]);patch(S.cur,{files:j.files.filter((x,k)=>k!==+i)});draw()},
- next(i,j){const n=j.step;
-  if(n===1&&!j.idea.trim())return toast('Tulis idea dulu.');if(n===2&&j.style<0)return toast('Pilih satu gaya dulu.');
-  if(n===5&&j.voice===undefined)patch(j.id,{voice:CATS[j.cat].v});
-  if(n===7){if(!(j.plats||[]).length)return toast('Pilih platform dulu.');if($('chk').querySelector('.red'))return toast('Betulkan caption dulu.');const bila=Date.parse(j.day+'T'+j.time+':00+08:00');if(!(bila>Date.now()+36e4))return toast('Masa tu dah lepas atau terlalu dekat. Pilih masa lain.');
-   if(!STUDIO.kata)return ask(j,`Tolong jadualkan video ni di Zernio. Semak jadual sedia ada dulu.\n${detail(j)}\nMasa: ${clock(j.time)} waktu Malaysia. Platform: ${j.plats.join(', ')}.\nCaption:\n${j.cap}`);
-   if(j.postId&&D.z[j.postId])return toast('Video ni dah ada dalam Zernio. Nak ubah masa atau caption, buat di Zernio.',6000);if(!j.media)return toast('Pilih video siap dulu.');S.pasti=j.id;draw();loadZ();return}
-  if(n===8){buangBahan(j.files);patch(j.id,{done:true,doneAt:Date.now(),files:[]});toast('Kerja dah resolved.');return go('siap')}
-  const o={step:n+1};if(n===6&&!j.cap)o.cap=CAP;patch(j.id,o);go('job');
-  if(n===3||n===5)ask(j,arah)},
- tidak(){S.pasti=null;draw()},
- async jadualkan(i,j){D.busy='Menjadualkan';draw();try{
-   const isi={bila:j.day+'T'+j.time+':00+08:00',video:j.media,caption:j.cap.trim(),plats:j.plats};
-   const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(j.id+JSON.stringify(isi))));
-   const r=await D.mcp.jadual({...isi,kunci:[...h].map(x=>x.toString(16).padStart(2,'0')).join('')});
-   D.busy='';S.pasti=null;await patch(j.id,{postId:r.id,step:8,reply:r.amaran.join('\n')});toast('Dah dijadualkan dalam Zernio.');loadZ();go('job');
-  }catch(e){D.busy='';S.pasti=null;loadZ();draw();toast(e.code==='sambungan'?'Sambungan terputus. Semak tab Jadual dulu sebelum cuba lagi.':'Tak dapat jadualkan. '+e.message,9000)}},
- link(i,j){const e=$('lk'),v=e.value.trim();if(!https(v))return toast('Tampal link yang bermula dengan https://');patch(j.id,{[e.dataset.l]:v});draw()},
  tetapan:()=>go('tetapan'),
  async kata(){const v=$('kata').value.trim();if(!v)return toast('Isi kata laluan dulu.');STUDIO.kata=v;D.ak=null;D.perf=null;D.busy='Menyambung';draw();await loadZ();D.busy='';if(D.zst==='ok')toast('Zernio dah disambung.');draw()},
  putus(){STUDIO.kata='';D.z={};D.ak=null;D.perf=null;try{localStorage.removeItem(LS)}catch(e){}D.zst='off';draw()},
  async backup(){const f=new File([STUDIO.backup()],'content-studio-'+today()+'.json',{type:'application/json'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)},
- back(i,j){if(j.step===1)return go('kerja');patch(j.id,{step:j.step-1,sent:null});S.pasti=null;go('job')},
- skip(i,j){const o=j.step===7?{step:8}:{step:j.step+1};if(j.step===6&&!j.cap)o.cap=CAP;patch(j.id,o);go('job')},
- resend(i,j){ask(j,arah)},
- revise(i,j){const r=(j.rev||'').trim();if(!r)return toast('Tulis apa yang nak diubah dulu.');patch(j.id,{rev:'',revs:[...(j.revs||[]),{step:j.step,t:r,at:Date.now()}],[j.step===4?'story':'video']:''});ask(j,k=>`Ubahan untuk ${k.step===4?'storyboard':'video'}: ${r}\n${detail(k)}`)},
- self(i,j){buangBahan(j.files);patch(j.id,{done:true,doneAt:Date.now(),self:true,files:[]});toast('Ditanda siap. Jiha post sendiri.');go('siap')},
- kivit(i,j){patch(j.id,{kiv:true});go('kiv')},unkiv(i,j){patch(j.id,{kiv:false});draw()},resume:i=>{patch(i,{kiv:false});S.cur=i;go('job')},
- reopen(i,j){patch(j.id,{done:false,step:7,sent:null});draw()},
- again:(i,j)=>create({idea:j.idea,title:j.title||'',cat:j.cat,style:j.style,adj:j.adj,chips:j.chips||[],cap:j.cap,video:j.video||'',story:j.story||'',step:j.video?7:1,day:today()}),
+ self(i,j){if(!ada(j))return toast('Tulis idea dulu.');buangBahan(j.files);patch(j.id,{done:true,doneAt:Date.now(),self:true,files:[]});toast('Ditanda dah post.');go('siap')},
+ kivit(i,j){if(!ada(j))return toast('Tulis idea dulu.');patch(j.id,{kiv:true});go('kiv')},unkiv(i,j){patch(j.id,{kiv:false});draw()},resume:i=>{patch(i,{kiv:false});S.cur=i;go('job')},
+ reopen(i,j){patch(j.id,{done:false,auto:false,noauto:true,postId:''});draw()},
+ again:(i,j)=>create({idea:j.idea,title:j.title||'',cat:j.cat,day:today()}),
  del(i,j){S.del=j.id;draw()},delno(){S.del=null;draw()},
- async delyes(i,j){try{clearTimeout(run['t'+j.id]);delete pend[j.id];await D.db.doc('jobs/'+j.id).delete();buangBahan(j.files);delete D.jobs[j.id];go('kerja');toast('Kerja dah dipadam.')}catch(e){toast('Tak dapat padam sekarang.')}},
- tcat:i=>{S.tcat=+i;draw()},
- gen(){if(!S.topic.trim())return toast('Tulis topik dulu.');sheet('Minta 5 hook','Salin, kemudian tampal dalam chat projek.',`Tolong bagi 5 hook video pendek untuk kotak "${CATS[S.tcat].n}".\nTopik: ${S.topic.trim()}\nSudut berbeza: mitos, akibat, situasi biasa, soalan, cerita. Maksimum 8 perkataan setiap hook, tiada dakwaan merawat penyakit.`)},
- use:i=>{const h=D.hooks[+i];create({idea:h.hook+'\n'+h.isi,title:h.hook.slice(0,70),hook:h.hook,cat:S.tcat,day:today()})},
+ async delyes(i,j){try{clearTimeout(run['t'+j.id]);delete pend[j.id];await D.db.doc('jobs/'+j.id).delete();buangBahan(j.files);delete D.jobs[j.id];go('idea');toast('Idea dah dipadam.')}catch(e){toast('Tak dapat padam sekarang.')}},
  async saveref(){const f=D.refd;if(!f.link.trim()&&!f.nota.trim())return toast('Tampal link atau tulis nota dulu.');if(f.link.trim()&&!https(f.link.trim()))return toast('Link mesti bermula dengan https://');try{await D.db.collection('refs').add({link:f.link.trim(),nota:f.nota.trim(),created:Date.now()});D.refd={link:'',nota:''};toast('Ref dah disimpan.')}catch(e){toast('Tak dapat simpan ref.')}draw()},
  refidea:i=>{const r=D.refs[i];create({idea:`Ikut video ref: ${r.nota||r.title||''}\n${r.link||''}`.trim(),title:(r.nota||r.title||'Video ikut ref').slice(0,70),day:today()})},
  async delref(i){if(S.del!==i){S.del=i;return draw()}try{await D.db.doc('refs/'+i).delete();S.del=null}catch(e){toast('Tak dapat padam sekarang.')}draw()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||b.closest('dialog'))return;const j=D.jobs[S.cur];A[b.dataset.a](b.dataset.i,j)});
-$('view').addEventListener('input',e=>{const t=e.target,f=t.dataset.f;if(f&&D.jobs[S.cur]){if(f==='day'&&!t.value)return;patch(S.cur,{[f]:t.value},true);if(f==='cap'){const h=document.createElement('div');h.innerHTML=V.job();$('chk').innerHTML=h.querySelector('#chk').innerHTML}}if(t.dataset.s)S[t.dataset.s]=t.value;if(t.dataset.r)D.refd[t.dataset.r]=t.value});
+$('view').addEventListener('input',e=>{const t=e.target,f=t.dataset.f;if(f&&D.jobs[S.cur]){if(f==='day'&&!t.value)return;patch(S.cur,{[f]:t.value},true);}if(t.dataset.r)D.refd[t.dataset.r]=t.value});
 $('view').addEventListener('change',async e=>{const t=e.target;
- if(t.dataset.c==='pcat'){const id=t.dataset.i,c=+t.value;D.posts[id]={...(D.posts[id]||{}),cat:c};t.blur();draw();try{await D.db.doc('posts/'+id).set({...D.posts[id],cat:c})}catch(x){toast('Tak dapat simpan kotak.')}}
+ if(t.dataset.c==='pcat'){const c=+t.value,ids=t.dataset.i.split(' ');for(const id of ids)D.posts[id]={...(D.posts[id]||{}),cat:c};t.blur();draw();try{for(const id of ids)await D.db.doc('posts/'+id).set({...D.posts[id],cat:c})}catch(x){toast('Tak dapat simpan kotak.')}}
  if(t.id==='jday'){t.blur();draw()}
- if(t.id==='bahan'&&t.files.length){const id=S.cur,fs=[...t.files];toast('Menyimpan video',60000);let n=0;for(const f of fs){try{const k=await STUDIO.bahan.simpan(f);if(!D.jobs[id]){buangBahan([{id:k}]);break}await patch(id,{files:[...(D.jobs[id].files||[]),{id:k,name:f.name,type:f.type,size:f.size}]});n++}catch(x){}}draw();toast(n===fs.length?(n>1?n+' fail dah dilampirkan.':'Dah dilampirkan.'):'Ada fail yang tak dapat disimpan. Semak ruang kosong telefon.',n===fs.length?3600:7000)}
- if(t.id==='vid'&&t.files[0]){const id=S.cur,f=t.files[0];D.busy='Memuat naik 0%';draw();try{const url=await D.mcp.video(f,n=>{D.busy='Memuat naik '+n+'%';const l=document.querySelector('label[for=vid]');if(l)l.textContent=D.busy});patch(id,{media:url,mediaName:f.name});toast('Video dah dimuat naik.')}catch(x){toast('Tak dapat muat naik. '+x.message,9000)}D.busy='';draw()}
  if(t.id==='pulih'&&t.files[0]){try{const n=STUDIO.pulih(await t.files[0].text());toast(n+' item dah dipulihkan.');go('utama')}catch(x){toast('Fail ni bukan backup Content Studio.')}}});
 /* ---------- mula ---------- */
 function sub(c){let ok=false;const t=setTimeout(()=>{if(!ok){D.dberr='Data belum dapat dibuka. Semak internet.';soft()}},10000);
  D.db.collection(c).limit(1000).onSnapshot(s=>{const o={};for(const x of s.docs)o[x.id]={...x.data(),id:x.id,...(pend[x.id]||{})};
   if(c==='jobs'&&S.cur&&D.jobs[S.cur]&&!o[S.cur]&&S.scr==='job'&&s.metadata.fromCache)o[S.cur]=D.jobs[S.cur];
-  D[c]=o;if(!s.metadata.fromCache){ok=true;clearTimeout(t);D.dberr=''}if(c==='jobs'&&(s.docs.length||!s.metadata.fromCache))D.ready=true;soft()},()=>{ok=true;clearTimeout(t);D.dberr='Sambungan simpanan terputus. Tutup dan buka semula app ni.';soft()})}
-async function boot(d){
- if(d&&d.S)Object.assign(S,d.S);if(d&&d.refd)D.refd=d.refd;if(d&&d.hooks)D.hooks=d.hooks;draw();
- D.db=STUDIO.db;D.mcp=STUDIO.zernio;['jobs','posts','refs'].forEach(sub);loadZ();draw();
+  D[c]=o;if(!s.metadata.fromCache){ok=true;clearTimeout(t);D.dberr=''}if(c==='jobs'&&(s.docs.length||!s.metadata.fromCache))D.ready=true;if(c==='jobs'&&D.zst==='ok')padan();soft()},()=>{ok=true;clearTimeout(t);D.dberr='Sambungan simpanan terputus. Tutup dan buka semula app ni.';soft()})}
+async function boot(){
+  D.db=STUDIO.db;D.mcp=STUDIO.zernio;['jobs','posts','refs'].forEach(sub);loadZ();draw();
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D.mcp&&Date.now()-D.zat>3e5)loadZ()});
 // App di Home Screen iPhone: iOS kadang bagi tinggi skrin tolak status bar, jadi bahagian bawah tak dilukis.

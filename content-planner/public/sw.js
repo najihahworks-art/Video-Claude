@@ -1,5 +1,5 @@
 // Internet dulu, simpanan bila tiada internet. Panggilan /api tak pernah disimpan.
-const C = "content-planner-2", F = ["./", "js/store.js", "manifest.webmanifest", "icon-192.png"];
+const C = "content-planner-3", F = ["./", "js/store.js", "manifest.webmanifest", "icon-192.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(F))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("content-planner-") && x !== C).map(x => caches.delete(x)))).then(() => clients.claim())));
 self.addEventListener("fetch", e => {
